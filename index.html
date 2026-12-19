@@ -1,0 +1,1930 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Executive Mobile Business Card Studio</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230A66C2'/%3E%3Cstop offset='100%25' stop-color='%23004182'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='12' y='16' width='40' height='32' rx='6' fill='none' stroke='%23FFFFFF' stroke-width='3.5'/%3E%3Ccircle cx='24' cy='29' r='4.5' fill='%23FFFFFF'/%3E%3Cpath d='M17 41c1.6-3.2 4-4.5 7-4.5s5.4 1.3 7 4.5' fill='none' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='35' y1='27' x2='45' y2='27' stroke='%23FFFFFF' stroke-width='3.2' stroke-linecap='round'/%3E%3Cline x1='35' y1='35' x2='43' y2='35' stroke='%23FFFFFF' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>
+<style>
+:root,[data-theme="light"]{--ui-bg:#f1f5f9;--ui-stage-glow:rgba(255,255,255,.85);--ui-stage-grid:rgba(203,213,225,.28);--ui-header-bg:rgba(255,255,255,.92);--ui-surface:#fff;--ui-surface-muted:#f8fafc;--ui-border:#e2e8f0;--ui-border-strong:#cbd5e1;--ui-text:#0f172a;--ui-text-secondary:#475569;--ui-text-muted:#64748b;--ui-primary:#0a66c2;--ui-primary-hover:#004182;--ui-primary-soft:#eff6ff;--ui-danger:#b91c1c;--ui-danger-soft:#fef2f2;--ui-success:#047857;--ui-success-soft:#ecfdf5;--ui-wireframe-bg:#f8fafc;--ui-wireframe-block:#cbd5e1;--ui-shadow-sm:0 1px 2px rgba(15,23,42,.05);--ui-shadow-md:0 4px 16px rgba(15,23,42,.07);--ui-radius-sm:8px;--ui-radius-md:12px;--card-width:340px;--card-height:520px;--card-radius:24px}
+[data-theme="dark"]{--ui-bg:#070b14;--ui-stage-glow:rgba(30,41,59,.45);--ui-stage-grid:rgba(51,65,85,.35);--ui-header-bg:rgba(15,23,42,.9);--ui-surface:#0f172a;--ui-surface-muted:#1e293b;--ui-border:#1e293b;--ui-border-strong:#334155;--ui-text:#f8fafc;--ui-text-secondary:#cbd5e1;--ui-text-muted:#94a3b8;--ui-primary:#388bfd;--ui-primary-hover:#1f6feb;--ui-primary-soft:rgba(56,139,253,.14);--ui-danger:#f87171;--ui-danger-soft:rgba(239,68,68,.14);--ui-success:#34d399;--ui-success-soft:rgba(16,185,129,.14);--ui-wireframe-bg:#0b1120;--ui-wireframe-block:#475569;--ui-shadow-sm:0 1px 2px rgba(0,0,0,.35);--ui-shadow-md:0 8px 24px rgba(0,0,0,.45)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;overflow-x:hidden;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--ui-bg);color:var(--ui-text);-webkit-font-smoothing:antialiased;transition:background-color .2s,color .2s}
+button,input,textarea,select{font-family:inherit}
+.studio-header{position:sticky;top:0;z-index:40;background:var(--ui-header-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--ui-border);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand-group{display:flex;align-items:center;gap:10px}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#0a66c2,#004182);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 6px rgba(10,102,194,.3)}
+.brand-title{font-size:15.5px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.brand-subtitle{font-size:11.5px;color:var(--ui-text-muted);font-weight:500}
+.header-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;font-size:12.5px;font-weight:600;border-radius:var(--ui-radius-sm);border:1px solid transparent;cursor:pointer;transition:all .16s;white-space:nowrap;line-height:1.2}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn-primary{background:var(--ui-primary);color:#fff;box-shadow:0 1px 3px rgba(10,102,194,.25)}
+.btn-primary:hover:not(:disabled){background:var(--ui-primary-hover)}
+.btn-secondary{background:var(--ui-surface);color:var(--ui-text);border-color:var(--ui-border-strong);box-shadow:var(--ui-shadow-sm)}
+.btn-secondary:hover:not(:disabled){background:var(--ui-surface-muted)}
+.btn-wallet{background:#18181b;color:#fff;border-color:#3f3f46;box-shadow:var(--ui-shadow-sm)}
+.btn-wallet:hover:not(:disabled){background:#000;border-color:#52525b}
+.btn-ghost{background:transparent;color:var(--ui-text-secondary)}
+.btn-ghost:hover:not(:disabled){background:var(--ui-surface-muted);color:var(--ui-text)}
+.btn-sm{padding:6px 10px;font-size:12px}
+.theme-toggle-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;font-size:12px;font-weight:600;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border-strong);background:var(--ui-surface-muted);color:var(--ui-text);cursor:pointer;transition:all .16s}
+.theme-toggle-btn:hover{border-color:var(--ui-primary)}
+.studio-main{display:grid;grid-template-columns:minmax(0,1fr) clamp(400px,36vw,500px);min-height:calc(100vh - 57px);width:100%;max-width:1560px;margin:0 auto}
+.preview-pane{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px;position:relative;min-width:0;background-image:radial-gradient(circle at 50% 45%,var(--ui-stage-glow) 0%,transparent 72%),linear-gradient(to right,var(--ui-stage-grid) 1px,transparent 1px),linear-gradient(to bottom,var(--ui-stage-grid) 1px,transparent 1px);background-size:100% 100%,28px 28px,28px 28px;touch-action:none}
+.preview-stage-wrapper{display:flex;flex-direction:column;align-items:center;gap:20px;position:sticky;top:86px;width:100%;max-width:100%}
+.card-stage-scaler{position:relative;display:flex;align-items:flex-start;justify-content:flex-start;flex-shrink:0;margin:0 auto}
+.card-perspective{perspective:1600px;width:var(--card-width);height:var(--card-height);user-select:none;touch-action:none;transform-origin:top left;transition:width .22s,height .22s}
+.card-tilt{width:100%;height:100%;transform-style:preserve-3d;transition:transform .18s ease-out;will-change:transform}
+.card-tilt.is-resting{transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.card-flipper{position:relative;width:100%;height:100%;transform-style:preserve-3d;cursor:grab;will-change:transform}
+.card-flipper.is-animating{transition:transform .78s cubic-bezier(.22,1,.36,1)}
+.card-flipper.is-orbiting{cursor:grabbing}
+.card-face{position:absolute;inset:0;width:var(--card-width);height:var(--card-height);border-radius:var(--card-radius);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 24px 48px -12px rgba(2,6,23,.34),0 8px 20px -6px rgba(2,6,23,.2),0 0 0 1px rgba(148,163,184,.16);display:flex;flex-direction:column;transition:border-radius .22s,width .22s,height .22s}
+.card-face-back{transform:rotateY(180deg)}
+.card-sheen{position:absolute;inset:0;pointer-events:none;z-index:4;background:linear-gradient(135deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.03) 38%,rgba(255,255,255,0) 60%);border-radius:var(--card-radius)}
+.card-pattern-layer{position:absolute;inset:0;pointer-events:none;z-index:1;background-repeat:repeat}
+.card-content-layer{position:relative;z-index:2;width:100%;height:100%;display:flex;flex-direction:column}
+.preview-controls{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:100%}
+.flip-pill-bar{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;background:var(--ui-surface);padding:6px 10px 6px 14px;border-radius:999px;border:1px solid var(--ui-border);box-shadow:var(--ui-shadow-md);max-width:100%}
+.side-indicator{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ui-text-secondary);padding-right:4px}
+.side-dot{width:7px;height:7px;border-radius:50%;background:var(--ui-primary)}
+.angle-readout{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ui-text-muted);padding:0 4px}
+.preview-hint{font-size:11.5px;color:var(--ui-text-muted);text-align:center;padding:0 8px}
+.controls-pane{background:var(--ui-surface);border-left:1px solid var(--ui-border);display:flex;flex-direction:column;height:calc(100vh - 57px);position:sticky;top:57px;min-width:0}
+.tabs-nav{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--ui-border);background:var(--ui-surface-muted);padding:8px 12px 0;gap:4px;flex-shrink:0}
+.tab-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 6px;border:none;background:transparent;color:var(--ui-text-muted);font-size:11.5px;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;border-radius:8px 8px 0 0;transition:all .16s}
+.tab-btn:hover{color:var(--ui-text);background:var(--ui-surface);opacity:.85}
+.tab-btn.is-active{color:var(--ui-primary);background:var(--ui-surface);border-bottom-color:var(--ui-primary);opacity:1}
+.tabs-body{flex:1;overflow-y:auto;padding:22px 24px 36px}
+.tab-panel{display:none;flex-direction:column;gap:22px}
+.tab-panel.is-active{display:flex}
+.control-section{display:flex;flex-direction:column;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--ui-border)}
+.control-section:last-child{border-bottom:none;padding-bottom:0}
+.section-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.section-title{font-size:13px;font-weight:700;color:var(--ui-text);text-transform:uppercase;letter-spacing:.05em}
+.section-desc{font-size:12px;color:var(--ui-text-muted);line-height:1.45}
+.field-group{display:flex;flex-direction:column;gap:6px}
+.field-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field-label-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.field-label{font-size:12.5px;font-weight:600;color:var(--ui-text-secondary)}
+.char-counter{font-size:11px;color:var(--ui-text-muted);font-variant-numeric:tabular-nums}
+.input-control,.textarea-control,.select-control{width:100%;padding:9px 12px;font-size:13.5px;color:var(--ui-text);background:var(--ui-surface);border:1px solid var(--ui-border-strong);border-radius:var(--ui-radius-sm);transition:border-color .15s,box-shadow .15s}
+.input-control:focus,.textarea-control:focus,.select-control:focus{outline:none;border-color:var(--ui-primary);box-shadow:0 0 0 3px rgba(10,102,194,.14)}
+.textarea-control{resize:vertical;min-height:68px;line-height:1.45}
+.input-with-btn{display:flex;gap:8px;align-items:stretch}
+.input-with-btn .input-control{flex:1;min-width:0}
+.status-banner{display:none;align-items:flex-start;gap:9px;padding:10px 12px;border-radius:var(--ui-radius-sm);font-size:12px;line-height:1.45;border:1px solid transparent}
+.status-banner.is-visible{display:flex}
+.status-banner.is-info{background:var(--ui-primary-soft);color:var(--ui-primary);border-color:rgba(56,139,253,.35)}
+.status-banner.is-success{background:var(--ui-success-soft);color:var(--ui-success);border-color:rgba(16,185,129,.35)}
+.status-banner.is-error{background:var(--ui-danger-soft);color:var(--ui-danger);border-color:rgba(239,68,68,.35)}
+.status-banner svg{flex-shrink:0;margin-top:1px}
+.spinner{width:14px;height:14px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:var(--ui-radius-sm);background:var(--ui-surface-muted);border:1px solid var(--ui-border)}
+.toggle-info{display:flex;flex-direction:column;gap:2px}
+.toggle-title{font-size:13px;font-weight:600;color:var(--ui-text)}
+.toggle-sub{font-size:11.5px;color:var(--ui-text-muted)}
+.switch{position:relative;display:inline-block;width:40px;height:22px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.switch-slider{position:absolute;cursor:pointer;inset:0;background:var(--ui-border-strong);transition:.2s;border-radius:999px}
+.switch-slider::before{position:absolute;content:"";height:16px;width:16px;left:3px;bottom:3px;background:#fff;transition:.2s;border-radius:50%;box-shadow:0 1px 3px rgba(15,23,42,.25)}
+.switch input:checked+.switch-slider{background:var(--ui-primary)}
+.switch input:checked+.switch-slider::before{transform:translateX(18px)}
+.segmented-group{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:var(--ui-surface-muted);padding:4px;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border)}
+.segmented-group.cols-2{grid-template-columns:repeat(2,1fr)}
+.segmented-group.cols-4{grid-template-columns:repeat(4,1fr)}
+.segmented-group.cols-5{grid-template-columns:repeat(5,1fr)}
+.seg-btn{padding:7px 6px;font-size:11.5px;font-weight:600;color:var(--ui-text-secondary);background:transparent;border:none;border-radius:6px;cursor:pointer;transition:all .15s;text-align:center}
+.seg-btn.is-active{background:var(--ui-surface);color:var(--ui-primary);box-shadow:var(--ui-shadow-sm)}
+.photo-upload-card{display:flex;flex-direction:column;gap:12px;padding:12px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:var(--ui-surface-muted)}
+.photo-upload-row{display:flex;align-items:center;gap:12px}
+.photo-thumb-wrap{width:54px;height:54px;border-radius:50%;overflow:hidden;background:var(--ui-border);border:1px solid var(--ui-border-strong);flex-shrink:0}
+.logo-thumb-wrap{width:64px;height:44px;border-radius:8px;overflow:hidden;background:#fff;border:1px solid var(--ui-border-strong);flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:4px}
+.logo-thumb{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.photo-thumb{width:100%;height:100%;object-fit:cover;display:block}
+.photo-actions{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.framing-sliders-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding-top:8px;border-top:1px solid var(--ui-border)}
+.mini-slider-box{display:flex;flex-direction:column;gap:4px}
+.mini-slider-head{display:flex;justify-content:space-between;font-size:11px;color:var(--ui-text-muted);font-weight:600}
+.placement-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.place-btn{padding:7px 6px;font-size:11px;font-weight:600;border:1.5px solid var(--ui-border);border-radius:7px;background:var(--ui-surface);color:var(--ui-text-secondary);cursor:pointer;transition:all .15s;text-align:center}
+.place-btn:hover{border-color:var(--ui-text-muted);color:var(--ui-text)}
+.place-btn.is-active{border-color:var(--ui-primary);background:var(--ui-primary-soft);color:var(--ui-primary)}
+.shape-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.shape-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px 6px;border:1.5px solid var(--ui-border);border-radius:var(--ui-radius-md);background:var(--ui-surface);cursor:pointer;transition:all .15s}
+.shape-card:hover{border-color:var(--ui-text-muted)}
+.shape-card.is-active{border-color:var(--ui-primary);background:var(--ui-primary-soft)}
+.shape-preview-icon{border:2px solid var(--ui-text-muted);background:var(--ui-wireframe-bg)}
+.shape-card.is-active .shape-preview-icon{border-color:var(--ui-primary);background:rgba(10,102,194,.12)}
+.shape-label{font-size:11.5px;font-weight:600;color:var(--ui-text);text-align:center}
+.layout-grid,.font-grid,.palette-grid,.pattern-grid,.badges-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.option-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:11px;border:1.5px solid var(--ui-border);border-radius:var(--ui-radius-md);background:var(--ui-surface);cursor:pointer;text-align:left;transition:all .16s}
+.option-card:hover,.font-card:hover,.palette-btn:hover,.pattern-btn:hover,.badge-toggle-card:hover{border-color:var(--ui-text-muted)}
+.option-card.is-active,.font-card.is-active,.palette-btn.is-active,.pattern-btn.is-active,.badge-toggle-card.is-active{border-color:var(--ui-primary);background:var(--ui-primary-soft)}
+.layout-wireframe{width:100%;height:44px;border-radius:6px;background:var(--ui-wireframe-bg);border:1px solid var(--ui-border);padding:6px;display:flex;gap:4px;overflow:hidden}
+.wf-block{background:var(--ui-wireframe-block);border-radius:3px}
+.option-card.is-active .wf-block.accent{background:var(--ui-primary)}
+.option-label{font-size:12px;font-weight:600;color:var(--ui-text)}
+.font-card{padding:11px 12px;border:1.5px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-surface);cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:3px}
+.font-sample{font-size:15px;font-weight:600;color:var(--ui-text)}
+.font-meta{font-size:11px;color:var(--ui-text-muted)}
+.palette-btn{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1.5px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-surface);cursor:pointer;text-align:left}
+.palette-swatch{width:28px;height:28px;border-radius:7px;border:1px solid rgba(148,163,184,.35);flex-shrink:0;overflow:hidden;display:flex}
+.palette-swatch span{flex:1;height:100%}
+.palette-name{font-size:12px;font-weight:600;color:var(--ui-text)}
+.color-pickers-row,.badge-position-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.color-picker-box{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid var(--ui-border-strong);border-radius:var(--ui-radius-sm);background:var(--ui-surface)}
+.color-picker-label{display:flex;flex-direction:column;gap:1px}
+.color-picker-label span:first-child{font-size:11.5px;font-weight:600;color:var(--ui-text-secondary)}
+.color-hex-code{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ui-text-muted);text-transform:uppercase}
+input[type="color"]{-webkit-appearance:none;appearance:none;width:30px;height:30px;border:1px solid var(--ui-border-strong);border-radius:6px;padding:0;cursor:pointer;background:none}
+input[type="color"]::-webkit-color-swatch-wrapper{padding:0}
+input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
+.pattern-btn{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1.5px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-surface);cursor:pointer;font-size:12px;font-weight:600;color:var(--ui-text);text-align:left}
+.pattern-btn.is-active{color:var(--ui-primary)}
+.pattern-thumb{width:24px;height:24px;border-radius:5px;border:1px solid var(--ui-border-strong);background-color:#f8fafc;flex-shrink:0}
+.range-row{display:flex;align-items:center;gap:12px}
+.range-slider{flex:1;width:100%;accent-color:var(--ui-primary);cursor:pointer}
+.range-value{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--ui-text-secondary);min-width:40px;text-align:right}
+.signature-pad-wrap{border:1px solid var(--ui-border-strong);border-radius:var(--ui-radius-md);background:#fff;background-image:linear-gradient(to bottom,transparent 84%,rgba(148,163,184,.28) 85%,transparent 86%);overflow:hidden;position:relative}
+#signatureCanvas{display:block;width:100%;height:132px;cursor:crosshair;touch-action:none}
+.signature-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font-size:12px;color:#94a3b8;font-weight:500}
+.signature-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ink-controls{display:flex;align-items:center;gap:8px}
+.ink-preset{width:22px;height:22px;border-radius:50%;border:2px solid var(--ui-border-strong);cursor:pointer;padding:0}
+.ink-preset.is-active{border-color:var(--ui-primary);box-shadow:0 0 0 2px var(--ui-surface),0 0 0 4px var(--ui-primary)}
+.badge-toggle-card{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border:1.5px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-surface);cursor:pointer;transition:all .15s}
+.badge-toggle-left{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--ui-text)}
+.badge-check-dot{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--ui-border-strong);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+.badge-toggle-card.is-active .badge-check-dot{background:var(--ui-primary);border-color:var(--ui-primary)}
+.badge-arrange-panel{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-md);background:var(--ui-surface-muted)}
+.arrange-presets-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+
+.card-avatar-frame{width:var(--avatar-size,84px);height:var(--avatar-size,84px);flex-shrink:0;overflow:hidden;background-color:rgba(255,255,255,.15);transition:width .18s,height .18s}
+.card-avatar{width:100%;height:100%;object-fit:cover;display:block}
+.avatar-circle{border-radius:50%;border:2.5px solid var(--card-accent-ring,rgba(255,255,255,.38))}
+.avatar-rounded{border-radius:18px;border:2.5px solid var(--card-accent-ring,rgba(255,255,255,.38))}
+.avatar-square{border-radius:0;border:2.5px solid var(--card-accent-ring,rgba(255,255,255,.38))}
+.avatar-bordered{border-radius:16px;border:3px solid var(--card-text,#fff);box-shadow:0 0 0 3px var(--card-secondary,#004182)}
+.card-company-logo-chip{display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.94);padding:3px 7px;border-radius:7px;box-shadow:0 2px 6px rgba(15,23,42,.12);max-width:74px;height:24px;flex-shrink:0}
+.card-company-logo-img{max-width:60px;max-height:18px;width:auto;height:auto;object-fit:contain;display:block}
+.card-name-row{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-width:0}
+.card-name{font-size:var(--dyn-name-size,21px);font-weight:700;line-height:1.15;letter-spacing:-.02em;color:var(--card-text);word-break:break-word}
+.verified-icon{flex-shrink:0;color:var(--card-verified-color)}
+.card-headline{font-size:var(--dyn-head-size,12.5px);font-weight:500;line-height:1.32;color:var(--card-muted);word-break:break-word;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card-meta-list{display:flex;flex-direction:column;gap:3.5px;min-width:0;flex:1}
+.card-meta-list.meta-wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;row-gap:3px;width:100%;flex:none}
+.card-meta-list.meta-wide .meta-item-email{grid-column:1 / -1}
+.card-meta-item{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:500;color:var(--card-muted);line-height:1.25;min-width:0;max-width:100%}
+.card-meta-item svg{flex-shrink:0;opacity:.88}
+.card-meta-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.card-qr-box{background:#fff;padding:5px;border-radius:10px;box-shadow:0 4px 12px rgba(15,23,42,.14);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid rgba(15,23,42,.08)}
+.card-qr-img{display:block;width:64px;height:64px}
+.card-brand-pill{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--card-muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.dyn-identity{display:flex;flex-direction:column;gap:8px;width:100%;min-width:0}
+.dyn-identity.place-left{align-items:flex-start;text-align:left}
+.dyn-identity.place-center{align-items:center;text-align:center}
+.dyn-identity.place-center .card-name-row{justify-content:center}
+.dyn-identity.place-right{align-items:flex-end;text-align:right}
+.dyn-identity.place-right .card-name-row{justify-content:flex-end}
+.dyn-identity.place-inline-left{flex-direction:row;align-items:center;gap:12px;text-align:left}
+.dyn-identity.place-inline-right{flex-direction:row-reverse;align-items:center;gap:12px;text-align:left}
+.dyn-text-col{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0;max-width:100%}
+
+.name-only-stage{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px;position:relative;text-align:center}
+.name-only-corner-mark{position:absolute;top:22px;left:24px;display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--card-muted)}
+.name-only-angled-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;max-width:270px}
+.name-only-title{font-weight:700;line-height:1.08;letter-spacing:-.03em;color:var(--card-text);word-break:break-word}
+.name-only-accent-bar{width:48px;height:3px;border-radius:2px;background-color:var(--card-accent-line)}
+.shape-circle .name-only-corner-mark{top:28px;left:50%;transform:translateX(-50%)}
+.shape-circle .name-only-angled-box,.format-landscape .name-only-angled-box{max-width:220px}
+
+.layout-linkedin-mobile .front-inner{height:100%;display:flex;flex-direction:column}
+.layout-linkedin-mobile .lm-banner{height:84px;background:linear-gradient(135deg,var(--card-secondary),var(--card-primary));padding:15px 22px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;color:var(--card-sec-text);flex-shrink:0;border-bottom:1px solid var(--card-divider)}
+.layout-linkedin-mobile .lm-banner .card-brand-pill{color:var(--card-sec-muted)}
+.layout-linkedin-mobile .lm-body{flex:1;padding:12px 22px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:0}
+.layout-linkedin-mobile .lm-avatar-overlap{margin-top:-50px;margin-bottom:8px;display:flex;align-items:flex-end;justify-content:space-between}
+.layout-linkedin-mobile .lm-badge-chip{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--card-divider);color:var(--card-text);background:rgba(255,255,255,.08)}
+.front-footer{padding-top:10px;border-top:1px solid var(--card-divider);display:flex;align-items:flex-end;justify-content:space-between;gap:10px;width:100%;flex-shrink:0}
+.layout-classic .front-inner{height:100%;padding:20px 22px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.layout-classic .front-top-bar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.layout-classic .front-hero{display:flex;flex-direction:column;align-items:center;gap:9px;width:100%;text-align:center}
+.layout-split .front-inner{height:100%;display:flex;flex-direction:column}
+.layout-split .split-header-band{height:112px;background-color:var(--card-secondary);padding:16px 22px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;color:var(--card-sec-text);flex-shrink:0}
+.layout-split .split-header-band .card-brand-pill{color:var(--card-sec-muted)}
+.layout-split .split-body{flex:1;padding:12px 22px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:0}
+.layout-split .split-avatar-overlap{margin-top:-50px;margin-bottom:8px;position:relative;z-index:3}
+.layout-typographic .front-inner{height:100%;padding:22px 22px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.layout-typographic .typo-rule{width:44px;height:3px;border-radius:2px;background-color:var(--card-accent-line)}
+.layout-editorial .front-inner{height:100%;padding:22px 22px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.layout-editorial .editorial-body{display:flex;flex-direction:column;gap:7px;margin:auto 0;padding-left:14px;border-left:3px solid var(--card-accent-line);min-width:0}
+.layout-sidebar .front-inner{height:100%;display:grid;grid-template-columns:54px 1fr}
+.layout-sidebar .sidebar-rail{background-color:var(--card-secondary);color:var(--card-sec-text);padding:20px 8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.layout-sidebar .sidebar-vertical-tag{writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--card-sec-muted)}
+.layout-sidebar .sidebar-main{padding:20px 18px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;min-height:0}
+.layout-architectural .front-inner{height:100%;padding:16px}
+.layout-architectural .arch-frame{height:100%;border:1.5px solid var(--card-divider);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:0}
+.layout-duo .front-inner{height:100%;display:grid;grid-template-rows:1fr minmax(96px,auto)}
+.layout-duo .duo-top{padding:20px 22px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:0}
+.layout-duo .duo-bottom{background-color:var(--card-secondary);color:var(--card-sec-text);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+.layout-duo .duo-bottom .card-meta-item{color:var(--card-sec-muted)}
+
+.format-square:not(.shape-circle) .front-inner{padding:14px 16px 12px;gap:6px}
+.format-square:not(.shape-circle).layout-linkedin-mobile .front-inner,.format-square:not(.shape-circle).layout-split .front-inner,.format-square:not(.shape-circle).layout-sidebar .front-inner,.format-square:not(.shape-circle).layout-duo .front-inner{padding:0;gap:0}
+.format-square:not(.shape-circle).layout-architectural .front-inner{padding:10px}
+.format-square:not(.shape-circle).layout-architectural .arch-frame{padding:12px 14px;gap:6px}
+.format-square:not(.shape-circle) .card-headline{font-size:10.4px;line-height:1.25;-webkit-line-clamp:2}
+.format-square:not(.shape-circle) .card-meta-list{gap:2px}
+.format-square:not(.shape-circle) .card-meta-list.meta-wide{column-gap:8px;row-gap:2px}
+.format-square:not(.shape-circle) .card-meta-item{font-size:9.4px;line-height:1.18}
+.format-square:not(.shape-circle) .front-footer{padding-top:7px;gap:8px}
+.format-square:not(.shape-circle) .split-header-band{height:50px;padding:9px 16px}
+.format-square:not(.shape-circle) .lm-banner{height:44px;padding:8px 16px}
+.format-square:not(.shape-circle) .lm-avatar-overlap,.format-square:not(.shape-circle) .split-avatar-overlap{margin-top:-28px;margin-bottom:4px}
+.format-square:not(.shape-circle) .lm-body,.format-square:not(.shape-circle) .split-body,.format-square:not(.shape-circle) .sidebar-main{padding:8px 16px 12px;gap:5px}
+.format-square:not(.shape-circle) .duo-top{padding:12px 16px 8px;gap:5px}
+.format-square:not(.shape-circle) .duo-bottom{padding:8px 16px}
+.format-square:not(.shape-circle).layout-duo .front-inner{grid-template-rows:1fr minmax(76px,auto)}
+.format-square:not(.shape-circle) .card-qr-box{padding:4px;border-radius:8px}
+.format-square:not(.shape-circle) .card-qr-img{width:44px;height:44px}
+.format-square:not(.shape-circle) .back-inner{padding:16px 20px 14px;justify-content:space-between}
+.format-square:not(.shape-circle) .back-top-label{font-size:9.5px}
+.format-square:not(.shape-circle) .back-qr-panel{gap:6px;margin-top:0}
+.format-square:not(.shape-circle) .back-qr-box{padding:7px;border-radius:12px}
+.format-square:not(.shape-circle) .back-qr-img{width:88px;height:88px}
+.format-square:not(.shape-circle) .back-name{font-size:15px}
+.format-square:not(.shape-circle) .back-handle{font-size:10px}
+.format-square:not(.shape-circle) .back-signature-slot{height:54px;padding-top:4px;overflow:hidden;flex-shrink:0}
+.format-square:not(.shape-circle) .back-signature-img{max-width:170px;max-height:34px}
+.format-square:not(.shape-circle) .back-signature-caption{font-size:8.5px}
+
+.circle-front-inner{height:100%;width:100%;padding:20px 44px 18px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:4px}
+.circle-front-inner .card-headline{font-size:10.2px;line-height:1.24;-webkit-line-clamp:2}
+.circle-meta-stack{display:flex;flex-direction:column;align-items:center;gap:2px;max-width:225px}
+.circle-meta-inline{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:9px;font-weight:500;color:var(--card-muted);max-width:218px;line-height:1.18}
+.circle-meta-inline svg{flex-shrink:0;opacity:.88}
+.circle-meta-inline span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.circle-front-inner .card-qr-box{padding:3.5px;border-radius:8px}
+.circle-front-inner .card-qr-img{width:38px;height:38px}
+.shape-circle .back-inner{padding:32px 54px 28px;justify-content:space-between}
+.shape-circle .back-top-label{font-size:9.5px}
+.shape-circle .back-qr-panel{gap:7px;margin-top:0}
+.shape-circle .back-qr-box{padding:7px;border-radius:12px}
+.shape-circle .back-qr-img{width:86px;height:86px}
+.shape-circle .back-name{font-size:15px}
+.shape-circle .back-handle{font-size:10px;max-width:195px}
+.shape-circle .back-signature-slot{height:56px;max-width:185px;padding-top:4px;overflow:hidden;flex-shrink:0}
+.shape-circle .back-signature-img{max-height:34px;max-width:165px}
+.shape-circle .back-signature-caption{font-size:8px}
+
+.wide-front-inner{height:100%;width:100%;display:flex;flex-direction:column;overflow:hidden}
+.wide-top-accent{height:34px;background:linear-gradient(135deg,var(--card-secondary),var(--card-primary));padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--card-sec-text);border-bottom:1px solid var(--card-divider);flex-shrink:0}
+.wide-top-accent .card-brand-pill{color:var(--card-sec-muted)}
+.wide-body-grid{flex:1;padding:10px 18px 12px;display:flex;align-items:stretch;justify-content:space-between;gap:12px;min-height:0;overflow:hidden}
+.wide-left-col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:5px}
+.wide-front-inner .dyn-identity{gap:6px}
+.wide-front-inner .card-headline{font-size:10.4px;line-height:1.22;-webkit-line-clamp:2}
+.wide-front-inner .card-meta-item{font-size:9.5px;line-height:1.2}
+.wide-right-col{display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;flex-shrink:0}
+.wide-front-inner .card-qr-img{width:58px;height:58px}
+.format-landscape .back-inner{padding:18px 20px;flex-direction:row;align-items:center;justify-content:space-between;text-align:left;gap:12px}
+.format-landscape .back-top-label{display:none}
+.format-landscape .back-qr-panel{flex-direction:row;margin-top:0;gap:12px;flex:1;min-width:0;align-items:center}
+.format-landscape .back-qr-box{padding:7px;border-radius:12px}
+.format-landscape .back-identity{align-items:flex-start;min-width:0;flex:1;max-width:none}
+.format-landscape .back-name{font-size:15.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.format-landscape .back-handle{max-width:100%;font-size:10px}
+.format-landscape .back-qr-img{width:88px;height:88px}
+.format-landscape .back-signature-slot{width:128px;height:108px;border-top:none;border-left:1px solid var(--card-divider);padding-top:0;padding-left:12px;flex-shrink:0;overflow:hidden}
+.format-landscape .back-signature-img{max-width:112px;max-height:76px}
+
+.back-inner{position:relative;height:100%;padding:26px 24px 22px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+.back-top-label{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--card-muted);display:inline-flex;align-items:center;gap:6px}
+.back-qr-panel{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:6px}
+.back-qr-box{background:#fff;padding:10px;border-radius:16px;box-shadow:0 10px 26px rgba(15,23,42,.16);border:1px solid rgba(15,23,42,.08)}
+.back-qr-img{display:block;width:140px;height:140px}
+.back-identity{display:flex;flex-direction:column;align-items:center;gap:3px;max-width:100%}
+.back-name{font-size:17px;font-weight:700;color:var(--card-text);letter-spacing:-.01em}
+.back-handle{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--card-muted);max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.back-signature-slot{width:100%;height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;border-top:1px solid var(--card-divider);padding-top:6px;overflow:hidden;flex-shrink:0}
+.back-signature-img{max-width:210px;max-height:54px;width:auto;height:auto;object-fit:contain;pointer-events:none}
+.back-signature-caption{font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--card-muted);opacity:.78;margin-top:2px}
+
+.card-badges-layer{position:absolute;inset:0;z-index:6;pointer-events:none}
+.card-badge-item{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:grab;touch-action:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:36px;height:36px;border-radius:10px;background:var(--card-badge-bg);color:var(--card-badge-fg);border:1px solid var(--card-badge-border);box-shadow:0 4px 12px rgba(15,23,42,.18);transition:box-shadow .15s,transform .12s}
+.card-badge-item.is-selected{box-shadow:0 0 0 2px #388bfd,0 6px 16px rgba(15,23,42,.28)}
+.card-badge-item.is-pill{width:auto;height:28px;padding:0 9px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.card-badge-item.is-pill svg{width:13px;height:13px}
+.card-badge-item:hover{box-shadow:0 6px 16px rgba(15,23,42,.26)}
+.card-badge-item.is-dragging{cursor:grabbing;transform:translate(-50%,-50%) scale(1.08);box-shadow:0 10px 24px rgba(15,23,42,.34);z-index:10}
+
+.modal-backdrop{position:fixed;inset:0;z-index:90;background:rgba(2,6,23,.65);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+.modal-backdrop.is-open{display:flex}
+.modal-dialog{width:100%;max-width:860px;max-height:92vh;overflow-y:auto;background:var(--ui-surface);color:var(--ui-text);border:1px solid var(--ui-border-strong);border-radius:20px;box-shadow:0 24px 64px rgba(0,0,0,.45);display:flex;flex-direction:column}
+.modal-header{padding:16px 20px;border-bottom:1px solid var(--ui-border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.modal-title-group{display:flex;align-items:center;gap:12px;min-width:0}
+.modal-title{font-size:15.5px;font-weight:700;color:var(--ui-text)}
+.modal-sub{font-size:12px;color:var(--ui-text-muted)}
+.modal-body{padding:20px;display:grid;grid-template-columns:330px 1fr;gap:24px;align-items:start}
+.wallet-pass-preview{width:100%;max-width:340px;margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:0 16px 36px rgba(2,6,23,.25);border:1px solid rgba(148,163,184,.2);display:flex;flex-direction:column}
+.wallet-pass-head{padding:15px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.14)}
+.wallet-pass-brand{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.02em}
+.wallet-pass-body{padding:18px;display:flex;flex-direction:column;gap:14px}
+.wallet-pass-person{display:flex;gap:12px;width:100%}
+.wallet-pass-avatar-frame{flex-shrink:0;overflow:hidden;background:rgba(255,255,255,.15)}
+.wallet-pass-avatar{width:100%;height:100%;object-fit:cover;display:block}
+.wallet-pass-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;font-size:11px}
+.wallet-meta-cell{min-width:0}
+.wallet-meta-val{font-weight:600;word-break:break-word;overflow-wrap:anywhere}
+.wallet-meta-label{opacity:.72;font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.wallet-pass-qr-wrap{background:#fff;border-radius:14px;padding:12px;margin:4px auto 0;display:inline-flex;flex-direction:column;align-items:center;gap:6px}
+.wallet-pass-qr-wrap img{width:132px;height:132px;display:block}
+.wallet-qr-caption{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:#334155}
+.wallet-actions-col{display:flex;flex-direction:column;gap:12px}
+.wallet-action-card{padding:13px 14px;border-radius:12px;border:1px solid var(--ui-border);background:var(--ui-surface-muted);display:flex;flex-direction:column;gap:8px}
+.wallet-action-title{font-size:13px;font-weight:700;color:var(--ui-text);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wallet-action-desc{font-size:12px;color:var(--ui-text-muted);line-height:1.45}
+.wallet-steps{padding-left:18px;font-size:12px;color:var(--ui-text-secondary);line-height:1.55}
+.nfc-badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--ui-primary-soft);color:var(--ui-primary)}
+.toast-container{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:120;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast-msg{background:#0f172a;color:#fff;border:1px solid rgba(148,163,184,.25);padding:10px 16px;border-radius:10px;font-size:13px;font-weight:500;box-shadow:0 10px 28px rgba(0,0,0,.35);display:inline-flex;align-items:center;gap:8px;animation:toastIn .22s ease}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+#qrStaging{position:fixed;left:-9999px;top:-9999px;visibility:hidden;pointer-events:none}
+
+@media (max-width:1024px){.studio-main{grid-template-columns:1fr}.preview-pane{padding:20px 14px;touch-action:pan-y}.preview-stage-wrapper{position:static;gap:16px}.controls-pane{height:auto;position:static;border-left:none;border-top:1px solid var(--ui-border)}.tabs-body{overflow-y:visible}}
+@media (max-width:760px){.modal-body{grid-template-columns:1fr}}
+@media (max-width:520px){.studio-header{padding:10px 12px}.tabs-body{padding:16px 14px 28px}.header-actions{width:100%;justify-content:flex-start}.header-actions .btn,.header-actions .theme-toggle-btn{padding:6px 9px;font-size:11.5px}.framing-sliders-grid,.field-row-2{grid-template-columns:1fr}.shape-grid,.placement-grid{grid-template-columns:repeat(2,1fr)}.arrange-presets-row{grid-template-columns:repeat(2,1fr)}.flip-pill-bar{padding:6px 10px;gap:6px;border-radius:14px}}
+</style>
+</head>
+<body>
+<header class="studio-header">
+  <div class="brand-group">
+    <div class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M14 9h4"/><path d="M14 13h4"/><path d="M6 16c.8-1.6 2-2.2 3-2.2s2.2.6 3 2.2"/></svg></div>
+    <div><div class="brand-title">Executive Card Studio</div><div class="brand-subtitle">LinkedIn, Contact QR, NFC &amp; Print Builder</div></div>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="theme-toggle-btn" id="studioThemeBtn" aria-label="Toggle studio theme"><span id="themeIconSlot"></span><span id="themeLabelSlot">Dark Mode</span></button>
+    <button type="button" class="btn btn-wallet btn-sm" id="openWalletModalBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/><circle cx="17" cy="14.5" r="1.2" fill="currentColor"/></svg>Wallet &amp; NFC</button>
+    <button type="button" class="btn btn-secondary btn-sm" id="copyLinkBtn">Share Link</button>
+    <button type="button" class="btn btn-primary btn-sm" id="exportFrontBtn">Front PNG</button>
+    <button type="button" class="btn btn-secondary btn-sm" id="exportBackBtn">Back PNG</button>
+    <button type="button" class="btn btn-secondary btn-sm" id="exportSheetBtn">Presentation Sheet</button>
+    <button type="button" class="btn btn-secondary btn-sm" id="exportPrintBtn">Print Sheet (Crop Marks)</button>
+    <button type="button" class="btn btn-ghost btn-sm" id="resetDefaultBtn">Reset</button>
+  </div>
+</header>
+
+<main class="studio-main">
+  <section class="preview-pane" id="previewPane" aria-label="Live Interactive Card Preview">
+    <div class="preview-stage-wrapper">
+      <div class="card-stage-scaler" id="cardStageScaler">
+        <div class="card-perspective" id="cardPerspective">
+          <div class="card-tilt is-resting" id="cardTilt">
+            <div class="card-flipper is-animating" id="cardFlipper" role="button" tabindex="0" aria-label="Business Card Preview">
+              <div class="card-face card-face-front" id="cardFront"><div class="card-pattern-layer" id="frontPatternLayer"></div><div class="card-sheen"></div><div class="card-content-layer" id="frontContentLayer"></div></div>
+              <div class="card-face card-face-back" id="cardBack"><div class="card-pattern-layer" id="backPatternLayer"></div><div class="card-sheen"></div><div class="card-content-layer" id="backContentLayer"></div><div class="card-badges-layer" id="backBadgesLayer"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="preview-controls">
+        <div class="flip-pill-bar">
+          <span class="side-indicator"><span class="side-dot"></span><span id="sideLabel">Front Side</span></span>
+          <span class="angle-readout" id="angleReadout">0&deg; / 0&deg;</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="flipCardBtn">Flip 180&deg;</button>
+          <button type="button" class="btn btn-primary btn-sm" id="spin360Btn">Spin 360&deg;</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="resetAngleBtn">Reset Angle</button>
+        </div>
+        <div class="preview-hint">Drag card for 360&deg; X/Y rotation &bull; Tap card to flip &bull; Drag badges on back</div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="controls-pane" aria-label="Card Customizer Controls">
+    <nav class="tabs-nav" role="tablist">
+      <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="profile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="layout"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg><span>Layout</span></button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="color"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg><span>Color</span></button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="accents"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg><span>Accents</span></button>
+    </nav>
+
+    <div class="tabs-body">
+      <div class="tab-panel is-active" id="tab-profile" role="tabpanel">
+        <div class="control-section">
+          <div class="section-header"><h2 class="section-title">LinkedIn Profile &amp; QR Mode</h2><button type="button" class="btn btn-ghost btn-sm" id="clearProfileFieldsBtn">New Profile</button></div>
+          <p class="section-desc">Paste a LinkedIn URL to import available public info, or switch QR Mode so anyone's camera instantly saves your full phone contact.</p>
+          <div class="field-group">
+            <label class="field-label" for="linkedinUrlInput">LinkedIn Profile URL</label>
+            <div class="input-with-btn"><input type="url" id="linkedinUrlInput" class="input-control" placeholder="https://www.linkedin.com/in/username" /><button type="button" class="btn btn-primary" id="fetchProfileBtn"><span id="fetchBtnText">Sync Profile</span></button></div>
+          </div>
+          <div class="status-banner" id="fetchStatusBanner" role="status" aria-live="polite"><span id="fetchStatusIcon"></span><span id="fetchStatusText"></span></div>
+          <div class="field-group"><span class="field-label">QR Code Scan Action</span>
+            <div class="segmented-group" id="qrModeGroup">
+              <button type="button" class="seg-btn" data-qr-mode="linkedin">LinkedIn URL</button>
+              <button type="button" class="seg-btn" data-qr-mode="vcard">Save Contact</button>
+              <button type="button" class="seg-btn" data-qr-mode="custom">Website URL</button>
+            </div>
+          </div>
+          <div class="toggle-row"><div class="toggle-info"><span class="toggle-title">Reset Card Data on Page Refresh</span><span class="toggle-sub">Keep OFF to auto-save your edits in browser</span></div><label class="switch"><input type="checkbox" id="resetDataOnRefreshToggle" /><span class="switch-slider"></span></label></div>
+        </div>
+
+        <div class="control-section">
+          <div class="section-header"><h2 class="section-title">Profile Photo, Size &amp; Placement</h2></div>
+          <div class="photo-upload-card">
+            <div class="photo-upload-row">
+              <div class="photo-thumb-wrap"><img id="photoThumbPreview" class="photo-thumb" alt="Profile preview" /></div>
+              <div class="photo-actions"><label class="btn btn-secondary btn-sm" for="photoFileInput">Upload Photo</label><input type="file" id="photoFileInput" accept="image/*" hidden /><button type="button" class="btn btn-ghost btn-sm" id="clearPhotoBtn">Use Initials</button></div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="photoUrlInput">Direct Image URL (LinkedIn / Web)</label>
+              <div class="input-with-btn"><input type="url" id="photoUrlInput" class="input-control" placeholder="Paste image link (media.licdn.com or direct URL)" /><button type="button" class="btn btn-secondary btn-sm" id="applyPhotoUrlBtn"><span id="applyPhotoBtnText">Apply</span></button></div>
+            </div>
+            <div class="framing-sliders-grid">
+              <div class="mini-slider-box"><div class="mini-slider-head"><span>Zoom</span><span id="photoZoomVal">1.00x</span></div><input type="range" id="photoZoomSlider" class="range-slider" min="1" max="2.4" step="0.05" /></div>
+              <div class="mini-slider-box"><div class="mini-slider-head"><span>Pan X</span><span id="photoPosXVal">50%</span></div><input type="range" id="photoPosXSlider" class="range-slider" min="0" max="100" step="1" /></div>
+              <div class="mini-slider-box"><div class="mini-slider-head"><span>Pan Y</span><span id="photoPosYVal">50%</span></div><input type="range" id="photoPosYSlider" class="range-slider" min="0" max="100" step="1" /></div>
+            </div>
+          </div>
+          <div class="field-group"><div class="field-label-row"><span class="field-label">Photo Box Size (Text Auto-Adjusts)</span><span class="range-value" id="photoSizeVal">84px</span></div><div class="range-row"><input type="range" id="photoSizeSlider" class="range-slider" min="48" max="128" step="2" /></div></div>
+          <div class="field-group"><span class="field-label">Photo Placement (Syncs Across Card &amp; Wallet)</span>
+            <div class="placement-grid" id="photoPlacementGroup">
+              <button type="button" class="place-btn" data-place="auto">Layout Default</button><button type="button" class="place-btn" data-place="left">Top Left</button><button type="button" class="place-btn" data-place="center">Top Center</button>
+              <button type="button" class="place-btn" data-place="right">Top Right</button><button type="button" class="place-btn" data-place="inline-left">Side Left</button><button type="button" class="place-btn" data-place="inline-right">Side Right</button>
+            </div>
+          </div>
+          <div class="field-group"><span class="field-label">Photo Frame Shape</span>
+            <div class="segmented-group cols-4" id="avatarFrameGroup">
+              <button type="button" class="seg-btn" data-frame="circle">Circle</button><button type="button" class="seg-btn" data-frame="rounded">Rounded</button><button type="button" class="seg-btn" data-frame="square">Right Angle</button><button type="button" class="seg-btn" data-frame="bordered">Bordered</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-section">
+          <div class="section-header"><h2 class="section-title">Company Logo / Brand Mark</h2></div>
+          <div class="photo-upload-card">
+            <div class="photo-upload-row">
+              <div class="logo-thumb-wrap" id="logoThumbWrap"><span style="font-size:10px;color:#64748b;font-weight:600;">No Logo</span></div>
+              <div class="photo-actions"><label class="btn btn-secondary btn-sm" for="companyLogoInput">Upload Logo</label><input type="file" id="companyLogoInput" accept="image/*" hidden /><button type="button" class="btn btn-ghost btn-sm" id="clearLogoBtn">Remove</button></div>
+            </div>
+            <div class="toggle-row"><div class="toggle-info"><span class="toggle-title">Show Company Logo on Card</span><span class="toggle-sub">Displays crisp logo badge on front &amp; wallet</span></div><label class="switch"><input type="checkbox" id="showCompanyLogoToggle" /><span class="switch-slider"></span></label></div>
+          </div>
+        </div>
+
+        <div class="control-section">
+          <div class="section-header"><h2 class="section-title">Executive Details</h2></div>
+          <div class="field-group"><label class="field-label" for="fullNameInput">Full Name</label><input type="text" id="fullNameInput" class="input-control" maxlength="54" placeholder="Enter full name" /></div>
+          <div class="field-group"><div class="field-label-row"><label class="field-label" for="headlineInput">Card Headline</label><span class="char-counter" id="headlineCounter">0 / 120</span></div><textarea id="headlineInput" class="textarea-control" maxlength="120" placeholder="Role, specialty, or executive summary"></textarea></div>
+          <div class="field-row-2">
+            <div class="field-group"><label class="field-label" for="companyInput">Company / Org</label><input type="text" id="companyInput" class="input-control" maxlength="60" placeholder="Organization name" /></div>
+            <div class="field-group"><label class="field-label" for="locationInput">Location</label><input type="text" id="locationInput" class="input-control" maxlength="60" placeholder="City, Country" /></div>
+          </div>
+          <div class="field-row-2">
+            <div class="field-group"><label class="field-label" for="phoneInput">Mobile Number</label><input type="tel" id="phoneInput" class="input-control" maxlength="32" placeholder="+91 98765 43210" /></div>
+            <div class="field-group"><label class="field-label" for="emailInput">Email Address</label><input type="email" id="emailInput" class="input-control" maxlength="72" placeholder="name@company.com" /></div>
+          </div>
+          <div class="field-group"><label class="field-label" for="websiteInput">Website / Portfolio / Booking URL</label><input type="url" id="websiteInput" class="input-control" maxlength="90" placeholder="https://meridiancloud.io or cal.com/arjun" /></div>
+          <div class="toggle-row"><div class="toggle-info"><span class="toggle-title">Show Company / Organization</span><span class="toggle-sub">Display organization tag on card front</span></div><label class="switch"><input type="checkbox" id="showCompanyToggle" /><span class="switch-slider"></span></label></div>
+          <div class="toggle-row"><div class="toggle-info"><span class="toggle-title">Show Location</span><span class="toggle-sub">Display city and region metadata</span></div><label class="switch"><input type="checkbox" id="showLocationToggle" /><span class="switch-slider"></span></label></div>
+          <div class="toggle-row"><div class="toggle-info"><span class="toggle-title">Show Mobile Number</span><span class="toggle-sub">Display phone number on card &amp; Wallet</span></div><label class="switch"><input type="checkbox" id="showPhoneToggle" /><span class="switch-slider"></span></label></div>
+          <div class="toggle-row"><div class="toggle-info"><span class="toggle-title">Show Email Address</span><span class="toggle-sub">Display email address on card &amp; Wallet</span></div><label class="switch"><input type="checkbox" id="showEmailToggle" /><span class="switch-slider"></span></label></div>
+          <div class="toggle-row"><div class="toggle-info"><span class="toggle-title">Show Website / Booking Link</span><span class="toggle-sub">Display portfolio, website, or Cal/WhatsApp</span></div><label class="switch"><input type="checkbox" id="showWebsiteToggle" /><span class="switch-slider"></span></label></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-layout" role="tabpanel">
+        <div class="control-section">
+          <div class="section-header"><h2 class="section-title">Card Shape &amp; Corner Style</h2></div>
+          <p class="section-desc">Each shape uses dedicated spacing so text, contact details, QR code, and signature remain aligned without clipping.</p>
+          <div class="shape-grid" id="cardShapePresetsGrid">
+            <button type="button" class="shape-card" data-shape-preset="portrait-rounded"><div class="shape-preview-icon" style="width:22px;height:32px;border-radius:6px;"></div><span class="shape-label">Portrait Rounded</span></button>
+            <button type="button" class="shape-card" data-shape-preset="portrait-sharp"><div class="shape-preview-icon" style="width:22px;height:32px;border-radius:0px;"></div><span class="shape-label">Right Angle (90&deg;)</span></button>
+            <button type="button" class="shape-card" data-shape-preset="square-rounded"><div class="shape-preview-icon" style="width:28px;height:28px;border-radius:6px;"></div><span class="shape-label">Square Rounded</span></button>
+            <button type="button" class="shape-card" data-shape-preset="square-sharp"><div class="shape-preview-icon" style="width:28px;height:28px;border-radius:0px;"></div><span class="shape-label">Square 90&deg;</span></button>
+            <button type="button" class="shape-card" data-shape-preset="circle"><div class="shape-preview-icon" style="width:28px;height:28px;border-radius:50%;"></div><span class="shape-label">Circle Card</span></button>
+            <button type="button" class="shape-card" data-shape-preset="landscape"><div class="shape-preview-icon" style="width:36px;height:22px;border-radius:5px;"></div><span class="shape-label">Wide Card</span></button>
+          </div>
+        </div>
+        <div class="control-section">
+          <div class="section-header"><h2 class="section-title">Front Display &amp; Name Angle</h2></div>
+          <div class="field-group"><span class="field-label">Card Content Mode</span><div class="segmented-group cols-2" id="frontModeGroup"><button type="button" class="seg-btn" data-front-mode="full">Full Profile Card</button><button type="button" class="seg-btn" data-front-mode="name-only">Name-Only Showcase</button></div></div>
+          <div id="nameOnlyOptionsBox" style="display:none;flex-direction:column;gap:10px;">
+            <div class="field-group"><span class="field-label">Name Angle / Orientation</span><div class="segmented-group cols-5" id="nameAngleGroup"><button type="button" class="seg-btn" data-name-angle="0">0&deg;</button><button type="button" class="seg-btn" data-name-angle="-15">-15&deg;</button><button type="button" class="seg-btn" data-name-angle="15">+15&deg;</button><button type="button" class="seg-btn" data-name-angle="-90">-90&deg;</button><button type="button" class="seg-btn" data-name-angle="90">+90&deg;</button></div></div>
+            <div class="field-group"><span class="field-label">Name Size</span><div class="segmented-group" id="nameScaleGroup"><button type="button" class="seg-btn" data-name-scale="compact">Compact</button><button type="button" class="seg-btn" data-name-scale="bold">Bold</button><button type="button" class="seg-btn" data-name-scale="statement">Statement</button></div></div>
+          </div>
+        </div>
+        <div class="control-section" id="layoutsSection"><div class="section-header"><h2 class="section-title">Executive Card Layouts (8)</h2></div><p class="section-desc">Applies to Portrait and Square formats (Circle and Wide use dedicated aligned layouts).</p><div class="layout-grid" id="layoutGrid"></div></div>
+        <div class="control-section"><div class="section-header"><h2 class="section-title">Typography</h2></div><p class="section-desc">Paired Google Fonts engineered for crisp legibility across print and mobile displays.</p><div class="font-grid" id="fontGrid"></div></div>
+      </div>
+
+      <div class="tab-panel" id="tab-color" role="tabpanel">
+        <div class="control-section"><div class="section-header"><h2 class="section-title">Corporate Color Palettes (12)</h2></div><div class="palette-grid" id="paletteGrid"></div></div>
+        <div class="control-section">
+          <div class="section-header"><h2 class="section-title">Custom Colors</h2></div>
+          <div class="toggle-row"><div class="toggle-info"><span class="toggle-title">Independent Front &amp; Back Colors</span><span class="toggle-sub">Apply distinct palettes to each side</span></div><label class="switch"><input type="checkbox" id="independentColorsToggle" /><span class="switch-slider"></span></label></div>
+          <div class="segmented-group cols-2" id="colorSideSelector" style="display:none;"><button type="button" class="seg-btn is-active" data-color-side="front">Front Colors</button><button type="button" class="seg-btn" data-color-side="back">Back Colors</button></div>
+          <div class="color-pickers-row">
+            <label class="color-picker-box"><div class="color-picker-label"><span>Primary</span><span class="color-hex-code" id="primaryHexLabel">#0A66C2</span></div><input type="color" id="primaryColorPicker" /></label>
+            <label class="color-picker-box"><div class="color-picker-label"><span>Secondary</span><span class="color-hex-code" id="secondaryHexLabel">#004182</span></div><input type="color" id="secondaryColorPicker" /></label>
+          </div>
+        </div>
+        <div class="control-section">
+          <div class="section-header"><h2 class="section-title">Background Pattern</h2></div>
+          <div class="pattern-grid" id="patternGrid"></div>
+          <div class="field-group" style="margin-top:6px;"><div class="field-label-row"><span class="field-label">Pattern Opacity</span><span class="range-value" id="patternOpacityVal">14%</span></div><div class="range-row"><input type="range" id="patternOpacitySlider" class="range-slider" min="0" max="40" step="1" /></div></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-accents" role="tabpanel">
+        <div class="control-section">
+          <div class="section-header"><h2 class="section-title">Back Card Signature</h2></div>
+          <p class="section-desc">Draw a custom signature or monogram. Auto-Contrast ensures visibility on light or dark card backs.</p>
+          <div class="signature-pad-wrap"><canvas id="signatureCanvas"></canvas><div class="signature-placeholder" id="signaturePlaceholder">Sign or draw monogram here</div></div>
+          <div class="signature-toolbar">
+            <div class="ink-controls"><span class="field-label" style="margin-right:2px;">Ink</span><button type="button" class="ink-preset" data-ink="#FFFFFF" style="background:#fff;" aria-label="White Ink"></button><button type="button" class="ink-preset" data-ink="#0F172A" style="background:#0f172a;" aria-label="Obsidian Ink"></button><button type="button" class="ink-preset" data-ink="#C59B43" style="background:#c59b43;" aria-label="Gold Ink"></button><input type="color" id="inkColorPicker" aria-label="Custom ink color" /></div>
+            <div style="display:flex;gap:6px;"><button type="button" class="btn btn-secondary btn-sm" id="undoSignatureBtn">Undo</button><button type="button" class="btn btn-ghost btn-sm" id="clearSignatureBtn">Clear</button></div>
+          </div>
+          <div class="field-group"><div class="field-label-row"><span class="field-label">Stroke Width</span><span class="range-value" id="strokeWidthVal">2.5px</span></div><div class="range-row"><input type="range" id="strokeWidthSlider" class="range-slider" min="1" max="6" step="0.5" /></div></div>
+          <div class="toggle-row"><div class="toggle-info"><span class="toggle-title">Auto-Contrast Signature Ink</span><span class="toggle-sub">Adapts ink automatically on light or dark backs</span></div><label class="switch"><input type="checkbox" id="autoSignatureContrastToggle" /><span class="switch-slider"></span></label></div>
+        </div>
+        <div class="control-section">
+          <div class="section-header"><h2 class="section-title">Industry Vector Badges</h2></div>
+          <p class="section-desc">Toggle badges onto the card back, drag directly on the card, or rearrange cleanly below.</p>
+          <div class="field-group"><span class="field-label">Badge Style</span><div class="segmented-group cols-2" id="badgeStyleGroup"><button type="button" class="seg-btn" data-badge-style="icon">Minimal Icon</button><button type="button" class="seg-btn" data-badge-style="pill">Executive Pill</button></div></div>
+          <div class="badges-grid" id="badgesGrid"></div>
+          <div class="badge-arrange-panel" id="badgeArrangePanel">
+            <div class="section-header"><span class="field-label">Rearrange Active Badges</span><button type="button" class="btn btn-ghost btn-sm" id="showBackForBadgesBtn">Focus Back</button></div>
+            <div class="arrange-presets-row"><button type="button" class="btn btn-secondary btn-sm" data-arrange-preset="corners">Corners</button><button type="button" class="btn btn-secondary btn-sm" data-arrange-preset="top">Top Row</button><button type="button" class="btn btn-secondary btn-sm" data-arrange-preset="sides">Side Rails</button><button type="button" class="btn btn-secondary btn-sm" data-arrange-preset="reset">Reset</button></div>
+            <div id="activeBadgeInspector" style="display:flex;flex-direction:column;gap:8px;padding-top:4px;border-top:1px solid var(--ui-border);">
+              <div class="field-group"><label class="field-label" for="selectedBadgeSelect">Select Badge to Position</label><select id="selectedBadgeSelect" class="select-control"></select></div>
+              <div class="badge-position-grid">
+                <div class="mini-slider-box"><div class="mini-slider-head"><span>Horizontal (X)</span><span id="badgePosXVal">20%</span></div><input type="range" id="badgePosXSlider" class="range-slider" min="8" max="92" step="1" /></div>
+                <div class="mini-slider-box"><div class="mini-slider-head"><span>Vertical (Y)</span><span id="badgePosYVal">16%</span></div><input type="range" id="badgePosYSlider" class="range-slider" min="8" max="92" step="1" /></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<div class="modal-backdrop" id="walletModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="walletModalTitle">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div class="modal-title-group">
+        <div style="width:36px;height:36px;border-radius:10px;background:#18181b;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/><circle cx="17" cy="14.5" r="1.2" fill="currentColor"/></svg></div>
+        <div><h2 class="modal-title" id="walletModalTitle">Google Wallet, vCard &amp; Web NFC Studio</h2><p class="modal-sub">Synced with your photo, logo, contact details, and QR action</p></div>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="closeWalletModalBtn">Close</button>
+    </div>
+    <div class="modal-body">
+      <div class="wallet-pass-preview" id="walletPassPreview"></div>
+      <div class="wallet-actions-col">
+        <div class="wallet-action-card">
+          <div class="wallet-action-title">1. Add to Google Wallet (Pass Image)</div>
+          <p class="wallet-action-desc">Generates a crisp Google Wallet Pass PNG matching your photo size, placement, logo, contacts, and active QR code.</p>
+          <ol class="wallet-steps"><li>Click <strong>Download Wallet Pass PNG</strong> below.</li><li>Open <strong>Google Wallet</strong> on Android &rarr; <strong>+ Add to Wallet</strong>.</li><li>Pick <strong>Photo</strong> / Everything else and select the downloaded PNG.</li></ol>
+          <button type="button" class="btn btn-primary btn-sm" id="downloadWalletPassBtn">Download Wallet Pass PNG</button>
+        </div>
+        <div class="wallet-action-card">
+          <div class="wallet-action-title"><span>2. Tap &amp; Write to Physical NFC Card</span><span class="nfc-badge" id="nfcSupportBadge">Checking...</span></div>
+          <p class="wallet-action-desc">Write your active QR URL (LinkedIn, Website, or Shareable Card link) straight onto an NTAG213/215 NFC card from Chrome on Android.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <select id="nfcTargetSelect" class="select-control" style="flex:1;min-width:150px;padding:6px 10px;font-size:12px;"><option value="active-url">Active Card URL (LinkedIn / Website)</option><option value="share-card">Full Interactive Digital Card Link</option></select>
+            <button type="button" class="btn btn-wallet btn-sm" id="writeNfcBtn">Write NFC Tag</button>
+          </div>
+        </div>
+        <div class="wallet-action-card">
+          <div class="wallet-action-title">3. Save Digital Contact Card (.vcf vCard)</div>
+          <p class="wallet-action-desc">Downloads a vCard 3.0 file with your HD photo, Name, Role, Company, Location, Mobile, Email, Website &amp; LinkedIn URL.</p>
+          <button type="button" class="btn btn-secondary btn-sm" id="downloadVcardBtn">Download Contact (.vcf)</button>
+        </div>
+        <div class="wallet-action-card">
+          <div class="wallet-action-title">4. Google Wallet API GenericObject JSON</div>
+          <p class="wallet-action-desc">Enterprise Issuer schema ready for <code style="font-size:11px;">pay.google.com/gp/v/save/&lt;JWT&gt;</code>.</p>
+          <button type="button" class="btn btn-secondary btn-sm" id="copyWalletJsonBtn">Copy Google Wallet JSON Payload</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="qrStaging" aria-hidden="true"></div>
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  const STORAGE_KEY = 'executive_linkedin_card_v10';
+  const THEME_STORAGE_KEY = 'executive_studio_theme_v1';
+
+  const SHAPE_PRESETS = {
+    'portrait-rounded': { format: 'portrait', width: 340, height: 520, radius: '24px', isCircle: false, scale: 1 },
+    'portrait-sharp': { format: 'portrait', width: 340, height: 520, radius: '0px', isCircle: false, scale: 1 },
+    'square-rounded': { format: 'square', width: 360, height: 360, radius: '18px', isCircle: false, scale: 0.76 },
+    'square-sharp': { format: 'square', width: 360, height: 360, radius: '0px', isCircle: false, scale: 0.76 },
+    'circle': { format: 'square', width: 380, height: 380, radius: '50%', isCircle: true, scale: 0.68 },
+    'landscape': { format: 'landscape', width: 440, height: 280, radius: '18px', isCircle: false, scale: 0.70 }
+  };
+
+  const LAYOUTS = [
+    { id: 'linkedin-mobile', name: 'LinkedIn Mobile' }, { id: 'classic', name: 'Classic Centered' },
+    { id: 'split', name: 'Split Header' }, { id: 'typographic', name: 'Minimalist Typographic' },
+    { id: 'editorial', name: 'Left-Aligned Editorial' }, { id: 'sidebar', name: 'Modern Sidebar' },
+    { id: 'architectural', name: 'Architectural Frame' }, { id: 'duo', name: 'Executive Split Duo' }
+  ];
+
+  const FONTS = [
+    { id: 'inter', name: 'Inter', stack: "'Inter', sans-serif", category: 'Modern Sans' },
+    { id: 'jakarta', name: 'Plus Jakarta Sans', stack: "'Plus Jakarta Sans', sans-serif", category: 'Geometric Sans' },
+    { id: 'playfair', name: 'Playfair Display', stack: "'Playfair Display', serif", category: 'Editorial Serif' },
+    { id: 'space', name: 'Space Grotesk', stack: "'Space Grotesk', sans-serif", category: 'Technical Sans' },
+    { id: 'mono', name: 'IBM Plex Mono', stack: "'IBM Plex Mono', monospace", category: 'Precision Mono' },
+    { id: 'cormorant', name: 'Cormorant Garamond', stack: "'Cormorant Garamond', serif", category: 'Classic Serif' }
+  ];
+
+  const PALETTES = [
+    { id: 'linkedin', name: 'LinkedIn Blue', primary: '#0A66C2', secondary: '#004182' },
+    { id: 'obsidian', name: 'Obsidian Slate', primary: '#0F172A', secondary: '#1E293B' },
+    { id: 'emerald', name: 'Deep Emerald', primary: '#064E3B', secondary: '#047857' },
+    { id: 'sand', name: 'Warm Sand', primary: '#F5EFE6', secondary: '#E4D5C1' },
+    { id: 'navy-gold', name: 'Navy Gold', primary: '#0B1B35', secondary: '#C59B43' },
+    { id: 'monochrome', name: 'Crisp Monochrome', primary: '#FFFFFF', secondary: '#111827' },
+    { id: 'burgundy', name: 'Royal Burgundy', primary: '#4C0519', secondary: '#881337' },
+    { id: 'platinum', name: 'Platinum Silver', primary: '#E2E8F0', secondary: '#334155' },
+    { id: 'indigo', name: 'Midnight Indigo', primary: '#1E1B4B', secondary: '#4338CA' },
+    { id: 'teal-graphite', name: 'Teal Graphite', primary: '#111827', secondary: '#0D9488' },
+    { id: 'espresso', name: 'Bronze Espresso', primary: '#271A14', secondary: '#B45309' },
+    { id: 'nordic-ice', name: 'Nordic Ice', primary: '#F0F9FF', secondary: '#0369A1' }
+  ];
+
+  const PATTERNS = [
+    { id: 'dots', name: 'Micro Dots' }, { id: 'grid', name: 'Architectural Grid' },
+    { id: 'diagonal', name: 'Fine Diagonal Lines' }, { id: 'topo', name: 'Topographic Contours' },
+    { id: 'mesh', name: 'Geometric Mesh' }, { id: 'grain', name: 'Subtle Grain' },
+    { id: 'border', name: 'Minimal Border' }, { id: 'solid', name: 'Solid Clean' }
+  ];
+
+  const VECTOR_BADGES = [
+    { id: 'leadership', name: 'Leadership', defaultX: 20, defaultY: 16, svg: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/></svg>' },
+    { id: 'engineering', name: 'Engineering', defaultX: 80, defaultY: 16, svg: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>' },
+    { id: 'design', name: 'Design', defaultX: 16, defaultY: 36, svg: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="1.5"/></svg>' },
+    { id: 'strategy', name: 'Strategy', defaultX: 84, defaultY: 36, svg: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>' },
+    { id: 'verified', name: 'Verified', defaultX: 20, defaultY: 56, svg: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>' },
+    { id: 'global', name: 'Global', defaultX: 80, defaultY: 56, svg: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>' },
+    { id: 'ai-data', name: 'AI & Data', defaultX: 16, defaultY: 74, svg: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>' },
+    { id: 'security', name: 'Cloud Security', defaultX: 84, defaultY: 74, svg: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' },
+    { id: 'finance', name: 'Finance & VC', defaultX: 28, defaultY: 26, svg: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>' },
+    { id: 'speaker', name: 'Speaker', defaultX: 72, defaultY: 26, svg: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>' },
+    { id: 'founder', name: 'Founder', defaultX: 28, defaultY: 66, svg: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' },
+    { id: 'network', name: 'Partnerships', defaultX: 72, defaultY: 66, svg: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>' }
+  ];
+
+  function createDefaultState() {
+    return {
+      linkedinUrl: 'https://www.linkedin.com/in/arjun-mehta', lastSyncedSlug: 'arjun-mehta', qrMode: 'linkedin', resetDataOnRefresh: false,
+      fullName: 'Arjun Mehta', headline: 'VP of Product Engineering & Distributed Cloud Architecture',
+      company: 'Meridian Cloud Systems', location: 'Bengaluru, India', phone: '+91 98765 43210', email: 'arjun.mehta@meridiancloud.io', websiteUrl: 'https://meridiancloud.io',
+      showCompany: true, showLocation: true, showPhone: true, showEmail: true, showWebsite: true,
+      companyLogoDataUrl: '', showCompanyLogo: true,
+      photoDataUrl: '', photoSourceUrl: '', photoZoom: 1, photoPosX: 50, photoPosY: 50, photoSize: 84, photoPlacement: 'auto', avatarFrame: 'circle',
+      shapePreset: 'portrait-rounded', frontMode: 'full', nameAngle: 0, nameScale: 'bold', layout: 'linkedin-mobile', font: 'inter', paletteId: 'linkedin',
+      independentColors: false, frontPrimary: '#0A66C2', frontSecondary: '#004182', backPrimary: '#0A66C2', backSecondary: '#004182',
+      pattern: 'dots', patternOpacity: 14, badgeStyle: 'icon',
+      signature: { inkColor: '#FFFFFF', strokeWidth: 2.5, autoContrast: true, strokes: [] },
+      badges: VECTOR_BADGES.map((b) => ({ id: b.id, enabled: b.id === 'leadership' || b.id === 'verified', x: b.defaultX, y: b.defaultY }))
+    };
+  }
+
+  let cardState = createDefaultState(), activeColorSide = 'front', currentQrDataUrl = '', isDraggingBadge = false, selectedBadgeId = 'leadership', rotX = 0, rotY = 0, qrDebounceTimer = null;
+
+  function getShapeSpec() { return SHAPE_PRESETS[cardState.shapePreset] || SHAPE_PRESETS['portrait-rounded']; }
+  function updateStageScale() {
+    const pane = document.getElementById('previewPane'), scaler = document.getElementById('cardStageScaler'), persp = document.getElementById('cardPerspective');
+    if (!pane || !scaler || !persp) return;
+    const spec = getShapeSpec(), pad = window.innerWidth <= 520 ? 28 : 40, availW = Math.max(240, pane.clientWidth - pad), scale = Math.min(1, availW / spec.width);
+    scaler.style.width = `${Math.round(spec.width * scale)}px`; scaler.style.height = `${Math.round(spec.height * scale)}px`;
+    persp.style.transform = scale < 0.999 ? `scale(${scale.toFixed(4)})` : 'none';
+  }
+  function applyCardGeometryCSS() {
+    const spec = getShapeSpec(), root = document.documentElement;
+    root.style.setProperty('--card-width', `${spec.width}px`); root.style.setProperty('--card-height', `${spec.height}px`); root.style.setProperty('--card-radius', spec.radius);
+    updateStageScale();
+  }
+  function extractSlugRaw(urlStr) {
+    try { const s = new URL(normalizeUrl(urlStr)).pathname.split('/').filter(Boolean), i = s.indexOf('in'); return (i !== -1 && s[i + 1] ? s[i + 1] : (s[s.length - 1] || '')).toLowerCase(); } catch (e) { return ''; }
+  }
+  function deepMergeState(base, incoming) {
+    const m = Object.assign({}, base, incoming);
+    if (/^(URL Source:|https?:\/\/)/i.test(m.fullName || '')) m.fullName = parseNameFromLinkedInSlug(m.linkedinUrl) || base.fullName;
+    m.photoSize = clamp(Number(m.photoSize) || 84, 48, 128);
+    if (!['linkedin', 'vcard', 'custom'].includes(m.qrMode)) m.qrMode = 'linkedin';
+    if (typeof m.showPhone !== 'boolean') m.showPhone = true;
+    if (typeof m.showEmail !== 'boolean') m.showEmail = true;
+    if (typeof m.showWebsite !== 'boolean') m.showWebsite = true;
+    if (typeof m.showCompanyLogo !== 'boolean') m.showCompanyLogo = true;
+    if (typeof m.phone !== 'string') m.phone = '';
+    if (typeof m.email !== 'string') m.email = '';
+    if (typeof m.websiteUrl !== 'string') m.websiteUrl = '';
+    if (typeof m.companyLogoDataUrl !== 'string') m.companyLogoDataUrl = '';
+    m.signature = Object.assign({}, base.signature, incoming && incoming.signature ? incoming.signature : {});
+    if (typeof m.signature.autoContrast !== 'boolean') m.signature.autoContrast = true;
+    if (!Array.isArray(m.signature.strokes)) m.signature.strokes = [];
+    const incB = Array.isArray(incoming && incoming.badges) ? incoming.badges : [];
+    m.badges = VECTOR_BADGES.map((d) => {
+      const f = incB.find((b) => b.id === d.id);
+      return f ? { id: d.id, enabled: Boolean(f.enabled), x: clamp(Number(f.x) || d.defaultX, 8, 92), y: clamp(Number(f.y) || d.defaultY, 8, 92) } : { id: d.id, enabled: false, x: d.defaultX, y: d.defaultY };
+    });
+    return m;
+  }
+  function loadInitialState() {
+    const hash = window.location.hash || '';
+    if (hash.startsWith('#card=') && window.LZString) {
+      try { const j = LZString.decompressFromEncodedURIComponent(hash.slice(6)); if (j) { cardState = deepMergeState(createDefaultState(), JSON.parse(j)); return; } } catch (e) {}
+    }
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.resetDataOnRefresh === true) { cardState = createDefaultState(); cardState.resetDataOnRefresh = true; localStorage.setItem(STORAGE_KEY, JSON.stringify(cardState)); }
+        else cardState = deepMergeState(createDefaultState(), parsed);
+      }
+    } catch (e) {}
+  }
+  function persistState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cardState)); } catch (e) {} }
+
+  function setupStudioTheme() {
+    const btn = document.getElementById('studioThemeBtn'), iconSlot = document.getElementById('themeIconSlot'), labelSlot = document.getElementById('themeLabelSlot');
+    const MOON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    const SUN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+    let theme = 'light';
+    try { theme = localStorage.getItem(THEME_STORAGE_KEY) || 'light'; } catch (e) {}
+    function apply(t) {
+      theme = t === 'dark' ? 'dark' : 'light'; document.documentElement.setAttribute('data-theme', theme);
+      iconSlot.innerHTML = theme === 'dark' ? SUN : MOON; labelSlot.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+      try { localStorage.setItem(THEME_STORAGE_KEY, theme); } catch (e) {}
+    }
+    btn.addEventListener('click', () => apply(theme === 'dark' ? 'light' : 'dark')); apply(theme);
+  }
+
+  function clamp(v, min, max) { return Math.min(max, Math.max(min, v)); }
+  function escapeHtml(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+  function hexToRgb(hex) { const c = String(hex || '#0A66C2').replace('#', ''), f = c.length === 3 ? c.split('').map((x) => x + x).join('') : c.padEnd(6, '0').slice(0, 6), n = parseInt(f, 16); return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 }; }
+  function getRelativeLuminance(hex) { const { r, g, b } = hexToRgb(hex); const [rs, gs, bs] = [r, g, b].map((v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); }); return 0.2126 * rs + 0.7152 * gs + 0.0722 * bs; }
+  function getContrastRatio(a, b) { const l1 = getRelativeLuminance(a), l2 = getRelativeLuminance(b); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); }
+  function getContrastTokens(bgHex) {
+    return getRelativeLuminance(bgHex) > 0.44
+      ? { isLight: true, text: '#0F172A', muted: 'rgba(15,23,42,.72)', divider: 'rgba(15,23,42,.14)', ring: 'rgba(15,23,42,.22)', verified: '#0A66C2', accentLine: '#0A66C2', patternInk: '#0F172A', badgeBg: 'rgba(255,255,255,.92)', badgeFg: '#0F172A', badgeBorder: 'rgba(15,23,42,.18)' }
+      : { isLight: false, text: '#FFFFFF', muted: 'rgba(248,250,252,.80)', divider: 'rgba(255,255,255,.18)', ring: 'rgba(255,255,255,.42)', verified: '#60A5FA', accentLine: '#93C5FD', patternInk: '#FFFFFF', badgeBg: 'rgba(15,23,42,.62)', badgeFg: '#F8FAFC', badgeBorder: 'rgba(255,255,255,.28)' };
+  }
+  function getInitials(name) { const p = String(name || 'Executive').trim().split(/\s+/).filter(Boolean); return !p.length ? 'EX' : (p.length === 1 ? p[0].slice(0, 2).toUpperCase() : (p[0][0] + p[p.length - 1][0]).toUpperCase()); }
+
+  function generateMonogramAvatarPng(name, primary, secondary) {
+    const size = 512, c = document.createElement('canvas'); c.width = size; c.height = size;
+    const ctx = c.getContext('2d'), grad = ctx.createLinearGradient(0, 0, size, size);
+    grad.addColorStop(0, secondary || '#004182'); grad.addColorStop(1, primary || '#0A66C2');
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, size, size);
+    const lightBg = getRelativeLuminance(primary || '#0A66C2') > 0.55 && getRelativeLuminance(secondary || '#004182') > 0.55;
+    ctx.strokeStyle = lightBg ? 'rgba(15,23,42,.22)' : 'rgba(255,255,255,.28)'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.arc(size / 2, size / 2, size / 2 - 30, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = lightBg ? '#0F172A' : '#FFFFFF'; ctx.font = '700 172px Inter, Arial, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(getInitials(name), size / 2, size / 2 + 6);
+    return c.toDataURL('image/png');
+  }
+
+  function getLiveAvatarSrc() { return cardState.photoDataUrl || generateMonogramAvatarPng(cardState.fullName, cardState.frontPrimary, cardState.frontSecondary); }
+  function getLiveAvatarImgStyle() {
+    if (!cardState.photoDataUrl) return 'object-fit:cover;object-position:50% 50%;transform:none;';
+    const z = Number(cardState.photoZoom) || 1, px = clamp(Number(cardState.photoPosX) || 50, 0, 100), py = clamp(Number(cardState.photoPosY) || 50, 0, 100);
+    return `object-fit:cover;object-position:${px}% ${py}%;transform:scale(${z});transform-origin:${px}% ${py}%;`;
+  }
+
+  async function bakeHighResAvatarPng(overrideFrame, applyFrameClip) {
+    const srcUrl = getLiveAvatarSrc();
+    return new Promise((resolve) => {
+      const img = new Image();
+      if (!srcUrl.startsWith('data:')) img.crossOrigin = 'anonymous';
+      img.referrerPolicy = 'no-referrer';
+      img.onload = () => {
+        try {
+          const size = 720, c = document.createElement('canvas'); c.width = size; c.height = size;
+          const ctx = c.getContext('2d'); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+          if (applyFrameClip) {
+            const frame = overrideFrame || cardState.avatarFrame || 'circle'; ctx.save();
+            if (frame === 'circle') { ctx.beginPath(); ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2); ctx.closePath(); ctx.clip(); }
+            else if (frame === 'rounded' || frame === 'bordered') { drawRoundedRectPath(ctx, 0, 0, size, size, 128); ctx.clip(); }
+          }
+          const iw = img.naturalWidth || size, ih = img.naturalHeight || size;
+          const z = cardState.photoDataUrl ? (Number(cardState.photoZoom) || 1) : 1;
+          const px = cardState.photoDataUrl ? ((Number(cardState.photoPosX) || 50) / 100) : 0.5;
+          const py = cardState.photoDataUrl ? ((Number(cardState.photoPosY) || 50) / 100) : 0.5;
+          const fs = Math.max(size / iw, size / ih) * z, dw = iw * fs, dh = ih * fs;
+          ctx.drawImage(img, (size - dw) * px, (size - dh) * py, dw, dh);
+          if (applyFrameClip) ctx.restore();
+          resolve(c.toDataURL('image/png'));
+        } catch (e) { resolve(''); }
+      };
+      img.onerror = () => resolve(''); img.src = srcUrl;
+    });
+  }
+
+  async function compressDataUrlForShare(dataUrl, maxDim, mime, quality) {
+    if (!dataUrl || !dataUrl.startsWith('data:image/')) return dataUrl || '';
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const s = Math.min(maxDim / img.width, maxDim / img.height, 1), c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(img.width * s)); c.height = Math.max(1, Math.round(img.height * s));
+          const ctx = c.getContext('2d');
+          if (mime === 'image/jpeg') { ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, c.width, c.height); }
+          ctx.drawImage(img, 0, 0, c.width, c.height); resolve(c.toDataURL(mime, quality));
+        } catch (e) { resolve(''); }
+      };
+      img.onerror = () => resolve(''); img.src = dataUrl;
+    });
+  }
+
+  function getPatternStyle(patternId, hexColor, opacityPct, customDims) {
+    const alpha = clamp(opacityPct, 0, 40) / 100;
+    if (patternId === 'solid' || alpha === 0) return { backgroundImage: 'none', backgroundSize: 'auto', opacity: 1 };
+    const spec = customDims || getShapeSpec(), { r, g, b } = hexToRgb(hexColor);
+    const stroke = `rgba(${r},${g},${b},${alpha.toFixed(3)})`, strokeSoft = `rgba(${r},${g},${b},${(alpha * 0.65).toFixed(3)})`;
+    let svg = '', size = '24px 24px';
+    switch (patternId) {
+      case 'dots': svg = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><circle cx="3" cy="3" r="1.15" fill="${stroke}"/></svg>`; size = '16px 16px'; break;
+      case 'grid': svg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="${stroke}" stroke-width="1"/></svg>`; size = '24px 24px'; break;
+      case 'diagonal': svg = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"><path d="M-2,14 L14,-2 M0,16 L16,0" stroke="${stroke}" stroke-width="1"/></svg>`; size = '14px 14px'; break;
+      case 'topo': svg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><path d="M0 30 Q30 10 60 30 T120 30 M0 60 Q30 40 60 60 T120 60 M0 90 Q30 70 60 90 T120 90" fill="none" stroke="${stroke}" stroke-width="1.2"/></svg>`; size = '120px 120px'; break;
+      case 'mesh': svg = `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><path d="M0 20 L20 0 L40 20 L20 40 Z" fill="none" stroke="${stroke}" stroke-width="0.9"/><circle cx="20" cy="20" r="1.3" fill="${strokeSoft}"/></svg>`; size = '40px 40px'; break;
+      case 'grain': svg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><circle cx="2" cy="4" r="0.8" fill="${stroke}"/><circle cx="11" cy="2" r="0.7" fill="${strokeSoft}"/><circle cx="19" cy="7" r="0.8" fill="${stroke}"/><circle cx="6" cy="14" r="0.7" fill="${stroke}"/><circle cx="15" cy="12" r="0.9" fill="${strokeSoft}"/><circle cx="21" cy="19" r="0.7" fill="${stroke}"/><circle cx="9" cy="21" r="0.8" fill="${strokeSoft}"/></svg>`; size = '24px 24px'; break;
+      case 'border': {
+        const w = spec.width, h = spec.height;
+        if (spec.isCircle) { const cx = w / 2; svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><circle cx="${cx}" cy="${cx}" r="${cx - 12}" fill="none" stroke="${stroke}" stroke-width="1.5"/><circle cx="${cx}" cy="${cx}" r="${cx - 17}" fill="none" stroke="${strokeSoft}" stroke-width="0.8"/></svg>`; }
+        else { const rN = parseInt(spec.radius, 10) || 0, rO = rN === 0 ? 0 : Math.max(4, rN - 6), rI = rN === 0 ? 0 : Math.max(2, rO - 4); svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect x="12" y="12" width="${w - 24}" height="${h - 24}" rx="${rO}" fill="none" stroke="${stroke}" stroke-width="1.5"/><rect x="17" y="17" width="${w - 34}" height="${h - 34}" rx="${rI}" fill="none" stroke="${strokeSoft}" stroke-width="0.8"/></svg>`; }
+        size = `${w}px ${h}px`; break;
+      }
+    }
+    return { backgroundImage: `url("data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}")`, backgroundSize: size, opacity: 1 };
+  }
+
+  async function fetchBlobAsDataUrl(url, signal) {
+    const res = await fetch(url, { signal }); if (!res.ok) throw new Error('HTTP');
+    const blob = await res.blob(); if (!blob.type.startsWith('image/')) throw new Error('Not image');
+    return new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = reject; r.readAsDataURL(blob); });
+  }
+  async function importRemoteImageAsDataUrl(rawUrl) {
+    const clean = String(rawUrl || '').trim(); if (!clean) return ''; if (clean.startsWith('data:')) return clean;
+    const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 9000);
+    for (const c of [clean, `https://wsrv.nl/?url=${encodeURIComponent(clean)}&w=900&h=900&fit=inside&output=png`, `https://api.allorigins.win/raw?url=${encodeURIComponent(clean)}`, `https://corsproxy.io/?${encodeURIComponent(clean)}`]) {
+      try { const d = await fetchBlobAsDataUrl(c, controller.signal); if (d) { clearTimeout(timer); return d; } } catch (e) {}
+    }
+    clearTimeout(timer); return '';
+  }
+
+  function normalizeUrl(raw, fallback) { const t = String(raw || '').trim(); return !t ? (fallback || 'https://www.linkedin.com') : (/^https?:\/\//i.test(t) ? t : 'https://' + t); }
+  function formatDisplayUrl(urlStr) {
+    try { const u = new URL(normalizeUrl(urlStr)); return (u.hostname.replace(/^www\./, '') + u.pathname.replace(/\/+$/, '')) || u.hostname; }
+    catch (e) { return String(urlStr || '').replace(/^https?:\/\/(www\.)?/i, '').replace(/\/+$/, ''); }
+  }
+  function parseNameFromLinkedInSlug(urlStr) {
+    try {
+      const segs = new URL(normalizeUrl(urlStr)).pathname.split('/').filter(Boolean), idx = segs.indexOf('in');
+      const slug = idx !== -1 && segs[idx + 1] ? segs[idx + 1] : (segs[segs.length - 1] || '');
+      if (!slug || slug.toLowerCase() === 'in') return '';
+      const rawParts = slug.split(/[-_]+/).filter(Boolean);
+      if (rawParts.length > 1 && /^[a-z0-9]{4,}$/i.test(rawParts[rawParts.length - 1]) && /\d/.test(rawParts[rawParts.length - 1])) rawParts.pop();
+      return rawParts.map((p) => p.replace(/\d+$/g, '')).flatMap((p) => p.replace(/([a-z])([A-Z])/g, '$1 $2').split(/\s+/)).filter(Boolean).map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+    } catch (e) { return ''; }
+  }
+
+  function buildCompactVcardForQr() {
+    const name = (cardState.fullName || 'Executive').trim(), parts = name.split(/\s+/);
+    const lines = ['BEGIN:VCARD', 'VERSION:3.0', `N:${parts.slice(1).join(' ')};${parts[0] || ''};;;`, `FN:${name}`];
+    if (cardState.company) lines.push(`ORG:${cardState.company.trim()}`);
+    if (cardState.headline) lines.push(`TITLE:${cardState.headline.trim().slice(0, 72)}`);
+    if (cardState.phone) lines.push(`TEL;TYPE=CELL:${cardState.phone.trim()}`);
+    if (cardState.email) lines.push(`EMAIL:${cardState.email.trim()}`);
+    if (cardState.websiteUrl) lines.push(`URL:${normalizeUrl(cardState.websiteUrl)}`);
+    else if (cardState.linkedinUrl) lines.push(`URL:${normalizeUrl(cardState.linkedinUrl)}`);
+    if (cardState.location) lines.push(`ADR;TYPE=WORK:;;${cardState.location.trim()};;;;`);
+    if (cardState.linkedinUrl && cardState.websiteUrl) lines.push(`NOTE:LinkedIn: ${normalizeUrl(cardState.linkedinUrl)}`);
+    lines.push('END:VCARD');
+    return lines.join('\n');
+  }
+
+  function getActiveQrMeta() {
+    if (cardState.qrMode === 'vcard') {
+      return { payload: buildCompactVcardForQr(), backLabel: 'Scan to Save Contact', subLabel: cardState.phone || cardState.email || formatDisplayUrl(cardState.linkedinUrl), level: window.QRCode ? window.QRCode.CorrectLevel.L : 1 };
+    }
+    if (cardState.qrMode === 'custom') {
+      const target = normalizeUrl(cardState.websiteUrl || cardState.linkedinUrl);
+      return { payload: target, backLabel: 'Scan to Visit Website', subLabel: formatDisplayUrl(target), level: window.QRCode ? window.QRCode.CorrectLevel.M : 0 };
+    }
+    const li = normalizeUrl(cardState.linkedinUrl);
+    return { payload: li, backLabel: 'Connect on LinkedIn', subLabel: formatDisplayUrl(li), level: window.QRCode ? window.QRCode.CorrectLevel.M : 0 };
+  }
+
+  function generateQrDataUrl() {
+    const staging = document.getElementById('qrStaging'); staging.innerHTML = '';
+    if (typeof window.QRCode !== 'function') return '';
+    const meta = getActiveQrMeta();
+    try {
+      new window.QRCode(staging, { text: meta.payload, width: 280, height: 280, colorDark: '#0F172A', colorLight: '#FFFFFF', correctLevel: meta.level });
+      const canvas = staging.querySelector('canvas'); if (canvas) return canvas.toDataURL('image/png');
+      const img = staging.querySelector('img'); return img ? img.src : '';
+    } catch (err) { return ''; }
+  }
+
+  function resolveSignatureInkForCard(strokeColor, backBgHex) {
+    const base = strokeColor || '#FFFFFF';
+    if (!cardState.signature.autoContrast || getContrastRatio(base, backBgHex) >= 2.6) return base;
+    return getRelativeLuminance(backBgHex) > 0.44 ? '#0F172A' : '#FFFFFF';
+  }
+  function drawSmoothStrokes(ctx, strokes, width, height, backBgHex) {
+    ctx.clearRect(0, 0, width, height); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (const stroke of strokes) {
+      const pts = stroke.points; if (!pts || !pts.length) continue;
+      const color = backBgHex ? resolveSignatureInkForCard(stroke.color, backBgHex) : (stroke.color || '#FFFFFF');
+      ctx.strokeStyle = color; ctx.lineWidth = (stroke.width || 2.5) * (width / 300); ctx.beginPath();
+      if (pts.length === 1) { ctx.arc(pts[0][0] * width, pts[0][1] * height, ctx.lineWidth / 2, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill(); continue; }
+      ctx.moveTo(pts[0][0] * width, pts[0][1] * height);
+      for (let i = 1; i < pts.length - 1; i++) ctx.quadraticCurveTo(pts[i][0] * width, pts[i][1] * height, ((pts[i][0] + pts[i + 1][0]) / 2) * width, ((pts[i][1] + pts[i + 1][1]) / 2) * height);
+      const last = pts[pts.length - 1]; ctx.lineTo(last[0] * width, last[1] * height); ctx.stroke();
+    }
+  }
+  function renderSignatureDataUrl(backBgHex) {
+    const strokes = cardState.signature.strokes || []; if (!strokes.length) return '';
+    const off = document.createElement('canvas'); off.width = 720; off.height = 280;
+    drawSmoothStrokes(off.getContext('2d'), strokes, off.width, off.height, backBgHex);
+    return off.toDataURL('image/png');
+  }
+
+  const VERIFIED_SVG = '<svg class="verified-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-label="Verified"><path d="M12 2l2.39 1.72 2.94-.18.92 2.81 2.47 1.6-.68 2.87 1.38 2.61-1.92 2.23-.16 2.94-2.81.91-1.6 2.47-2.87-.68L12 22l-2.06-2.12-2.87.68-1.6-2.47-2.81-.91-.16-2.94-1.92-2.23 1.38-2.61-.68-2.87 2.47-1.6.92-2.81 2.94.18L12 2zm-1.1 13.4l5.2-5.2-1.4-1.4-3.8 3.8-1.7-1.7-1.4 1.4 3.1 3.1z"/></svg>';
+  const LINKEDIN_MONO_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>';
+  const COMPANY_SVG = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>';
+  const LOCATION_SVG = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+  const PHONE_SVG = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+  const EMAIL_SVG = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>';
+  const WEBSITE_SVG = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
+
+  function getActiveMetaItems() {
+    const items = [], c = (cardState.company || '').trim(), l = (cardState.location || '').trim(), p = (cardState.phone || '').trim(), e = (cardState.email || '').trim(), w = (cardState.websiteUrl || '').trim();
+    if (cardState.showCompany && c) items.push({ key: 'company', icon: COMPANY_SVG, text: c });
+    if (cardState.showLocation && l) items.push({ key: 'location', icon: LOCATION_SVG, text: l });
+    if (cardState.showPhone && p) items.push({ key: 'phone', icon: PHONE_SVG, text: p });
+    if (cardState.showEmail && e) items.push({ key: 'email', icon: EMAIL_SVG, text: e });
+    if (cardState.showWebsite && w) items.push({ key: 'website', icon: WEBSITE_SVG, text: formatDisplayUrl(w) });
+    return items;
+  }
+  function buildMetaListHtml(items, useWideGrid) {
+    if (!items.length) return '<div class="card-meta-list"></div>';
+    return `<div class="${useWideGrid ? 'card-meta-list meta-wide' : 'card-meta-list'}">${items.map((it) => `<div class="card-meta-item${useWideGrid && it.key === 'email' ? ' meta-item-email' : ''}" title="${escapeHtml(it.text)}">${it.icon}<span class="card-meta-text">${escapeHtml(it.text)}</span></div>`).join('')}</div>`;
+  }
+  function getCompanyLogoHtml() {
+    if (!cardState.showCompanyLogo || !cardState.companyLogoDataUrl) return '';
+    return `<span class="card-company-logo-chip"><img class="card-company-logo-img" src="${cardState.companyLogoDataUrl}" alt="Company Logo" /></span>`;
+  }
+
+  function getDynamicMetrics(spec) {
+    const raw = clamp(Number(cardState.photoSize) || 84, 48, 128);
+    let effAvatar = Math.round(raw * spec.scale);
+    const isInline = cardState.photoPlacement === 'inline-left' || cardState.photoPlacement === 'inline-right';
+    const isStacked = cardState.photoPlacement === 'left' || cardState.photoPlacement === 'center' || cardState.photoPlacement === 'right';
+    if (spec.isCircle) effAvatar = isInline ? Math.min(effAvatar, 68) : Math.min(effAvatar, 76);
+    else if (spec.format === 'landscape') effAvatar = isStacked ? Math.min(effAvatar, 58) : Math.min(effAvatar, 80);
+    else if (spec.format === 'square') effAvatar = Math.min(effAvatar, 86);
+    let baseName = spec.format === 'portrait' ? 21 : (spec.isCircle ? 16 : 17), baseHead = spec.format === 'portrait' ? 12.2 : 10.6;
+    if (raw > 100) { baseName -= 1.8; baseHead -= 0.6; } else if (raw < 66) { baseName += 1.4; }
+    if (isInline && raw > 92) { baseName -= 1.2; baseHead -= 0.5; }
+    return { avatarPx: effAvatar, namePx: `${Math.max(13.5, baseName).toFixed(1)}px`, headPx: `${Math.max(9.6, baseHead).toFixed(1)}px` };
+  }
+  function buildAdaptiveIdentityBlock(avatarHtml, nameRowHtml, headlineHtml) {
+    return `<div class="dyn-identity place-${cardState.photoPlacement}">${avatarHtml}<div class="dyn-text-col">${nameRowHtml}${headlineHtml}</div></div>`;
+  }
+
+  function renderFrontCard() {
+    applyCardGeometryCSS();
+    const spec = getShapeSpec(), cardFront = document.getElementById('cardFront');
+    const patternLayer = document.getElementById('frontPatternLayer'), contentLayer = document.getElementById('frontContentLayer');
+    const fontObj = FONTS.find((f) => f.id === cardState.font) || FONTS[0];
+    const primary = cardState.frontPrimary, secondary = cardState.frontSecondary;
+    const tokens = getContrastTokens(primary), secTokens = getContrastTokens(secondary), metrics = getDynamicMetrics(spec);
+
+    cardFront.style.backgroundColor = primary; cardFront.style.fontFamily = fontObj.stack;
+    cardFront.style.setProperty('--card-primary', primary); cardFront.style.setProperty('--card-secondary', secondary);
+    cardFront.style.setProperty('--card-text', tokens.text); cardFront.style.setProperty('--card-muted', tokens.muted);
+    cardFront.style.setProperty('--card-divider', tokens.divider); cardFront.style.setProperty('--card-accent-ring', tokens.ring);
+    cardFront.style.setProperty('--card-verified-color', tokens.verified); cardFront.style.setProperty('--card-accent-line', tokens.accentLine);
+    cardFront.style.setProperty('--card-sec-text', secTokens.text); cardFront.style.setProperty('--card-sec-muted', secTokens.muted);
+    cardFront.style.setProperty('--avatar-size', `${metrics.avatarPx}px`);
+    cardFront.style.setProperty('--dyn-name-size', metrics.namePx); cardFront.style.setProperty('--dyn-head-size', metrics.headPx);
+
+    const pat = getPatternStyle(cardState.pattern, tokens.patternInk, cardState.patternOpacity);
+    patternLayer.style.backgroundImage = pat.backgroundImage; patternLayer.style.backgroundSize = pat.backgroundSize;
+    cardFront.className = `card-face card-face-front layout-${cardState.layout} format-${spec.format}${spec.isCircle ? ' shape-circle' : ''}`;
+    const name = escapeHtml(cardState.fullName || 'Executive Name'), logoHtml = getCompanyLogoHtml();
+
+    if (cardState.frontMode === 'name-only') {
+      const fontSize = { compact: '26px', bold: '34px', statement: '42px' }[cardState.nameScale] || '34px';
+      contentLayer.innerHTML = `<div class="name-only-stage"><div class="name-only-corner-mark">${logoHtml || `${LINKEDIN_MONO_SVG}<span>LinkedIn</span>`}</div><div class="name-only-angled-box" style="transform:rotate(${Number(cardState.nameAngle) || 0}deg);"><div class="card-name-row" style="justify-content:center;"><span class="name-only-title" style="font-size:${fontSize};">${name}</span>${VERIFIED_SVG}</div><div class="name-only-accent-bar"></div></div></div>`;
+      return;
+    }
+
+    const avatarSrc = getLiveAvatarSrc(), avatarImgStyle = getLiveAvatarImgStyle();
+    const headline = escapeHtml(cardState.headline || ''), company = escapeHtml(cardState.company || '');
+    const metaItems = getActiveMetaItems();
+    const useWideMeta = (spec.format === 'landscape' && metaItems.length >= 3) || (spec.format === 'square' && !spec.isCircle && metaItems.length >= 4);
+    const metaHtml = buildMetaListHtml(metaItems, useWideMeta);
+    const avatarHtml = `<div class="card-avatar-frame avatar-${cardState.avatarFrame}"><img class="card-avatar" src="${avatarSrc}" style="${avatarImgStyle}" alt="${name}" referrerpolicy="no-referrer" /></div>`;
+    const qrHtml = `<div class="card-qr-box"><img class="card-qr-img" src="${currentQrDataUrl}" alt="Scannable QR Code" /></div>`;
+    const nameRowHtml = `<div class="card-name-row"><span class="card-name">${name}</span>${VERIFIED_SVG}</div>`;
+    const headlineHtml = headline ? `<p class="card-headline">${headline}</p>` : '';
+    const isCustomPlace = cardState.photoPlacement !== 'auto';
+    const topRightBrand = logoHtml || `<span class="card-brand-pill">${cardState.showCompany && company ? company : 'Mobile Card'}</span>`;
+
+    let html = '';
+    if (spec.isCircle) {
+      const compLoc = [], phoneItem = metaItems.find((i) => i.key === 'phone'), emailItem = metaItems.find((i) => i.key === 'email'), webItem = metaItems.find((i) => i.key === 'website');
+      metaItems.forEach((it) => { if (it.key === 'company' || it.key === 'location') compLoc.push(escapeHtml(it.text)); });
+      const bodyBlock = isCustomPlace ? buildAdaptiveIdentityBlock(avatarHtml, nameRowHtml, headlineHtml) : `<div class="dyn-identity place-center">${avatarHtml}<div class="dyn-text-col">${nameRowHtml}${headlineHtml}</div></div>`;
+      const rows = [];
+      if (compLoc.length) rows.push(`<div class="circle-meta-inline"><span>${compLoc.join(' &bull; ')}</span></div>`);
+      if (phoneItem) rows.push(`<div class="circle-meta-inline">${PHONE_SVG}<span>${escapeHtml(phoneItem.text)}</span></div>`);
+      if (emailItem) rows.push(`<div class="circle-meta-inline">${EMAIL_SVG}<span>${escapeHtml(emailItem.text)}</span></div>`);
+      if (webItem && rows.length < 3) rows.push(`<div class="circle-meta-inline">${WEBSITE_SVG}<span>${escapeHtml(webItem.text)}</span></div>`);
+      html = `<div class="circle-front-inner">${logoHtml || `<span class="card-brand-pill">${LINKEDIN_MONO_SVG}<span>LinkedIn</span></span>`}${bodyBlock}<div style="display:flex;flex-direction:column;align-items:center;gap:4px;">${rows.length ? `<div class="circle-meta-stack">${rows.join('')}</div>` : ''}${qrHtml}</div></div>`;
+    } else if (spec.format === 'landscape') {
+      const effPlace = isCustomPlace ? cardState.photoPlacement : 'inline-left';
+      html = `<div class="wide-front-inner"><div class="wide-top-accent"><span class="card-brand-pill">${LINKEDIN_MONO_SVG}<span>LinkedIn</span></span>${logoHtml || `<span class="card-brand-pill">${cardState.showCompany && company ? company : 'Executive Card'}</span>`}</div><div class="wide-body-grid"><div class="wide-left-col"><div class="dyn-identity place-${effPlace}">${avatarHtml}<div class="dyn-text-col">${nameRowHtml}${headlineHtml}</div></div>${metaHtml}</div><div class="wide-right-col">${qrHtml}</div></div></div>`;
+    } else {
+      switch (cardState.layout) {
+        case 'linkedin-mobile': {
+          const body = isCustomPlace ? buildAdaptiveIdentityBlock(avatarHtml, nameRowHtml, headlineHtml) : `<div><div class="lm-avatar-overlap">${avatarHtml}<span class="lm-badge-chip">Verified Profile</span></div><div class="dyn-text-col">${nameRowHtml}${headlineHtml}</div></div>`;
+          html = `<div class="front-inner"><div class="lm-banner"><span class="card-brand-pill">${LINKEDIN_MONO_SVG}<span>LinkedIn</span></span>${topRightBrand}</div><div class="lm-body">${body}<div class="front-footer">${metaHtml}${qrHtml}</div></div></div>`; break;
+        }
+        case 'split': {
+          const body = isCustomPlace ? buildAdaptiveIdentityBlock(avatarHtml, nameRowHtml, headlineHtml) : `<div><div class="split-avatar-overlap">${avatarHtml}</div><div class="dyn-text-col">${nameRowHtml}${headlineHtml}</div></div>`;
+          html = `<div class="front-inner"><div class="split-header-band"><span class="card-brand-pill">${LINKEDIN_MONO_SVG}<span>LinkedIn</span></span>${topRightBrand}</div><div class="split-body">${body}<div class="front-footer">${metaHtml}${qrHtml}</div></div></div>`; break;
+        }
+        case 'typographic': {
+          const body = isCustomPlace ? buildAdaptiveIdentityBlock(avatarHtml, nameRowHtml, headlineHtml) : `${avatarHtml}<div class="dyn-text-col" style="margin:auto 0;">${nameRowHtml}<div class="typo-rule"></div>${headlineHtml}</div>`;
+          html = `<div class="front-inner"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><span class="card-brand-pill">${LINKEDIN_MONO_SVG}<span>Profile</span></span>${logoHtml || `<span class="card-brand-pill">${cardState.showCompany && company ? company : ''}</span>`}</div>${body}<div class="front-footer">${metaHtml}${qrHtml}</div></div>`; break;
+        }
+        case 'editorial': {
+          const body = isCustomPlace ? buildAdaptiveIdentityBlock(avatarHtml, nameRowHtml, headlineHtml) : `<div style="display:flex;justify-content:space-between;align-items:flex-start;">${avatarHtml}${qrHtml}</div><div class="editorial-body"><span class="card-brand-pill">${LINKEDIN_MONO_SVG}<span>Executive Profile</span></span>${nameRowHtml}${headlineHtml}</div>`;
+          html = `<div class="front-inner">${body}<div class="front-footer">${metaHtml}${isCustomPlace ? qrHtml : (logoHtml || '<span class="card-brand-pill" style="opacity:.75;flex-shrink:0;">Scan QR</span>')}</div></div>`; break;
+        }
+        case 'sidebar': {
+          const body = isCustomPlace ? buildAdaptiveIdentityBlock(avatarHtml, nameRowHtml, headlineHtml) : `<div class="dyn-identity place-left">${avatarHtml}<div class="dyn-text-col">${nameRowHtml}${headlineHtml}</div></div>`;
+          html = `<div class="front-inner"><div class="sidebar-rail"><span style="display:inline-flex;">${LINKEDIN_MONO_SVG}</span><span class="sidebar-vertical-tag">${cardState.showCompany && company ? company : 'Executive Network'}</span><span style="width:18px;height:2px;background:currentColor;opacity:.45;"></span></div><div class="sidebar-main">${logoHtml ? `<div style="display:flex;justify-content:flex-end;">${logoHtml}</div>` : ''}${body}<div class="front-footer">${metaHtml}${qrHtml}</div></div></div>`; break;
+        }
+        case 'architectural': {
+          const body = isCustomPlace ? buildAdaptiveIdentityBlock(avatarHtml, nameRowHtml, headlineHtml) : `<div class="dyn-identity place-inline-left">${avatarHtml}<div class="dyn-text-col">${nameRowHtml}</div></div>${headlineHtml}`;
+          html = `<div class="front-inner"><div class="arch-frame"><div style="display:flex;justify-content:space-between;align-items:center;"><span class="card-brand-pill">${LINKEDIN_MONO_SVG}<span>Executive</span></span>${logoHtml || '<span class="card-brand-pill">Verified</span>'}</div>${body}<div class="front-footer">${metaHtml}${qrHtml}</div></div></div>`; break;
+        }
+        case 'duo': {
+          const body = isCustomPlace ? buildAdaptiveIdentityBlock(avatarHtml, nameRowHtml, headlineHtml) : `<div class="dyn-identity place-left">${avatarHtml}<div class="dyn-text-col">${nameRowHtml}${headlineHtml}</div></div>`;
+          html = `<div class="front-inner"><div class="duo-top"><div style="display:flex;justify-content:space-between;align-items:center;"><span class="card-brand-pill">${LINKEDIN_MONO_SVG}<span>LinkedIn</span></span>${logoHtml || VERIFIED_SVG}</div>${body}</div><div class="duo-bottom">${metaHtml}${qrHtml}</div></div>`; break;
+        }
+        default: {
+          const body = isCustomPlace ? buildAdaptiveIdentityBlock(avatarHtml, nameRowHtml, headlineHtml) : `<div class="front-hero">${avatarHtml}${nameRowHtml}${headline ? `<p class="card-headline" style="max-width:270px;">${headline}</p>` : ''}</div>`;
+          html = `<div class="front-inner"><div class="front-top-bar"><span class="card-brand-pill">${LINKEDIN_MONO_SVG}<span>LinkedIn</span></span>${topRightBrand}</div>${body}<div class="front-footer">${metaHtml}${qrHtml}</div></div>`; break;
+        }
+      }
+    }
+    contentLayer.innerHTML = html;
+    const avatarEl = contentLayer.querySelector('.card-avatar');
+    if (avatarEl && cardState.photoDataUrl) avatarEl.onerror = () => { avatarEl.style.transform = 'none'; avatarEl.src = generateMonogramAvatarPng(cardState.fullName, primary, secondary); };
+  }
+
+  function renderBackCard() {
+    applyCardGeometryCSS();
+    const spec = getShapeSpec(), cardBack = document.getElementById('cardBack');
+    const patternLayer = document.getElementById('backPatternLayer'), contentLayer = document.getElementById('backContentLayer'), badgesLayer = document.getElementById('backBadgesLayer');
+    const fontObj = FONTS.find((f) => f.id === cardState.font) || FONTS[0];
+    const primary = cardState.independentColors ? cardState.backPrimary : cardState.frontPrimary;
+    const secondary = cardState.independentColors ? cardState.backSecondary : cardState.frontSecondary;
+    const tokens = getContrastTokens(primary);
+
+    cardBack.className = `card-face card-face-back format-${spec.format}${spec.isCircle ? ' shape-circle' : ''}`;
+    cardBack.style.backgroundColor = primary; cardBack.style.fontFamily = fontObj.stack;
+    cardBack.style.setProperty('--card-primary', primary); cardBack.style.setProperty('--card-secondary', secondary);
+    cardBack.style.setProperty('--card-text', tokens.text); cardBack.style.setProperty('--card-muted', tokens.muted);
+    cardBack.style.setProperty('--card-divider', tokens.divider); cardBack.style.setProperty('--card-badge-bg', tokens.badgeBg);
+    cardBack.style.setProperty('--card-badge-fg', tokens.badgeFg); cardBack.style.setProperty('--card-badge-border', tokens.badgeBorder);
+
+    const pat = getPatternStyle(cardState.pattern, tokens.patternInk, cardState.patternOpacity);
+    patternLayer.style.backgroundImage = pat.backgroundImage; patternLayer.style.backgroundSize = pat.backgroundSize;
+
+    const name = escapeHtml(cardState.fullName || 'Executive Name'), qrMeta = getActiveQrMeta(), handle = escapeHtml(qrMeta.subLabel);
+    const sigDataUrl = renderSignatureDataUrl(primary), logoHtml = getCompanyLogoHtml();
+    const topIcon = cardState.qrMode === 'vcard' ? PHONE_SVG : (cardState.qrMode === 'custom' ? WEBSITE_SVG : LINKEDIN_MONO_SVG);
+
+    contentLayer.innerHTML = `<div class="back-inner"><div class="back-top-label">${logoHtml || `${topIcon}<span>${escapeHtml(qrMeta.backLabel)}</span>`}</div><div class="back-qr-panel"><div class="back-qr-box"><img class="back-qr-img" src="${currentQrDataUrl}" alt="Scannable QR Code" /></div><div class="back-identity"><div class="back-name">${name}</div><div class="back-handle">${handle}</div></div></div><div class="back-signature-slot">${sigDataUrl ? `<img class="back-signature-img" src="${sigDataUrl}" alt="Custom signature" />` : '<div style="height:36px;"></div>'}<span class="back-signature-caption">Authorized Signature</span></div></div>`;
+
+    badgesLayer.innerHTML = '';
+    cardState.badges.forEach((bState) => {
+      if (!bState.enabled) return;
+      const def = VECTOR_BADGES.find((b) => b.id === bState.id); if (!def) return;
+      const clamped = clampBadgeCoords(bState.x, bState.y);
+      const el = document.createElement('div'), isPill = cardState.badgeStyle === 'pill';
+      el.className = `card-badge-item${isPill ? ' is-pill' : ''}${selectedBadgeId === def.id ? ' is-selected' : ''}`;
+      el.dataset.badgeId = def.id; el.title = `${def.name} (Drag to reposition)`;
+      el.style.left = `${clamped.x}%`; el.style.top = `${clamped.y}%`;
+      el.innerHTML = isPill ? `${def.svg}<span>${escapeHtml(def.name)}</span>` : def.svg;
+      attachBadgeDrag(el, bState);
+      badgesLayer.appendChild(el);
+    });
+  }
+
+  function renderAll() {
+    currentQrDataUrl = generateQrDataUrl();
+    renderFrontCard(); renderBackCard(); updatePhotoThumbnail(); updateLogoThumbnail();
+    if (document.getElementById('walletModalBackdrop').classList.contains('is-open')) renderWalletPassPreview();
+    persistState();
+  }
+  function scheduleDebouncedRender() { clearTimeout(qrDebounceTimer); qrDebounceTimer = setTimeout(() => renderAll(), 140); }
+  function updatePhotoThumbnail() {
+    const thumb = document.getElementById('photoThumbPreview');
+    if (thumb) { thumb.src = getLiveAvatarSrc(); thumb.style.cssText = getLiveAvatarImgStyle(); thumb.onerror = () => { thumb.style.transform = 'none'; thumb.src = generateMonogramAvatarPng(cardState.fullName, cardState.frontPrimary, cardState.frontSecondary); }; }
+  }
+  function updateLogoThumbnail() {
+    const wrap = document.getElementById('logoThumbWrap'); if (!wrap) return;
+    wrap.innerHTML = cardState.companyLogoDataUrl ? `<img class="logo-thumb" src="${cardState.companyLogoDataUrl}" alt="Company logo preview" />` : '<span style="font-size:10px;color:#64748b;font-weight:600;">No Logo</span>';
+  }
+  function clampBadgeCoords(x, y) {
+    let cx = clamp(Math.round(x), 8, 92), cy = clamp(Math.round(y), 8, 92);
+    if (getShapeSpec().isCircle) { const dx = cx - 50, dy = cy - 50, dist = Math.hypot(dx, dy); if (dist > 40) { cx = Math.round(50 + (dx / dist) * 40); cy = Math.round(50 + (dy / dist) * 40); } }
+    return { x: cx, y: cy };
+  }
+
+  function attachBadgeDrag(el, bState) {
+    let sx = 0, sy = 0, ox = bState.x, oy = bState.y, rect = null;
+    el.addEventListener('click', (e) => e.stopPropagation());
+    el.addEventListener('pointerdown', (e) => {
+      e.stopPropagation(); e.preventDefault(); isDraggingBadge = true; selectedBadgeId = bState.id;
+      el.classList.add('is-dragging'); el.setPointerCapture(e.pointerId);
+      rect = document.getElementById('cardBack').getBoundingClientRect();
+      sx = e.clientX; sy = e.clientY; ox = bState.x; oy = bState.y; syncBadgeArrangeInspector();
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!isDraggingBadge || !rect || !el.hasPointerCapture(e.pointerId)) return;
+      const clamped = clampBadgeCoords(ox + ((e.clientX - sx) / rect.width) * 100, oy + ((e.clientY - sy) / rect.height) * 100);
+      bState.x = clamped.x; bState.y = clamped.y; el.style.left = `${bState.x}%`; el.style.top = `${bState.y}%`; syncBadgeArrangeInspector(true);
+    });
+    const end = (e) => {
+      if (!isDraggingBadge) return; isDraggingBadge = false; el.classList.remove('is-dragging');
+      if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
+      renderBackCard(); persistState();
+    };
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  }
+
+  function syncBadgeArrangeInspector(slidersOnly) {
+    const enabled = cardState.badges.filter((b) => b.enabled), insp = document.getElementById('activeBadgeInspector');
+    const sel = document.getElementById('selectedBadgeSelect'), xs = document.getElementById('badgePosXSlider'), ys = document.getElementById('badgePosYSlider');
+    const xv = document.getElementById('badgePosXVal'), yv = document.getElementById('badgePosYVal');
+    if (!enabled.length) { insp.style.display = 'none'; return; }
+    insp.style.display = 'flex';
+    if (!enabled.some((b) => b.id === selectedBadgeId)) selectedBadgeId = enabled[0].id;
+    if (!slidersOnly) sel.innerHTML = enabled.map((b) => { const d = VECTOR_BADGES.find((x) => x.id === b.id); return `<option value="${b.id}" ${b.id === selectedBadgeId ? 'selected' : ''}>${escapeHtml(d ? d.name : b.id)}</option>`; }).join('');
+    const active = enabled.find((b) => b.id === selectedBadgeId) || enabled[0];
+    xs.value = active.x; ys.value = active.y; xv.textContent = `${Math.round(active.x)}%`; yv.textContent = `${Math.round(active.y)}%`;
+  }
+
+  function applyBadgeArrangePreset(preset) {
+    const enabled = cardState.badges.filter((b) => b.enabled);
+    if (!enabled.length) { showToast('Enable at least one badge first.'); return; }
+    const isC = getShapeSpec().isCircle;
+    if (preset === 'reset') enabled.forEach((b) => { const d = VECTOR_BADGES.find((x) => x.id === b.id); if (d) { const c = clampBadgeCoords(d.defaultX, d.defaultY); b.x = c.x; b.y = c.y; } });
+    else if (preset === 'corners') { const pts = isC ? [[26, 26], [74, 26], [26, 74], [74, 74], [14, 50], [86, 50]] : [[16, 14], [84, 14], [16, 84], [84, 84], [16, 50], [84, 50]]; enabled.forEach((b, i) => { const p = pts[i % pts.length]; b.x = p[0]; b.y = p[1]; }); }
+    else if (preset === 'top') enabled.forEach((b, i) => { const c = clampBadgeCoords(enabled.length === 1 ? 50 : Math.round(20 + (60 * i) / (enabled.length - 1)), isC ? 22 : 14); b.x = c.x; b.y = c.y; });
+    else if (preset === 'sides') enabled.forEach((b, i) => { const c = clampBadgeCoords(i % 2 === 0 ? (isC ? 18 : 14) : (isC ? 82 : 86), clamp(24 + Math.floor(i / 2) * 22, 16, 82)); b.x = c.x; b.y = c.y; });
+    renderBackCard(); syncBadgeArrangeInspector(); persistState();
+  }
+
+  function applyCardRotation(animate) {
+    const flipper = document.getElementById('cardFlipper'), cardFront = document.getElementById('cardFront'), cardBack = document.getElementById('cardBack');
+    flipper.classList.toggle('is-animating', Boolean(animate));
+    flipper.style.transform = `rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg)`;
+    const isFront = Math.cos((rotX * Math.PI) / 180) * Math.cos((rotY * Math.PI) / 180) >= 0;
+    cardFront.style.pointerEvents = isFront ? 'auto' : 'none'; cardBack.style.pointerEvents = isFront ? 'none' : 'auto';
+    document.getElementById('sideLabel').textContent = isFront ? 'Front Side' : 'Back Side';
+    document.getElementById('angleReadout').textContent = `${Math.round(((rotX % 360) + 360) % 360)}\u00B0 / ${Math.round(((rotY % 360) + 360) % 360)}\u00B0`;
+  }
+  function focusFlatBackSide() { rotX = Math.round(rotX / 360) * 360; rotY = Math.round(rotY / 360) * 360 + 180; applyCardRotation(true); }
+
+  function setup3DInteractions() {
+    const pane = document.getElementById('previewPane'), persp = document.getElementById('cardPerspective'), tilt = document.getElementById('cardTilt'), flipper = document.getElementById('cardFlipper');
+    let orbiting = false, moved = 0, lx = 0, ly = 0;
+    function flip() { const isFront = Math.cos((rotX * Math.PI) / 180) * Math.cos((rotY * Math.PI) / 180) >= 0; rotX = Math.round(rotX / 360) * 360; rotY = Math.round(rotY / 360) * 360 + (isFront ? 180 : 0); applyCardRotation(true); }
+    document.getElementById('flipCardBtn').addEventListener('click', flip);
+    document.getElementById('spin360Btn').addEventListener('click', () => { rotX = Math.round(rotX / 360) * 360; rotY += 360; applyCardRotation(true); });
+    document.getElementById('resetAngleBtn').addEventListener('click', () => { rotX = 0; rotY = 0; applyCardRotation(true); });
+    pane.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.flip-pill-bar') || e.target.closest('.card-badge-item') || isDraggingBadge) return;
+      if (window.innerWidth <= 1024 && !e.target.closest('#cardPerspective')) return;
+      orbiting = true; moved = 0; lx = e.clientX; ly = e.clientY;
+      flipper.classList.add('is-orbiting'); flipper.classList.remove('is-animating');
+      tilt.classList.add('is-resting'); tilt.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      pane.setPointerCapture(e.pointerId);
+    });
+    pane.addEventListener('pointermove', (e) => {
+      if (orbiting) { const dx = e.clientX - lx, dy = e.clientY - ly; moved += Math.hypot(dx, dy); lx = e.clientX; ly = e.clientY; rotY += dx * 0.65; rotX -= dy * 0.65; applyCardRotation(false); return; }
+      if (e.pointerType === 'mouse' && !isDraggingBadge && e.target.closest('#cardPerspective')) {
+        const r = persp.getBoundingClientRect(); tilt.classList.remove('is-resting');
+        tilt.style.transform = `rotateX(${(-((e.clientY - r.top) / r.height - .5) * 12).toFixed(2)}deg) rotateY(${(((e.clientX - r.left) / r.width - .5) * 14).toFixed(2)}deg)`;
+      }
+    });
+    const end = (e) => {
+      if (!orbiting) return; orbiting = false; flipper.classList.remove('is-orbiting');
+      if (pane.hasPointerCapture(e.pointerId)) pane.releasePointerCapture(e.pointerId);
+      if (moved < 6 && e.target.closest('#cardFlipper')) flip();
+    };
+    pane.addEventListener('pointerup', end); pane.addEventListener('pointercancel', end);
+    persp.addEventListener('pointerleave', () => { if (!orbiting) { tilt.classList.add('is-resting'); tilt.style.transform = 'rotateX(0deg) rotateY(0deg)'; } });
+    flipper.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); rotY += 45; applyCardRotation(true); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); rotY -= 45; applyCardRotation(true); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); rotX += 45; applyCardRotation(true); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); rotX -= 45; applyCardRotation(true); }
+    });
+    applyCardRotation(false);
+  }
+
+  function showFetchBanner(type, message) {
+    const b = document.getElementById('fetchStatusBanner'), i = document.getElementById('fetchStatusIcon'), t = document.getElementById('fetchStatusText');
+    b.className = `status-banner is-visible is-${type}`; t.textContent = message;
+    const icons = {
+      success: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>',
+      info: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+      error: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>'
+    };
+    i.innerHTML = icons[type] || icons.info;
+  }
+
+  function isInvalidTitle(title) {
+    const t = String(title || '').trim().toLowerCase();
+    return !t || t.length < 2 || t === 'linkedin' || t.startsWith('url source:') || t.startsWith('http://') || t.startsWith('https://') || t.startsWith('warning:') || t.includes('target url returned error') || t.includes('error 999') || t.includes('sign in') || t.includes('sign up') || t.includes('join linkedin') || t.includes('security verification') || t.includes('authwall') || t.includes('log in');
+  }
+  function extractProfile(title, desc, imgUrl) {
+    if (isInvalidTitle(title)) return null;
+    const clean = String(title || '').replace(/\s*\|\s*LinkedIn\s*$/i, '').replace(/\s*-\s*LinkedIn\s*$/i, '').trim();
+    if (isInvalidTitle(clean)) return null;
+    const segs = clean.split(/\s+-\s+/), name = segs[0] ? segs[0].trim() : '';
+    if (isInvalidTitle(name)) return null;
+    let headline = ''; const rawD = String(desc || '').trim();
+    if (rawD && !rawD.toLowerCase().includes('sign in to view')) headline = rawD.replace(/^View\s+[^’']+['’]s\s+profile\s+on\s+LinkedIn[^.]*\.\s*/i, '').trim();
+    if (!headline && segs.length > 1) headline = segs.slice(1).join(' - ');
+    const u = String(imgUrl || '').toLowerCase();
+    const photo = u && !u.includes('static.licdn.com/sc/h/') && !u.includes('linkedin-logo') && !u.includes('bug-icon') ? imgUrl : '';
+    return { name, headline, photo };
+  }
+
+  async function handleLinkedInFetch() {
+    const input = document.getElementById('linkedinUrlInput'), btn = document.getElementById('fetchProfileBtn'), btnText = document.getElementById('fetchBtnText');
+    const raw = input.value.trim(); if (!raw) { showFetchBanner('error', 'Please enter a LinkedIn profile URL.'); return; }
+    const normalized = normalizeUrl(raw), newSlug = extractSlugRaw(normalized), diff = Boolean(newSlug && newSlug !== cardState.lastSyncedSlug);
+    cardState.linkedinUrl = normalized; input.value = normalized; btn.disabled = true; btnText.innerHTML = '<span class="spinner"></span>';
+    const ctrl = new AbortController(), tid = setTimeout(() => ctrl.abort(), 11000);
+    let extracted = null, used = '';
+    const jobs = [
+      { n: 'Microlink', f: async () => { const r = await fetch(`https://api.microlink.io/?url=${encodeURIComponent(normalized)}`, { signal: ctrl.signal }); const j = await r.json(); const d = j && j.status === 'success' ? j.data : null; if (!d || String(d.url || '').includes('authwall')) throw 0; return extractProfile(d.title, d.description, d.image && d.image.url); } },
+      { n: 'Reader', f: async () => { const r = await fetch(`https://r.jina.ai/${normalized}`, { signal: ctrl.signal }); const md = await r.text(); if (/Warning:[ \t]*Target URL|error\s*999|authwall|sign\s+in/i.test(md)) throw 0; const tm = md.match(/^Title:[ \t]*([^\r\n]+)$/m), im = md.match(/!\[[^\]]*\]\((https:\/\/media\.licdn\.com\/dms\/image[^)\s]+)\)/i); return extractProfile(tm ? tm[1] : '', '', im ? im[1] : ''); } },
+      { n: 'OpenGraph', f: async () => { const r = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(normalized)}`, { signal: ctrl.signal }); const j = await r.json(); if (!j || !j.contents) throw 0; const doc = new DOMParser().parseFromString(j.contents, 'text/html'); return extractProfile(doc.querySelector('meta[property="og:title"]')?.content || doc.title, doc.querySelector('meta[property="og:description"]')?.content, doc.querySelector('meta[property="og:image"]')?.content); } }
+    ];
+    for (const j of jobs) { try { const res = await j.f(); if (res && res.name) { extracted = res; used = j.n; break; } } catch (e) {} }
+    clearTimeout(tid);
+    if (diff) { cardState.headline = ''; cardState.company = ''; cardState.location = ''; cardState.phone = ''; cardState.email = ''; cardState.websiteUrl = ''; cardState.photoDataUrl = ''; cardState.photoSourceUrl = ''; cardState.photoZoom = 1; cardState.photoPosX = 50; cardState.photoPosY = 50; cardState.lastSyncedSlug = newSlug; }
+    if (extracted && extracted.name) {
+      cardState.fullName = extracted.name.slice(0, 54);
+      if (extracted.headline) cardState.headline = extracted.headline.slice(0, 120);
+      if (extracted.photo) { cardState.photoSourceUrl = extracted.photo; cardState.photoDataUrl = (await importRemoteImageAsDataUrl(extracted.photo)) || extracted.photo; }
+      syncControlsFromState(); renderAll(); showFetchBanner('success', `Imported public profile via ${used} for ${cardState.fullName}.`);
+    } else {
+      const parsed = parseNameFromLinkedInSlug(normalized); if (parsed) cardState.fullName = parsed.slice(0, 54);
+      syncControlsFromState(); renderAll();
+      showFetchBanner('info', parsed ? `Profile URL & QR synced for "${cardState.fullName}". Complete headline, mobile, email & photo below.` : 'LinkedIn QR code synced. Enter details and upload or paste your photo below.');
+    }
+    btn.disabled = false; btnText.textContent = 'Sync Profile';
+  }
+
+  function setupSignaturePad() {
+    const canvas = document.getElementById('signatureCanvas'), ph = document.getElementById('signaturePlaceholder'), ctx = canvas.getContext('2d');
+    const inkPicker = document.getElementById('inkColorPicker'), slider = document.getElementById('strokeWidthSlider'), sVal = document.getElementById('strokeWidthVal'), presets = document.querySelectorAll('.ink-preset');
+    let drawing = false, cur = null;
+    function resize() { const dpr = Math.min(window.devicePixelRatio || 1, 2); canvas.width = Math.round((canvas.clientWidth || 420) * dpr); canvas.height = Math.round((canvas.clientHeight || 132) * dpr); redraw(); }
+    function redraw() { const st = cardState.signature.strokes || []; ph.style.display = st.length === 0 ? 'flex' : 'none'; drawSmoothStrokes(ctx, st.map((s) => ({ color: getRelativeLuminance(s.color || '#FFF') > 0.88 ? '#64748B' : s.color, width: s.width, points: s.points })), canvas.width, canvas.height, null); }
+    function pt(e) { const r = canvas.getBoundingClientRect(); return [Math.round(clamp((e.clientX - r.left) / r.width, 0, 1) * 1000) / 1000, Math.round(clamp((e.clientY - r.top) / r.height, 0, 1) * 1000) / 1000]; }
+    canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); canvas.setPointerCapture(e.pointerId); drawing = true; cur = { color: cardState.signature.inkColor, width: cardState.signature.strokeWidth, points: [pt(e)] }; cardState.signature.strokes.push(cur); redraw(); });
+    canvas.addEventListener('pointermove', (e) => { if (!drawing || !cur) return; const p = pt(e), prev = cur.points[cur.points.length - 1]; if (Math.hypot(p[0] - prev[0], p[1] - prev[1]) > 0.004) { cur.points.push(p); redraw(); } });
+    const stop = (e) => { if (!drawing) return; drawing = false; cur = null; if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId); renderBackCard(); persistState(); };
+    canvas.addEventListener('pointerup', stop); canvas.addEventListener('pointercancel', stop);
+    document.getElementById('undoSignatureBtn').addEventListener('click', () => { if (cardState.signature.strokes.length) { cardState.signature.strokes.pop(); redraw(); renderBackCard(); persistState(); } });
+    document.getElementById('clearSignatureBtn').addEventListener('click', () => { cardState.signature.strokes = []; redraw(); renderBackCard(); persistState(); });
+    function setInk(hex) {
+      cardState.signature.inkColor = hex.toUpperCase(); inkPicker.value = hex;
+      presets.forEach((b) => b.classList.toggle('is-active', b.dataset.ink.toUpperCase() === hex.toUpperCase()));
+      cardState.signature.strokes.forEach((s) => { s.color = cardState.signature.inkColor; });
+      redraw(); renderBackCard(); persistState();
+    }
+    presets.forEach((b) => b.addEventListener('click', () => setInk(b.dataset.ink)));
+    inkPicker.addEventListener('input', (e) => setInk(e.target.value));
+    slider.addEventListener('input', (e) => { cardState.signature.strokeWidth = parseFloat(e.target.value); sVal.textContent = `${cardState.signature.strokeWidth}px`; persistState(); });
+    window.addEventListener('resize', resize);
+    window.__refreshSignaturePad = () => {
+      inkPicker.value = cardState.signature.inkColor; slider.value = cardState.signature.strokeWidth; sVal.textContent = `${cardState.signature.strokeWidth}px`;
+      document.getElementById('autoSignatureContrastToggle').checked = cardState.signature.autoContrast;
+      presets.forEach((b) => b.classList.toggle('is-active', b.dataset.ink.toUpperCase() === cardState.signature.inkColor.toUpperCase()));
+      resize();
+    };
+    resize();
+  }
+
+  function buildStaticOptionGrids() {
+    const lg = document.getElementById('layoutGrid');
+    const wf = {
+      'linkedin-mobile': '<div class="layout-wireframe" style="flex-direction:column;padding:0;"><div class="wf-block accent" style="width:100%;height:12px;border-radius:0;"></div><div style="padding:3px 6px;"><div class="wf-block" style="width:14px;height:14px;border-radius:50%;margin-top:-8px;"></div></div></div>',
+      classic: '<div class="layout-wireframe" style="flex-direction:column;align-items:center;justify-content:center;gap:4px;"><div class="wf-block accent" style="width:14px;height:14px;border-radius:50%;"></div><div class="wf-block" style="width:60%;height:5px;"></div></div>',
+      split: '<div class="layout-wireframe" style="flex-direction:column;padding:0;"><div class="wf-block accent" style="width:100%;height:16px;border-radius:0;"></div><div style="padding:5px 6px;"><div class="wf-block" style="width:60%;height:5px;"></div></div></div>',
+      typographic: '<div class="layout-wireframe" style="flex-direction:column;justify-content:space-between;"><div class="wf-block" style="width:12px;height:12px;border-radius:4px;"></div><div class="wf-block accent" style="width:85%;height:8px;"></div></div>',
+      editorial: '<div class="layout-wireframe" style="flex-direction:column;justify-content:space-between;"><div class="wf-block" style="width:12px;height:12px;border-radius:50%;"></div><div class="wf-block accent" style="width:72%;height:6px;"></div></div>',
+      sidebar: '<div class="layout-wireframe" style="padding:0;"><div class="wf-block accent" style="width:12px;height:100%;border-radius:0;"></div><div style="flex:1;padding:6px;"><div class="wf-block" style="width:70%;height:5px;"></div></div></div>',
+      architectural: '<div class="layout-wireframe" style="padding:4px;"><div style="width:100%;height:100%;border:1.5px solid #94a3b8;border-radius:3px;padding:3px;"><div class="wf-block accent" style="width:12px;height:12px;"></div></div></div>',
+      duo: '<div class="layout-wireframe" style="flex-direction:column;padding:0;justify-content:space-between;"><div style="padding:5px 6px;"><div class="wf-block" style="width:60%;height:6px;"></div></div><div class="wf-block accent" style="width:100%;height:14px;border-radius:0;"></div></div>'
+    };
+    lg.innerHTML = LAYOUTS.map((l) => `<button type="button" class="option-card" data-layout="${l.id}">${wf[l.id]}<span class="option-label">${l.name}</span></button>`).join('');
+    lg.querySelectorAll('[data-layout]').forEach((b) => b.addEventListener('click', () => { cardState.layout = b.dataset.layout; syncControlsFromState(); renderFrontCard(); persistState(); }));
+
+    const fg = document.getElementById('fontGrid');
+    fg.innerHTML = FONTS.map((f) => `<button type="button" class="font-card" data-font="${f.id}"><span class="font-sample" style="font-family:${f.stack};">${f.name}</span><span class="font-meta">${f.category}</span></button>`).join('');
+    fg.querySelectorAll('[data-font]').forEach((b) => b.addEventListener('click', () => { cardState.font = b.dataset.font; syncControlsFromState(); renderFrontCard(); renderBackCard(); persistState(); }));
+
+    const pg = document.getElementById('paletteGrid');
+    pg.innerHTML = PALETTES.map((p) => `<button type="button" class="palette-btn" data-palette="${p.id}"><span class="palette-swatch"><span style="background:${p.primary};"></span><span style="background:${p.secondary};"></span></span><span class="palette-name">${p.name}</span></button>`).join('');
+    pg.querySelectorAll('[data-palette]').forEach((b) => b.addEventListener('click', () => {
+      const p = PALETTES.find((i) => i.id === b.dataset.palette); if (!p) return;
+      cardState.paletteId = p.id;
+      if (!cardState.independentColors) { cardState.frontPrimary = p.primary; cardState.frontSecondary = p.secondary; cardState.backPrimary = p.primary; cardState.backSecondary = p.secondary; }
+      else if (activeColorSide === 'front') { cardState.frontPrimary = p.primary; cardState.frontSecondary = p.secondary; }
+      else { cardState.backPrimary = p.primary; cardState.backSecondary = p.secondary; }
+      syncControlsFromState(); renderAll();
+    }));
+
+    const patG = document.getElementById('patternGrid');
+    patG.innerHTML = PATTERNS.map((pat) => {
+      const st = getPatternStyle(pat.id, '#0F172A', 32, { width: 24, height: 24, radius: '4px', isCircle: false });
+      return `<button type="button" class="pattern-btn" data-pattern="${pat.id}"><span class="pattern-thumb" style="background-image:${st.backgroundImage};background-size:${st.backgroundSize};"></span><span>${pat.name}</span></button>`;
+    }).join('');
+    patG.querySelectorAll('[data-pattern]').forEach((b) => b.addEventListener('click', () => { cardState.pattern = b.dataset.pattern; syncControlsFromState(); renderFrontCard(); renderBackCard(); persistState(); }));
+
+    const bg = document.getElementById('badgesGrid');
+    bg.innerHTML = VECTOR_BADGES.map((b) => `<button type="button" class="badge-toggle-card" data-badge-toggle="${b.id}"><span class="badge-toggle-left">${b.svg}<span>${b.name}</span></span><span class="badge-check-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></button>`).join('');
+    bg.querySelectorAll('[data-badge-toggle]').forEach((b) => b.addEventListener('click', () => {
+      const t = cardState.badges.find((x) => x.id === b.dataset.badgeToggle); if (!t) return;
+      t.enabled = !t.enabled; if (t.enabled) { selectedBadgeId = t.id; focusFlatBackSide(); }
+      syncControlsFromState(); renderBackCard(); persistState();
+    }));
+  }
+
+  function syncControlsFromState() {
+    document.getElementById('linkedinUrlInput').value = cardState.linkedinUrl;
+    document.querySelectorAll('#qrModeGroup [data-qr-mode]').forEach((b) => b.classList.toggle('is-active', b.dataset.qrMode === cardState.qrMode));
+    document.getElementById('resetDataOnRefreshToggle').checked = cardState.resetDataOnRefresh;
+    document.getElementById('fullNameInput').value = cardState.fullName;
+    document.getElementById('headlineInput').value = cardState.headline;
+    document.getElementById('headlineCounter').textContent = `${cardState.headline.length} / 120`;
+    document.getElementById('companyInput').value = cardState.company;
+    document.getElementById('locationInput').value = cardState.location;
+    document.getElementById('phoneInput').value = cardState.phone;
+    document.getElementById('emailInput').value = cardState.email;
+    document.getElementById('websiteInput').value = cardState.websiteUrl;
+    document.getElementById('showCompanyToggle').checked = cardState.showCompany;
+    document.getElementById('showLocationToggle').checked = cardState.showLocation;
+    document.getElementById('showPhoneToggle').checked = cardState.showPhone;
+    document.getElementById('showEmailToggle').checked = cardState.showEmail;
+    document.getElementById('showWebsiteToggle').checked = cardState.showWebsite;
+    document.getElementById('showCompanyLogoToggle').checked = cardState.showCompanyLogo;
+    document.getElementById('photoUrlInput').value = cardState.photoSourceUrl || (cardState.photoDataUrl.startsWith('http') ? cardState.photoDataUrl : '');
+    document.getElementById('photoZoomSlider').value = cardState.photoZoom;
+    document.getElementById('photoZoomVal').textContent = `${Number(cardState.photoZoom).toFixed(2)}x`;
+    document.getElementById('photoPosXSlider').value = cardState.photoPosX;
+    document.getElementById('photoPosXVal').textContent = `${cardState.photoPosX}%`;
+    document.getElementById('photoPosYSlider').value = cardState.photoPosY;
+    document.getElementById('photoPosYVal').textContent = `${cardState.photoPosY}%`;
+    document.getElementById('photoSizeSlider').value = cardState.photoSize;
+    document.getElementById('photoSizeVal').textContent = `${cardState.photoSize}px`;
+    document.querySelectorAll('#photoPlacementGroup [data-place]').forEach((b) => b.classList.toggle('is-active', b.dataset.place === cardState.photoPlacement));
+    document.querySelectorAll('#avatarFrameGroup [data-frame]').forEach((b) => b.classList.toggle('is-active', b.dataset.frame === cardState.avatarFrame));
+
+    const spec = getShapeSpec(), isNO = cardState.frontMode === 'name-only';
+    document.querySelectorAll('#cardShapePresetsGrid [data-shape-preset]').forEach((b) => b.classList.toggle('is-active', b.dataset.shapePreset === cardState.shapePreset));
+    document.querySelectorAll('#frontModeGroup [data-front-mode]').forEach((b) => b.classList.toggle('is-active', b.dataset.frontMode === cardState.frontMode));
+    document.getElementById('nameOnlyOptionsBox').style.display = isNO ? 'flex' : 'none';
+    document.getElementById('layoutsSection').style.display = (!isNO && !spec.isCircle && spec.format !== 'landscape') ? 'flex' : 'none';
+    document.querySelectorAll('#nameAngleGroup [data-name-angle]').forEach((b) => b.classList.toggle('is-active', Number(b.dataset.nameAngle) === Number(cardState.nameAngle)));
+    document.querySelectorAll('#nameScaleGroup [data-name-scale]').forEach((b) => b.classList.toggle('is-active', b.dataset.nameScale === cardState.nameScale));
+    document.querySelectorAll('#layoutGrid [data-layout]').forEach((b) => b.classList.toggle('is-active', b.dataset.layout === cardState.layout));
+    document.querySelectorAll('#fontGrid [data-font]').forEach((b) => b.classList.toggle('is-active', b.dataset.font === cardState.font));
+
+    document.getElementById('independentColorsToggle').checked = cardState.independentColors;
+    document.getElementById('colorSideSelector').style.display = cardState.independentColors ? 'grid' : 'none';
+    document.querySelectorAll('#colorSideSelector [data-color-side]').forEach((b) => b.classList.toggle('is-active', b.dataset.colorSide === activeColorSide));
+    const backEd = cardState.independentColors && activeColorSide === 'back';
+    const pH = backEd ? cardState.backPrimary : cardState.frontPrimary, sH = backEd ? cardState.backSecondary : cardState.frontSecondary;
+    document.getElementById('primaryColorPicker').value = pH; document.getElementById('secondaryColorPicker').value = sH;
+    document.getElementById('primaryHexLabel').textContent = pH.toUpperCase(); document.getElementById('secondaryHexLabel').textContent = sH.toUpperCase();
+    document.querySelectorAll('#paletteGrid [data-palette]').forEach((b) => b.classList.toggle('is-active', b.dataset.palette === cardState.paletteId));
+    document.querySelectorAll('#patternGrid [data-pattern]').forEach((b) => b.classList.toggle('is-active', b.dataset.pattern === cardState.pattern));
+    document.getElementById('patternOpacitySlider').value = cardState.patternOpacity;
+    document.getElementById('patternOpacityVal').textContent = `${cardState.patternOpacity}%`;
+    document.querySelectorAll('#badgeStyleGroup [data-badge-style]').forEach((b) => b.classList.toggle('is-active', b.dataset.badgeStyle === cardState.badgeStyle));
+    document.querySelectorAll('#badgesGrid [data-badge-toggle]').forEach((b) => { const f = cardState.badges.find((x) => x.id === b.dataset.badgeToggle); b.classList.toggle('is-active', Boolean(f && f.enabled)); });
+    syncBadgeArrangeInspector(); updateLogoThumbnail();
+    if (typeof window.__refreshSignaturePad === 'function') window.__refreshSignaturePad();
+  }
+
+  function onCropChanged() {
+    renderFrontCard(); updatePhotoThumbnail();
+    if (document.getElementById('walletModalBackdrop').classList.contains('is-open')) renderWalletPassPreview();
+    persistState();
+  }
+  function refreshCardAndWallet() {
+    renderFrontCard();
+    if (cardState.qrMode === 'vcard' || cardState.qrMode === 'custom') scheduleDebouncedRender();
+    if (document.getElementById('walletModalBackdrop').classList.contains('is-open')) renderWalletPassPreview();
+    persistState();
+  }
+
+  function bindControlEvents() {
+    document.querySelectorAll('.tab-btn').forEach((btn) => btn.addEventListener('click', () => {
+      const t = btn.dataset.tab;
+      document.querySelectorAll('.tab-btn').forEach((b) => { const a = b.dataset.tab === t; b.classList.toggle('is-active', a); b.setAttribute('aria-selected', String(a)); });
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('is-active', p.id === `tab-${t}`));
+      if (t === 'accents' && typeof window.__refreshSignaturePad === 'function') setTimeout(window.__refreshSignaturePad, 20);
+    }));
+
+    document.getElementById('fetchProfileBtn').addEventListener('click', handleLinkedInFetch);
+    document.getElementById('clearProfileFieldsBtn').addEventListener('click', () => {
+      cardState.linkedinUrl = ''; cardState.lastSyncedSlug = ''; cardState.fullName = ''; cardState.headline = '';
+      cardState.company = ''; cardState.location = ''; cardState.phone = ''; cardState.email = ''; cardState.websiteUrl = '';
+      cardState.photoDataUrl = ''; cardState.photoSourceUrl = ''; cardState.companyLogoDataUrl = '';
+      cardState.photoZoom = 1; cardState.photoPosX = 50; cardState.photoPosY = 50;
+      document.getElementById('fetchStatusBanner').className = 'status-banner';
+      syncControlsFromState(); renderAll(); document.getElementById('linkedinUrlInput').focus();
+      showToast('Cleared fields for a new profile.');
+    });
+
+    document.querySelectorAll('#qrModeGroup [data-qr-mode]').forEach((b) => b.addEventListener('click', () => {
+      cardState.qrMode = b.dataset.qrMode; syncControlsFromState(); renderAll();
+      const labels = { linkedin: 'QR now opens LinkedIn profile.', vcard: 'QR now triggers Instant Phone Contact save!', custom: 'QR now opens Website / Custom URL.' };
+      showToast(labels[cardState.qrMode]);
+    }));
+
+    document.getElementById('resetDataOnRefreshToggle').addEventListener('change', (e) => {
+      cardState.resetDataOnRefresh = e.target.checked; persistState();
+      showToast(cardState.resetDataOnRefresh ? 'Data will reset on page refresh.' : 'Auto-save enabled across page refresh.');
+    });
+    document.getElementById('linkedinUrlInput').addEventListener('input', (e) => { cardState.linkedinUrl = e.target.value; scheduleDebouncedRender(); });
+
+    document.getElementById('photoFileInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const s = Math.min(1080 / img.width, 1080 / img.height, 1), c = document.createElement('canvas');
+          c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+          const ctx = c.getContext('2d'); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+          ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
+          cardState.photoDataUrl = c.toDataURL('image/jpeg', 0.96); cardState.photoSourceUrl = '';
+          cardState.photoZoom = 1; cardState.photoPosX = 50; cardState.photoPosY = 50;
+          syncControlsFromState(); onCropChanged(); showToast('HD profile photo uploaded.');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file); e.target.value = '';
+    });
+
+    document.getElementById('companyLogoInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const s = Math.min(360 / img.width, 360 / img.height, 1), c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(img.width * s)); c.height = Math.max(1, Math.round(img.height * s));
+          const ctx = c.getContext('2d'); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          cardState.companyLogoDataUrl = c.toDataURL('image/png'); cardState.showCompanyLogo = true;
+          syncControlsFromState(); renderAll(); showToast('Company logo added to card.');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file); e.target.value = '';
+    });
+    document.getElementById('clearLogoBtn').addEventListener('click', () => { cardState.companyLogoDataUrl = ''; syncControlsFromState(); renderAll(); showToast('Company logo removed.'); });
+    document.getElementById('showCompanyLogoToggle').addEventListener('change', (e) => {
+      cardState.showCompanyLogo = e.target.checked; renderFrontCard(); renderBackCard();
+      if (document.getElementById('walletModalBackdrop').classList.contains('is-open')) renderWalletPassPreview();
+      persistState();
+    });
+
+    const applyDirectPhotoUrl = async () => {
+      const val = document.getElementById('photoUrlInput').value.trim(), btn = document.getElementById('applyPhotoUrlBtn'), bt = document.getElementById('applyPhotoBtnText');
+      if (!val) { showToast('Enter an image URL first.'); return; }
+      if (!/^https?:\/\//i.test(val) && !val.startsWith('data:')) { showToast('Enter a valid https:// image URL.'); return; }
+      btn.disabled = true; bt.textContent = 'Importing...';
+      cardState.photoSourceUrl = val;
+      const converted = await importRemoteImageAsDataUrl(val);
+      cardState.photoDataUrl = converted || val;
+      onCropChanged();
+      showToast(converted ? 'HD photo imported for Card, Wallet & PNG export.' : 'Applied URL (upload file if source restricts export).');
+      btn.disabled = false; bt.textContent = 'Apply';
+    };
+    document.getElementById('applyPhotoUrlBtn').addEventListener('click', applyDirectPhotoUrl);
+    document.getElementById('photoUrlInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); applyDirectPhotoUrl(); } });
+    document.getElementById('clearPhotoBtn').addEventListener('click', () => { cardState.photoDataUrl = ''; cardState.photoSourceUrl = ''; cardState.photoZoom = 1; cardState.photoPosX = 50; cardState.photoPosY = 50; syncControlsFromState(); onCropChanged(); });
+    document.getElementById('photoZoomSlider').addEventListener('input', (e) => { cardState.photoZoom = parseFloat(e.target.value); document.getElementById('photoZoomVal').textContent = `${cardState.photoZoom.toFixed(2)}x`; onCropChanged(); });
+    document.getElementById('photoPosXSlider').addEventListener('input', (e) => { cardState.photoPosX = parseInt(e.target.value, 10); document.getElementById('photoPosXVal').textContent = `${cardState.photoPosX}%`; onCropChanged(); });
+    document.getElementById('photoPosYSlider').addEventListener('input', (e) => { cardState.photoPosY = parseInt(e.target.value, 10); document.getElementById('photoPosYVal').textContent = `${cardState.photoPosY}%`; onCropChanged(); });
+    document.getElementById('photoSizeSlider').addEventListener('input', (e) => { cardState.photoSize = parseInt(e.target.value, 10); document.getElementById('photoSizeVal').textContent = `${cardState.photoSize}px`; refreshCardAndWallet(); });
+    document.querySelectorAll('#photoPlacementGroup [data-place]').forEach((b) => b.addEventListener('click', () => { cardState.photoPlacement = b.dataset.place; syncControlsFromState(); refreshCardAndWallet(); }));
+    document.querySelectorAll('#avatarFrameGroup [data-frame]').forEach((b) => b.addEventListener('click', () => { cardState.avatarFrame = b.dataset.frame; syncControlsFromState(); refreshCardAndWallet(); }));
+
+    document.querySelectorAll('#cardShapePresetsGrid [data-shape-preset]').forEach((b) => b.addEventListener('click', () => { cardState.shapePreset = b.dataset.shapePreset; syncControlsFromState(); renderFrontCard(); renderBackCard(); persistState(); }));
+    document.querySelectorAll('#frontModeGroup [data-front-mode]').forEach((b) => b.addEventListener('click', () => { cardState.frontMode = b.dataset.frontMode; syncControlsFromState(); renderFrontCard(); persistState(); }));
+    document.querySelectorAll('#nameAngleGroup [data-name-angle]').forEach((b) => b.addEventListener('click', () => { cardState.nameAngle = parseInt(b.dataset.nameAngle, 10); syncControlsFromState(); renderFrontCard(); persistState(); }));
+    document.querySelectorAll('#nameScaleGroup [data-name-scale]').forEach((b) => b.addEventListener('click', () => { cardState.nameScale = b.dataset.nameScale; syncControlsFromState(); renderFrontCard(); persistState(); }));
+
+    document.getElementById('fullNameInput').addEventListener('input', (e) => {
+      cardState.fullName = e.target.value; renderFrontCard(); renderBackCard(); updatePhotoThumbnail();
+      if (cardState.qrMode === 'vcard') scheduleDebouncedRender();
+      if (document.getElementById('walletModalBackdrop').classList.contains('is-open')) renderWalletPassPreview();
+      persistState();
+    });
+    document.getElementById('headlineInput').addEventListener('input', (e) => { cardState.headline = e.target.value; document.getElementById('headlineCounter').textContent = `${cardState.headline.length} / 120`; refreshCardAndWallet(); });
+    document.getElementById('companyInput').addEventListener('input', (e) => { cardState.company = e.target.value; refreshCardAndWallet(); });
+    document.getElementById('locationInput').addEventListener('input', (e) => { cardState.location = e.target.value; refreshCardAndWallet(); });
+    document.getElementById('phoneInput').addEventListener('input', (e) => { cardState.phone = e.target.value; refreshCardAndWallet(); });
+    document.getElementById('emailInput').addEventListener('input', (e) => { cardState.email = e.target.value; refreshCardAndWallet(); });
+    document.getElementById('websiteInput').addEventListener('input', (e) => { cardState.websiteUrl = e.target.value; refreshCardAndWallet(); });
+    document.getElementById('showCompanyToggle').addEventListener('change', (e) => { cardState.showCompany = e.target.checked; refreshCardAndWallet(); });
+    document.getElementById('showLocationToggle').addEventListener('change', (e) => { cardState.showLocation = e.target.checked; refreshCardAndWallet(); });
+    document.getElementById('showPhoneToggle').addEventListener('change', (e) => { cardState.showPhone = e.target.checked; refreshCardAndWallet(); });
+    document.getElementById('showEmailToggle').addEventListener('change', (e) => { cardState.showEmail = e.target.checked; refreshCardAndWallet(); });
+    document.getElementById('showWebsiteToggle').addEventListener('change', (e) => { cardState.showWebsite = e.target.checked; refreshCardAndWallet(); });
+
+    document.getElementById('independentColorsToggle').addEventListener('change', (e) => {
+      cardState.independentColors = e.target.checked;
+      if (!cardState.independentColors) { cardState.backPrimary = cardState.frontPrimary; cardState.backSecondary = cardState.frontSecondary; }
+      syncControlsFromState(); renderAll();
+    });
+    document.querySelectorAll('#colorSideSelector [data-color-side]').forEach((b) => b.addEventListener('click', () => { activeColorSide = b.dataset.colorSide; syncControlsFromState(); }));
+    document.getElementById('primaryColorPicker').addEventListener('input', (e) => {
+      const val = e.target.value.toUpperCase(); cardState.paletteId = 'custom';
+      if (!cardState.independentColors) { cardState.frontPrimary = val; cardState.backPrimary = val; }
+      else if (activeColorSide === 'front') cardState.frontPrimary = val; else cardState.backPrimary = val;
+      syncControlsFromState(); renderAll();
+    });
+    document.getElementById('secondaryColorPicker').addEventListener('input', (e) => {
+      const val = e.target.value.toUpperCase(); cardState.paletteId = 'custom';
+      if (!cardState.independentColors) { cardState.frontSecondary = val; cardState.backSecondary = val; }
+      else if (activeColorSide === 'front') cardState.frontSecondary = val; else cardState.backSecondary = val;
+      syncControlsFromState(); renderAll();
+    });
+    document.getElementById('patternOpacitySlider').addEventListener('input', (e) => { cardState.patternOpacity = parseInt(e.target.value, 10); document.getElementById('patternOpacityVal').textContent = `${cardState.patternOpacity}%`; renderFrontCard(); renderBackCard(); persistState(); });
+    document.getElementById('autoSignatureContrastToggle').addEventListener('change', (e) => { cardState.signature.autoContrast = e.target.checked; renderBackCard(); persistState(); });
+
+    document.querySelectorAll('#badgeStyleGroup [data-badge-style]').forEach((b) => b.addEventListener('click', () => { cardState.badgeStyle = b.dataset.badgeStyle; syncControlsFromState(); renderBackCard(); persistState(); }));
+    document.getElementById('showBackForBadgesBtn').addEventListener('click', focusFlatBackSide);
+    document.querySelectorAll('[data-arrange-preset]').forEach((b) => b.addEventListener('click', () => { focusFlatBackSide(); applyBadgeArrangePreset(b.dataset.arrangePreset); }));
+    document.getElementById('selectedBadgeSelect').addEventListener('change', (e) => { selectedBadgeId = e.target.value; focusFlatBackSide(); syncBadgeArrangeInspector(true); renderBackCard(); });
+    document.getElementById('badgePosXSlider').addEventListener('input', (e) => {
+      const b = cardState.badges.find((x) => x.id === selectedBadgeId && x.enabled); if (!b) return;
+      const c = clampBadgeCoords(parseInt(e.target.value, 10), b.y); b.x = c.x; b.y = c.y;
+      document.getElementById('badgePosXVal').textContent = `${b.x}%`; document.getElementById('badgePosYVal').textContent = `${b.y}%`;
+      renderBackCard(); persistState();
+    });
+    document.getElementById('badgePosYSlider').addEventListener('input', (e) => {
+      const b = cardState.badges.find((x) => x.id === selectedBadgeId && x.enabled); if (!b) return;
+      const c = clampBadgeCoords(b.x, parseInt(e.target.value, 10)); b.x = c.x; b.y = c.y;
+      document.getElementById('badgePosXVal').textContent = `${b.x}%`; document.getElementById('badgePosYVal').textContent = `${b.y}%`;
+      renderBackCard(); persistState();
+    });
+    window.addEventListener('resize', updateStageScale);
+  }
+
+  async function waitForImagesLoaded(rootEl) {
+    const imgs = Array.from(rootEl.querySelectorAll('img'));
+    await Promise.all(imgs.map((img) => {
+      if (img.complete && img.naturalWidth > 0) return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+      return new Promise((res) => { const done = () => res(); img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true }); setTimeout(done, 1500); });
+    }));
+  }
+
+  function getWalletContactFields() {
+    const ignore = cardState.frontMode === 'name-only', cells = [];
+    const c = (cardState.company || '').trim(), l = (cardState.location || '').trim(), p = (cardState.phone || '').trim(), e = (cardState.email || '').trim(), w = (cardState.websiteUrl || '').trim();
+    if (c && (ignore || cardState.showCompany)) cells.push({ id: 'company', label: 'Organization', value: c });
+    if (l && (ignore || cardState.showLocation)) cells.push({ id: 'location', label: 'Location', value: l });
+    if (p && (ignore || cardState.showPhone)) cells.push({ id: 'phone', label: 'Mobile', value: p });
+    if (e && (ignore || cardState.showEmail)) cells.push({ id: 'email', label: 'Email', value: e });
+    if (w && (ignore || cardState.showWebsite)) cells.push({ id: 'website', label: 'Website', value: formatDisplayUrl(w) });
+    return cells;
+  }
+
+  function renderWalletPassPreview() {
+    const container = document.getElementById('walletPassPreview'), primary = cardState.frontPrimary || '#0A66C2', secondary = cardState.frontSecondary || '#004182';
+    const tokens = getContrastTokens(primary), name = escapeHtml(cardState.fullName || 'Executive Name'), headline = escapeHtml(cardState.headline || 'Professional Profile');
+    const qrMeta = getActiveQrMeta(), handle = escapeHtml(qrMeta.subLabel), avatarSrc = getLiveAvatarSrc(), avatarImgStyle = getLiveAvatarImgStyle();
+    const metaCells = getWalletContactFields(), walletAvSize = Math.round(clamp(cardState.photoSize * 0.72, 38, 92)), nameSize = cardState.photoSize > 100 ? '14.5px' : '16px';
+    const place = cardState.photoPlacement === 'auto' ? 'inline-left' : cardState.photoPlacement;
+    let personFlex = 'flex-direction:row;align-items:center;text-align:left;';
+    if (place === 'inline-right') personFlex = 'flex-direction:row-reverse;align-items:center;text-align:left;';
+    else if (place === 'left') personFlex = 'flex-direction:column;align-items:flex-start;text-align:left;';
+    else if (place === 'center') personFlex = 'flex-direction:column;align-items:center;text-align:center;';
+    else if (place === 'right') personFlex = 'flex-direction:column;align-items:flex-end;text-align:right;';
+
+    const logoHtml = getCompanyLogoHtml();
+    const metaHtml = metaCells.length ? `<div class="wallet-pass-meta">${metaCells.map((c) => `<div class="wallet-meta-cell"><div class="wallet-meta-label">${c.label}</div><div class="wallet-meta-val">${escapeHtml(c.value)}</div></div>`).join('')}</div>` : '';
+    container.style.backgroundColor = primary; container.style.color = tokens.text;
+    container.style.setProperty('--card-secondary', secondary); container.style.setProperty('--card-text', tokens.text); container.style.setProperty('--card-accent-ring', tokens.ring);
+    container.innerHTML = `<div class="wallet-pass-head" style="border-bottom-color:${tokens.divider};background:linear-gradient(135deg,${secondary},${primary});"><div class="wallet-pass-brand"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg><span>Google Wallet Pass</span></div>${logoHtml || '<span style="font-size:10px;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.06em;">Business Card</span>'}</div><div class="wallet-pass-body"><div class="wallet-pass-person" style="${personFlex}"><div class="wallet-pass-avatar-frame avatar-${cardState.avatarFrame}" style="width:${walletAvSize}px;height:${walletAvSize}px;"><img class="wallet-pass-avatar" src="${avatarSrc}" style="${avatarImgStyle}" alt="${name}" referrerpolicy="no-referrer" /></div><div style="flex:1;min-width:0;"><div style="font-size:${nameSize};font-weight:700;line-height:1.2;">${name}</div><div style="font-size:11px;color:${tokens.muted};line-height:1.35;margin-top:3px;">${headline}</div></div></div>${metaHtml}<div class="wallet-pass-qr-wrap"><img src="${currentQrDataUrl}" alt="Scannable QR" /><span class="wallet-qr-caption">${handle}</span></div></div>`;
+  }
+
+  async function buildCompactShareUrl() {
+    const clone = JSON.parse(JSON.stringify(cardState));
+    if (clone.photoDataUrl && clone.photoDataUrl.startsWith('data:image/')) clone.photoDataUrl = await compressDataUrlForShare(clone.photoDataUrl, 220, 'image/jpeg', 0.7);
+    if (clone.companyLogoDataUrl && clone.companyLogoDataUrl.startsWith('data:image/')) clone.companyLogoDataUrl = await compressDataUrlForShare(clone.companyLogoDataUrl, 160, 'image/png', 0.85);
+    let compressed = LZString.compressToEncodedURIComponent(JSON.stringify(clone));
+    let shareUrl = `${window.location.origin}${window.location.pathname}#card=${compressed}`;
+    let omittedPhoto = false;
+    if (shareUrl.length > 16000 && clone.photoDataUrl) {
+      clone.photoDataUrl = '';
+      compressed = LZString.compressToEncodedURIComponent(JSON.stringify(clone));
+      shareUrl = `${window.location.origin}${window.location.pathname}#card=${compressed}`;
+      omittedPhoto = true;
+    }
+    return { shareUrl, compressed, omittedPhoto };
+  }
+
+  function setupWalletModal() {
+    const backdrop = document.getElementById('walletModalBackdrop');
+    document.getElementById('nfcSupportBadge').textContent = ('NDEFReader' in window) ? 'Web NFC Ready' : 'Chrome Android Only';
+
+    document.getElementById('openWalletModalBtn').addEventListener('click', () => { renderWalletPassPreview(); backdrop.classList.add('is-open'); });
+    document.getElementById('closeWalletModalBtn').addEventListener('click', () => backdrop.classList.remove('is-open'));
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) backdrop.classList.remove('is-open'); });
+
+    document.getElementById('downloadWalletPassBtn').addEventListener('click', async () => {
+      if (typeof window.html2canvas !== 'function') { showToast('Export library unavailable.'); return; }
+      const previewEl = document.getElementById('walletPassPreview'), clone = previewEl.cloneNode(true);
+      clone.style.position = 'fixed'; clone.style.left = '-9999px'; clone.style.top = '0'; clone.style.width = '340px'; clone.style.borderRadius = '0px'; clone.style.boxShadow = 'none';
+      const av = clone.querySelector('.wallet-pass-avatar');
+      if (av) {
+        const clipped = await bakeHighResAvatarPng(cardState.avatarFrame, true);
+        av.src = clipped || generateMonogramAvatarPng(cardState.fullName, cardState.frontPrimary, cardState.frontSecondary);
+        av.style.transform = 'none'; av.style.objectFit = 'fill';
+      }
+      document.body.appendChild(clone);
+      try {
+        await waitForImagesLoaded(clone);
+        const canvas = await window.html2canvas(clone, { scale: 3, useCORS: true, allowTaint: false, backgroundColor: null, width: 340 });
+        const out = document.createElement('canvas'); out.width = canvas.width; out.height = canvas.height;
+        const ctx = out.getContext('2d'); drawRoundedRectPath(ctx, 0, 0, out.width, out.height, 60); ctx.clip(); ctx.drawImage(canvas, 0, 0);
+        const a = document.createElement('a'); a.download = `${(cardState.fullName || 'business-card').toLowerCase().replace(/[^a-z0-9]+/g, '-')}-google-wallet-pass.png`;
+        a.href = out.toDataURL('image/png'); a.click(); showToast('Downloaded HD Google Wallet Pass PNG.');
+      } catch (e) { showToast('Unable to export Wallet Pass.'); } finally { clone.remove(); }
+    });
+
+    document.getElementById('writeNfcBtn').addEventListener('click', async () => {
+      if (!('NDEFReader' in window)) { showToast('Web NFC requires Chrome on Android with NFC turned on.'); return; }
+      const btn = document.getElementById('writeNfcBtn'), mode = document.getElementById('nfcTargetSelect').value;
+      btn.disabled = true; btn.textContent = 'Hold NFC Card...';
+      try {
+        let urlToWrite = '';
+        if (mode === 'share-card') { const built = await buildCompactShareUrl(); urlToWrite = built.shareUrl; }
+        else urlToWrite = cardState.qrMode === 'custom' && cardState.websiteUrl ? normalizeUrl(cardState.websiteUrl) : normalizeUrl(cardState.linkedinUrl);
+        const ndef = new window.NDEFReader();
+        await ndef.write({ records: [{ recordType: 'url', data: urlToWrite }] });
+        showToast('NFC card written successfully!');
+      } catch (err) {
+        showToast(err && err.name === 'NotAllowedError' ? 'NFC permission denied.' : 'Tap cancelled or NFC tag unreachable.');
+      } finally { btn.disabled = false; btn.textContent = 'Write NFC Tag'; }
+    });
+
+    document.getElementById('downloadVcardBtn').addEventListener('click', async () => {
+      const name = (cardState.fullName || 'Executive').trim(), parts = name.split(/\s+/);
+      const lines = ['BEGIN:VCARD', 'VERSION:3.0', `N:${parts.slice(1).join(' ')};${parts[0] || ''};;;`, `FN:${name}`];
+      if (cardState.company) lines.push(`ORG:${cardState.company.trim()}`);
+      if (cardState.headline) lines.push(`TITLE:${cardState.headline.trim()}`);
+      if (cardState.phone) lines.push(`TEL;TYPE=CELL,VOICE:${cardState.phone.trim()}`);
+      if (cardState.email) lines.push(`EMAIL;TYPE=PREF,INTERNET:${cardState.email.trim()}`);
+      if (cardState.location) lines.push(`ADR;TYPE=WORK:;;${cardState.location.trim()};;;;`);
+      if (cardState.websiteUrl) lines.push(`URL:${normalizeUrl(cardState.websiteUrl)}`);
+      if (cardState.linkedinUrl) lines.push(`URL;TYPE=LinkedIn:${normalizeUrl(cardState.linkedinUrl)}`);
+      const p = cardState.photoDataUrl ? await bakeHighResAvatarPng('square', false) : getLiveAvatarSrc();
+      if (p && p.startsWith('data:image/')) { const b64 = p.split(',')[1]; if (b64) lines.push(`PHOTO;ENCODING=b;TYPE=${p.includes('png') ? 'PNG' : 'JPEG'}:${b64}`); }
+      lines.push('END:VCARD');
+      const blob = new Blob([lines.join('\r\n')], { type: 'text/vcard;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.download = `${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.vcf`; a.href = url; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000); showToast('Saved digital contact (.vcf) card.');
+    });
+
+    document.getElementById('copyWalletJsonBtn').addEventListener('click', async () => {
+      const textModules = getWalletContactFields().map((c) => ({ id: c.id, header: c.label, body: c.value }));
+      textModules.push({ id: 'linkedin', header: 'Profile URL', body: normalizeUrl(cardState.linkedinUrl) });
+      textModules.push({ id: 'qrMode', header: 'QR Action', body: cardState.qrMode });
+      const obj = {
+        id: `ISSUER_ID.${(cardState.lastSyncedSlug || 'card').replace(/[^a-z0-9_-]/gi, '_')}`,
+        classId: 'ISSUER_ID.executive_business_card_v1', genericType: 'GENERIC_TYPE_UNSPECIFIED', hexBackgroundColor: cardState.frontPrimary,
+        cardTitle: { defaultValue: { language: 'en-US', value: cardState.company || 'Executive Business Card' } },
+        subheader: { defaultValue: { language: 'en-US', value: cardState.headline || 'LinkedIn Profile' } },
+        header: { defaultValue: { language: 'en-US', value: cardState.fullName || 'Executive' } },
+        barcode: { type: 'QR_CODE', value: getActiveQrMeta().payload, alternateText: getActiveQrMeta().subLabel },
+        textModulesData: textModules
+      };
+      try { await navigator.clipboard.writeText(JSON.stringify(obj, null, 2)); showToast('Copied Google Wallet GenericObject JSON.'); } catch (e) { showToast('Clipboard unavailable.'); }
+    });
+  }
+
+  function showToast(msg) {
+    const c = document.getElementById('toastContainer'), el = document.createElement('div');
+    el.className = 'toast-msg';
+    el.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>${escapeHtml(msg)}</span>`;
+    c.appendChild(el); setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .2s'; setTimeout(() => el.remove(), 220); }, 2900);
+  }
+
+  function drawRoundedRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+  }
+
+  function drawCornerCropMarks(ctx, x, y, w, h) {
+    const gap = 14, len = 36;
+    ctx.save(); ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 2.5; ctx.beginPath();
+    ctx.moveTo(x - gap - len, y); ctx.lineTo(x - gap, y); ctx.moveTo(x, y - gap - len); ctx.lineTo(x, y - gap);
+    ctx.moveTo(x + w + gap, y); ctx.lineTo(x + w + gap + len, y); ctx.moveTo(x + w, y - gap - len); ctx.lineTo(x + w, y - gap);
+    ctx.moveTo(x - gap - len, y + h); ctx.lineTo(x - gap, y + h); ctx.moveTo(x, y + h + gap); ctx.lineTo(x, y + h + gap + len);
+    ctx.moveTo(x + w + gap, y + h); ctx.lineTo(x + w + gap + len, y + h); ctx.moveTo(x + w, y + h + gap); ctx.lineTo(x + w, y + h + gap + len);
+    ctx.stroke(); ctx.restore();
+  }
+
+  async function bakePatternLayerToPng(layer, w, h, sf) {
+    const bg = layer.style.backgroundImage; if (!bg || bg === 'none') return '';
+    const m = bg.match(/url\("(.+)"\)/); if (!m) return '';
+    return new Promise((resolve) => {
+      const t = new Image();
+      t.onload = () => {
+        const c = document.createElement('canvas'); c.width = w * sf; c.height = h * sf;
+        const ctx = c.getContext('2d'); ctx.scale(sf, sf);
+        const tw = t.naturalWidth || 24, th = t.naturalHeight || 24;
+        for (let x = 0; x < w; x += tw) for (let y = 0; y < h; y += th) ctx.drawImage(t, x, y, tw, th);
+        resolve(c.toDataURL('image/png'));
+      };
+      t.onerror = () => resolve(''); t.src = m[1];
+    });
+  }
+
+  async function renderFaceToExportCanvas(side, skipShapeClip) {
+    const spec = getShapeSpec(), SCALE = 4, srcEl = document.getElementById(side === 'front' ? 'cardFront' : 'cardBack');
+    const wrap = document.createElement('div');
+    wrap.style.position = 'fixed'; wrap.style.left = '-9999px'; wrap.style.top = '0'; wrap.style.width = `${spec.width}px`; wrap.style.height = `${spec.height}px`; wrap.style.zIndex = '-1';
+    const clone = srcEl.cloneNode(true);
+    clone.style.position = 'relative'; clone.style.width = `${spec.width}px`; clone.style.height = `${spec.height}px`;
+    clone.style.borderRadius = '0px'; clone.style.transform = 'none'; clone.style.backfaceVisibility = 'visible'; clone.style.webkitBackfaceVisibility = 'visible';
+    clone.style.boxShadow = 'none'; clone.style.margin = '0';
+    clone.querySelectorAll('.card-badge-item').forEach((b) => { b.classList.remove('is-selected', 'is-dragging'); b.style.backdropFilter = 'none'; });
+
+    const patClone = clone.querySelector('.card-pattern-layer'), patSrc = srcEl.querySelector('.card-pattern-layer');
+    if (patClone && patSrc) {
+      const bakedPat = await bakePatternLayerToPng(patSrc, spec.width, spec.height, 2);
+      if (bakedPat) { patClone.style.backgroundImage = `url("${bakedPat}")`; patClone.style.backgroundSize = `${spec.width}px ${spec.height}px`; patClone.style.backgroundRepeat = 'no-repeat'; }
+    }
+    const av = clone.querySelector('.card-avatar');
+    if (av) {
+      const clipped = await bakeHighResAvatarPng(cardState.avatarFrame, true);
+      av.src = clipped || generateMonogramAvatarPng(cardState.fullName, cardState.frontPrimary, cardState.frontSecondary);
+      av.style.transform = 'none'; av.style.objectFit = 'fill';
+    }
+    wrap.appendChild(clone); document.body.appendChild(wrap);
+    try {
+      await waitForImagesLoaded(clone);
+      const raw = await window.html2canvas(clone, { scale: SCALE, useCORS: true, allowTaint: false, backgroundColor: null, width: spec.width, height: spec.height });
+      if (skipShapeClip) return raw;
+      const out = document.createElement('canvas'); out.width = raw.width; out.height = raw.height;
+      const ctx = out.getContext('2d'); ctx.save();
+      if (spec.isCircle) { ctx.beginPath(); ctx.arc(out.width / 2, out.height / 2, out.width / 2, 0, Math.PI * 2); ctx.closePath(); }
+      else drawRoundedRectPath(ctx, 0, 0, out.width, out.height, (parseInt(spec.radius, 10) || 0) * SCALE);
+      ctx.clip(); ctx.drawImage(raw, 0, 0); ctx.restore();
+      return out;
+    } finally { wrap.remove(); }
+  }
+
+  function setupHeaderActions() {
+    document.getElementById('copyLinkBtn').addEventListener('click', async () => {
+      if (!window.LZString) { showToast('Compression library unavailable.'); return; }
+      const btn = document.getElementById('copyLinkBtn'), orig = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Preparing...';
+      try {
+        const { shareUrl, compressed, omittedPhoto } = await buildCompactShareUrl();
+        window.history.replaceState(null, '', `#card=${compressed}`);
+        if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(shareUrl);
+        else { const t = document.createElement('textarea'); t.value = shareUrl; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+        showToast(omittedPhoto ? 'Link copied (photo omitted to keep URL compact).' : 'Shareable link copied to clipboard!');
+      } catch (err) { showToast('Unable to generate shareable link.'); } finally { btn.disabled = false; btn.textContent = orig; }
+    });
+
+    async function exportSide(side) {
+      if (typeof window.html2canvas !== 'function') { showToast('Export library failed to load.'); return; }
+      const btn = document.getElementById(side === 'front' ? 'exportFrontBtn' : 'exportBackBtn'), orig = btn.innerHTML;
+      btn.disabled = true; btn.textContent = 'Exporting...';
+      try {
+        const out = await renderFaceToExportCanvas(side, false);
+        const slug = (cardState.fullName || 'executive-card').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const a = document.createElement('a'); a.download = `${slug}-${side}.png`; a.href = out.toDataURL('image/png'); a.click();
+        showToast(`Exported ${side} PNG (${out.width}x${out.height}px).`);
+      } catch (err) { showToast('PNG export encountered an error.'); } finally { btn.disabled = false; btn.innerHTML = orig; }
+    }
+    document.getElementById('exportFrontBtn').addEventListener('click', () => exportSide('front'));
+    document.getElementById('exportBackBtn').addEventListener('click', () => exportSide('back'));
+
+    document.getElementById('exportSheetBtn').addEventListener('click', async () => {
+      if (typeof window.html2canvas !== 'function') { showToast('Export library failed to load.'); return; }
+      const btn = document.getElementById('exportSheetBtn'), orig = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Exporting...';
+      try {
+        const [fc, bc] = await Promise.all([renderFaceToExportCanvas('front', false), renderFaceToExportCanvas('back', false)]);
+        const pad = 120, gap = 100, sheet = document.createElement('canvas');
+        sheet.width = fc.width + bc.width + pad * 2 + gap; sheet.height = Math.max(fc.height, bc.height) + pad * 2;
+        const ctx = sheet.getContext('2d'); ctx.fillStyle = '#EEF2F6'; ctx.fillRect(0, 0, sheet.width, sheet.height);
+        ctx.shadowColor = 'rgba(15,23,42,.22)'; ctx.shadowBlur = 44; ctx.shadowOffsetY = 20;
+        ctx.drawImage(fc, pad, pad); ctx.drawImage(bc, pad + fc.width + gap, pad);
+        const slug = (cardState.fullName || 'executive-card').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const a = document.createElement('a'); a.download = `${slug}-presentation-sheet.png`; a.href = sheet.toDataURL('image/png'); a.click();
+        showToast('Exported Front + Back presentation sheet.');
+      } catch (err) { showToast('Sheet export encountered an error.'); } finally { btn.disabled = false; btn.textContent = orig; }
+    });
+
+    document.getElementById('exportPrintBtn').addEventListener('click', async () => {
+      if (typeof window.html2canvas !== 'function') { showToast('Export library failed to load.'); return; }
+      const btn = document.getElementById('exportPrintBtn'), orig = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Preparing Print...';
+      try {
+        const [fc, bc] = await Promise.all([renderFaceToExportCanvas('front', true), renderFaceToExportCanvas('back', true)]);
+        const padX = 160, padY = 170, gap = 140, sheet = document.createElement('canvas');
+        sheet.width = fc.width + bc.width + padX * 2 + gap; sheet.height = Math.max(fc.height, bc.height) + padY * 2;
+        const ctx = sheet.getContext('2d');
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, sheet.width, sheet.height);
+        const x1 = padX, x2 = padX + fc.width + gap, y = padY;
+        ctx.drawImage(fc, x1, y); ctx.drawImage(bc, x2, y);
+        drawCornerCropMarks(ctx, x1, y, fc.width, fc.height);
+        drawCornerCropMarks(ctx, x2, y, bc.width, bc.height);
+        ctx.fillStyle = '#475569'; ctx.font = '600 24px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('FRONT SIDE (300 DPI PRINT)', x1 + fc.width / 2, y + fc.height + 92);
+        ctx.fillText('BACK SIDE (300 DPI PRINT)', x2 + bc.width / 2, y + bc.height + 92);
+        ctx.font = '500 20px IBM Plex Mono, monospace';
+        ctx.fillText(`${cardState.fullName || 'Executive'} — Trim along outer crop marks`, sheet.width / 2, 74);
+        const slug = (cardState.fullName || 'executive-card').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const a = document.createElement('a'); a.download = `${slug}-print-sheet-crop-marks.png`; a.href = sheet.toDataURL('image/png'); a.click();
+        showToast('Exported Print-Ready Sheet with crop marks!');
+      } catch (err) { showToast('Print sheet export failed.'); } finally { btn.disabled = false; btn.textContent = orig; }
+    });
+
+    document.getElementById('resetDefaultBtn').addEventListener('click', () => {
+      cardState = createDefaultState(); activeColorSide = 'front'; selectedBadgeId = 'leadership';
+      rotX = 0; rotY = 0; applyCardRotation(true);
+      localStorage.removeItem(STORAGE_KEY);
+      if (window.location.hash) window.history.replaceState(null, '', window.location.pathname);
+      document.getElementById('fetchStatusBanner').className = 'status-banner';
+      syncControlsFromState(); renderAll(); showToast('Card settings restored to defaults.');
+    });
+  }
+
+  function init() {
+    setupStudioTheme(); loadInitialState(); buildStaticOptionGrids();
+    setupSignaturePad(); bindControlEvents(); setup3DInteractions();
+    setupWalletModal(); setupHeaderActions(); syncControlsFromState(); renderAll();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
