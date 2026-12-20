@@ -368,16 +368,16 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
 .format-landscape .duo-top{padding:9px 16px 5px;gap:4px}
 .format-landscape .duo-bottom{padding:7px 16px}
 .format-landscape.layout-duo .front-inner{grid-template-rows:1fr minmax(64px,auto)}
-.format-landscape .back-inner{padding:18px 20px;flex-direction:row;align-items:center;justify-content:space-between;text-align:left;gap:12px}
+.format-landscape .back-inner{padding:16px 18px;flex-direction:row;align-items:center;justify-content:space-between;text-align:left;gap:10px}
 .format-landscape .back-top-label{display:none}
-.format-landscape .back-qr-panel{flex-direction:row;margin-top:0;gap:12px;flex:1;min-width:0;align-items:center}
-.format-landscape .back-qr-box{padding:7px;border-radius:12px}
-.format-landscape .back-identity{align-items:flex-start;min-width:0;flex:1;max-width:none}
-.format-landscape .back-name{font-size:15.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.format-landscape .back-handle{max-width:100%;font-size:10px}
-.format-landscape .back-qr-img{width:88px;height:88px}
-.format-landscape .back-signature-slot{width:128px;height:108px;border-top:none;border-left:1px solid var(--card-divider);padding-top:0;padding-left:12px;flex-shrink:0;overflow:hidden}
-.format-landscape .back-signature-img{max-width:112px;max-height:76px}
+.format-landscape .back-qr-panel{flex-direction:row;margin-top:0;gap:10px;flex:1;min-width:0;align-items:center}
+.format-landscape .back-qr-box{padding:6px;border-radius:12px}
+.format-landscape .back-identity{align-items:flex-start;min-width:0;flex:1;max-width:none;gap:4px}
+.format-landscape .back-name{font-size:16px;line-height:1.16;max-width:100%;white-space:normal;word-break:normal;overflow-wrap:break-word;overflow:visible;text-overflow:clip}
+.format-landscape .back-handle{max-width:100%;font-size:9.5px}
+.format-landscape .back-qr-img{width:82px;height:82px}
+.format-landscape .back-signature-slot{width:118px;height:108px;border-top:none;border-left:1px solid var(--card-divider);padding-top:0;padding-left:10px;flex-shrink:0;overflow:hidden}
+.format-landscape .back-signature-img{max-width:104px;max-height:76px}
 
 .back-inner{position:relative;height:100%;padding:26px 24px 22px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;border-top:5px solid var(--card-secondary)}
 .shape-circle .back-inner{border-top:none}
@@ -1468,6 +1468,33 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     if (avatarEl && cardState.photoDataUrl) avatarEl.onerror = () => { avatarEl.style.transform = 'none'; avatarEl.src = generateMonogramAvatarPng(cardState.fullName, primary, secondary); };
   }
 
+  function fitBackNameScale(backNameEl, spec, rawName) {
+    if (!backNameEl) return;
+    const textLen = String(rawName || '').trim().length;
+    let size = spec.format === 'landscape' ? 16 : (spec.isCircle || spec.format === 'square' ? 15.5 : 17);
+    const minSize = spec.format === 'landscape' ? 9.5 : 11;
+    const maxH = spec.format === 'landscape' ? 74 : (spec.isCircle ? 58 : 76);
+
+    if (spec.format === 'landscape') {
+      if (textLen > 34) size = 12;
+      else if (textLen > 24) size = 13.5;
+      else if (textLen > 15) size = 14.5;
+    } else if (textLen > 36) {
+      size = Math.max(minSize, size - 2.5);
+    }
+
+    backNameEl.style.fontSize = `${size}px`;
+    if (backNameEl.clientWidth <= 0) return;
+
+    backNameEl.style.overflowWrap = 'normal';
+    backNameEl.style.wordBreak = 'normal';
+    while (size > minSize && (backNameEl.scrollWidth > backNameEl.clientWidth + 1 || backNameEl.offsetHeight > maxH)) {
+      size = Math.max(minSize, Math.round((size - 0.5) * 10) / 10);
+      backNameEl.style.fontSize = `${size}px`;
+    }
+    backNameEl.style.overflowWrap = 'break-word';
+  }
+
   function renderBackCard() {
     applyCardGeometryCSS();
     const spec = getShapeSpec(), cardBack = document.getElementById('cardBack');
@@ -1492,6 +1519,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     const topIcon = cardState.qrMode === 'vcard' ? PHONE_SVG : (cardState.qrMode === 'custom' ? WEBSITE_SVG : LINKEDIN_MONO_SVG);
 
     contentLayer.innerHTML = `<div class="back-inner"><div class="back-top-label">${logoHtml || `${topIcon}<span>${escapeHtml(qrMeta.backLabel)}</span>`}</div><div class="back-qr-panel"><div class="back-qr-box"><img class="back-qr-img" src="${currentQrDataUrl}" alt="Scannable QR Code" /></div><div class="back-identity"><div class="back-name">${name}</div><div class="back-handle">${handle}</div></div></div><div class="back-signature-slot">${sigDataUrl ? `<img class="back-signature-img" src="${sigDataUrl}" alt="Custom signature" />` : '<div style="height:36px;"></div>'}<span class="back-signature-caption">Authorized Signature</span></div></div>`;
+    fitBackNameScale(contentLayer.querySelector('.back-name'), spec, cardState.fullName || 'Executive Name');
 
     badgesLayer.innerHTML = '';
     cardState.badges.forEach((bState) => {
