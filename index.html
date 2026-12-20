@@ -11,6 +11,9 @@
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 :root,[data-theme="light"]{--ui-bg:#f1f5f9;--ui-stage-glow:rgba(255,255,255,.85);--ui-stage-grid:rgba(203,213,225,.28);--ui-header-bg:rgba(255,255,255,.92);--ui-surface:#fff;--ui-surface-muted:#f8fafc;--ui-border:#e2e8f0;--ui-border-strong:#cbd5e1;--ui-text:#0f172a;--ui-text-secondary:#475569;--ui-text-muted:#64748b;--ui-primary:#0a66c2;--ui-primary-hover:#004182;--ui-primary-soft:#eff6ff;--ui-danger:#b91c1c;--ui-danger-soft:#fef2f2;--ui-success:#047857;--ui-success-soft:#ecfdf5;--ui-wireframe-bg:#f8fafc;--ui-wireframe-block:#cbd5e1;--ui-shadow-sm:0 1px 2px rgba(15,23,42,.05);--ui-shadow-md:0 4px 16px rgba(15,23,42,.07);--ui-radius-sm:8px;--ui-radius-md:12px;--card-width:340px;--card-height:520px;--card-radius:24px}
 [data-theme="dark"]{--ui-bg:#070b14;--ui-stage-glow:rgba(30,41,59,.45);--ui-stage-grid:rgba(51,65,85,.35);--ui-header-bg:rgba(15,23,42,.9);--ui-surface:#0f172a;--ui-surface-muted:#1e293b;--ui-border:#1e293b;--ui-border-strong:#334155;--ui-text:#f8fafc;--ui-text-secondary:#cbd5e1;--ui-text-muted:#94a3b8;--ui-primary:#388bfd;--ui-primary-hover:#1f6feb;--ui-primary-soft:rgba(56,139,253,.14);--ui-danger:#f87171;--ui-danger-soft:rgba(239,68,68,.14);--ui-success:#34d399;--ui-success-soft:rgba(16,185,129,.14);--ui-wireframe-bg:#0b1120;--ui-wireframe-block:#475569;--ui-shadow-sm:0 1px 2px rgba(0,0,0,.35);--ui-shadow-md:0 8px 24px rgba(0,0,0,.45)}
@@ -23,17 +26,22 @@ button,input,textarea,select{font-family:inherit}
 .brand-title{font-size:15.5px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
 .brand-subtitle{font-size:11.5px;color:var(--ui-text-muted);font-weight:500}
 .header-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;font-size:12.5px;font-weight:600;border-radius:var(--ui-radius-sm);border:1px solid transparent;cursor:pointer;transition:all .16s;white-space:nowrap;line-height:1.2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;font-size:12.5px;font-weight:600;border-radius:var(--ui-radius-sm);border:1px solid transparent;cursor:pointer;transition:all .16s;white-space:nowrap;line-height:1.2;text-decoration:none}
 .btn:disabled{opacity:.6;cursor:not-allowed}
 .btn-primary{background:var(--ui-primary);color:#fff;box-shadow:0 1px 3px rgba(10,102,194,.25)}
 .btn-primary:hover:not(:disabled){background:var(--ui-primary-hover)}
+.btn-bulk{background:linear-gradient(135deg,#0f766e,#047857);color:#fff;box-shadow:0 1px 4px rgba(4,120,87,.28)}
+.btn-bulk:hover:not(:disabled){filter:brightness(1.08)}
 .btn-secondary{background:var(--ui-surface);color:var(--ui-text);border-color:var(--ui-border-strong);box-shadow:var(--ui-shadow-sm)}
 .btn-secondary:hover:not(:disabled){background:var(--ui-surface-muted)}
 .btn-wallet{background:#18181b;color:#fff;border-color:#3f3f46;box-shadow:var(--ui-shadow-sm)}
 .btn-wallet:hover:not(:disabled){background:#000;border-color:#52525b}
 .btn-ghost{background:transparent;color:var(--ui-text-secondary)}
 .btn-ghost:hover:not(:disabled){background:var(--ui-surface-muted);color:var(--ui-text)}
+.btn-danger-ghost{background:transparent;color:var(--ui-danger)}
+.btn-danger-ghost:hover:not(:disabled){background:var(--ui-danger-soft)}
 .btn-sm{padding:6px 10px;font-size:12px}
+.btn-xs{padding:4px 8px;font-size:11px;border-radius:6px}
 .theme-toggle-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;font-size:12px;font-weight:600;border-radius:var(--ui-radius-sm);border:1px solid var(--ui-border-strong);background:var(--ui-surface-muted);color:var(--ui-text);cursor:pointer;transition:all .16s}
 .theme-toggle-btn:hover{border-color:var(--ui-primary)}
 .studio-main{display:grid;grid-template-columns:minmax(0,1fr) clamp(400px,36vw,500px);min-height:calc(100vh - 57px);width:100%;max-width:1560px;margin:0 auto}
@@ -57,6 +65,19 @@ button,input,textarea,select{font-family:inherit}
 .side-dot{width:7px;height:7px;border-radius:50%;background:var(--ui-primary)}
 .angle-readout{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ui-text-muted);padding:0 4px}
 .preview-hint{font-size:11.5px;color:var(--ui-text-muted);text-align:center;padding:0 8px}
+
+body.is-recipient-mode .studio-main{grid-template-columns:1fr;max-width:100%}
+body.is-recipient-mode .controls-pane,
+body.is-recipient-mode .studio-only-action{display:none!important}
+body.is-recipient-mode .preview-pane{min-height:calc(100vh - 57px);padding:24px 16px 40px}
+body.is-recipient-mode .preview-stage-wrapper{position:static}
+.recipient-action-bar{display:none;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;margin-top:4px;max-width:540px}
+body.is-recipient-mode .recipient-action-bar{display:flex}
+.recipient-only-action{display:none}
+body.is-recipient-mode .recipient-only-action{display:inline-flex}
+.recipient-badge-pill{display:none;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;background:var(--ui-primary-soft);color:var(--ui-primary);border:1px solid rgba(56,139,253,.28)}
+body.is-recipient-mode .recipient-badge-pill{display:inline-flex}
+
 .controls-pane{background:var(--ui-surface);border-left:1px solid var(--ui-border);display:flex;flex-direction:column;height:calc(100vh - 57px);position:sticky;top:57px;min-width:0}
 .tabs-nav{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--ui-border);background:var(--ui-surface-muted);padding:8px 12px 0;gap:4px;flex-shrink:0}
 .tab-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 6px;border:none;background:transparent;color:var(--ui-text-muted);font-size:11.5px;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;border-radius:8px 8px 0 0;transition:all .16s}
@@ -382,11 +403,63 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
 .modal-backdrop{position:fixed;inset:0;z-index:90;background:rgba(2,6,23,.65);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
 .modal-backdrop.is-open{display:flex}
 .modal-dialog{width:100%;max-width:860px;max-height:92vh;overflow-y:auto;background:var(--ui-surface);color:var(--ui-text);border:1px solid var(--ui-border-strong);border-radius:20px;box-shadow:0 24px 64px rgba(0,0,0,.45);display:flex;flex-direction:column}
-.modal-header{padding:16px 20px;border-bottom:1px solid var(--ui-border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.modal-dialog.bulk-dialog{max-width:1180px;height:90vh;max-height:92vh;overflow:hidden}
+.modal-header{padding:16px 20px;border-bottom:1px solid var(--ui-border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;flex-shrink:0}
 .modal-title-group{display:flex;align-items:center;gap:12px;min-width:0}
 .modal-title{font-size:15.5px;font-weight:700;color:var(--ui-text)}
 .modal-sub{font-size:12px;color:var(--ui-text-muted)}
 .modal-body{padding:20px;display:grid;grid-template-columns:330px 1fr;gap:24px;align-items:start}
+
+.bulk-body{flex:1;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:16px;min-height:0}
+.bulk-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px;border-radius:14px;background:var(--ui-surface-muted);border:1px solid var(--ui-border)}
+.bulk-toolbar-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bulk-stats-pill{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--ui-primary-soft);color:var(--ui-primary)}
+.bulk-dropzone{border:2px dashed var(--ui-border-strong);border-radius:12px;padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--ui-surface);transition:border-color .16s,background-color .16s}
+.bulk-dropzone.is-dragover{border-color:var(--ui-primary);background:var(--ui-primary-soft)}
+.bulk-mapping-bar{display:none;flex-wrap:wrap;gap:10px;align-items:flex-end;padding:12px 14px;border-radius:10px;background:var(--ui-surface-muted);border:1px solid var(--ui-border)}
+.bulk-mapping-bar.is-visible{display:flex}
+.bulk-map-field{display:flex;flex-direction:column;gap:4px;min-width:125px;flex:1}
+.bulk-map-field label{font-size:11px;font-weight:600;color:var(--ui-text-secondary)}
+.bulk-map-field select{padding:6px 8px;font-size:12px;border-radius:6px;border:1px solid var(--ui-border-strong);background:var(--ui-surface);color:var(--ui-text)}
+.bulk-table-wrap{border:1px solid var(--ui-border);border-radius:12px;overflow:auto;max-height:360px;background:var(--ui-surface)}
+.bulk-table{width:100%;border-collapse:collapse;font-size:12px;min-width:980px}
+.bulk-table th{position:sticky;top:0;z-index:2;background:var(--ui-surface-muted);color:var(--ui-text-secondary);font-weight:700;text-align:left;padding:9px 8px;border-bottom:1px solid var(--ui-border);font-size:11px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.bulk-table td{padding:6px 6px;border-bottom:1px solid var(--ui-border);vertical-align:middle}
+.bulk-table tr:last-child td{border-bottom:none}
+.bulk-table tr.is-active-row{background:var(--ui-primary-soft)}
+.bulk-cell-input{width:100%;min-width:90px;padding:6px 8px;font-size:12px;color:var(--ui-text);background:transparent;border:1px solid transparent;border-radius:6px}
+.bulk-cell-input:hover{border-color:var(--ui-border)}
+.bulk-cell-input:focus{outline:none;background:var(--ui-surface);border-color:var(--ui-primary)}
+.bulk-photo-cell{display:flex;align-items:center;gap:6px;min-width:138px}
+.bulk-row-thumb{width:38px;height:38px;border-radius:50%;overflow:hidden;border:1.5px solid var(--ui-border-strong);background:var(--ui-surface-muted);flex-shrink:0;cursor:pointer;position:relative}
+.bulk-row-thumb.frame-square{border-radius:0}
+.bulk-row-thumb.frame-rounded,.bulk-row-thumb.frame-bordered{border-radius:9px}
+.bulk-row-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.bulk-row-actions{display:flex;gap:4px;white-space:nowrap}
+
+.bulk-adjust-drawer{display:none;grid-template-columns:250px 1fr;gap:18px;padding:16px;border-radius:14px;background:var(--ui-surface-muted);border:1.5px solid var(--ui-primary);align-items:center}
+.bulk-adjust-drawer.is-open{display:grid}
+.bulk-crop-stage{display:flex;flex-direction:column;align-items:center;gap:8px}
+.bulk-crop-viewport{width:170px;height:170px;overflow:hidden;background:var(--ui-surface);border:3px solid var(--ui-primary);box-shadow:0 10px 24px rgba(15,23,42,.18);cursor:grab;touch-action:none;position:relative}
+.bulk-crop-viewport:active{cursor:grabbing}
+.bulk-crop-viewport.is-circle{border-radius:50%}
+.bulk-crop-viewport.is-rounded{border-radius:24px}
+.bulk-crop-viewport.is-square{border-radius:0}
+.bulk-crop-viewport img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none}
+.bulk-crop-grid-overlay{position:absolute;inset:0;pointer-events:none;border:1px dashed rgba(255,255,255,.45);background-image:linear-gradient(to right,rgba(255,255,255,.18) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.18) 1px,transparent 1px);background-size:33.33% 33.33%}
+.bulk-adjust-controls{display:flex;flex-direction:column;gap:10px;min-width:0}
+
+.bulk-preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.bulk-mini-card{padding:11px 12px;border-radius:12px;border:1px solid var(--ui-border);background:var(--ui-surface);display:flex;align-items:center;gap:10px;min-width:0}
+.bulk-mini-card-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.bulk-mini-name{font-size:12.5px;font-weight:700;color:var(--ui-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bulk-mini-role{font-size:11px;color:var(--ui-text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bulk-footer{padding:14px 20px;border-top:1px solid var(--ui-border);background:var(--ui-surface-muted);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0}
+.bulk-progress-wrap{display:none;align-items:center;gap:10px;flex:1;min-width:220px}
+.bulk-progress-wrap.is-active{display:flex}
+.bulk-progress-track{flex:1;height:8px;border-radius:999px;background:var(--ui-border-strong);overflow:hidden}
+.bulk-progress-fill{height:100%;width:0%;background:var(--ui-primary);transition:width .18s}
+
 .wallet-pass-preview{width:100%;max-width:340px;margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:0 16px 36px rgba(2,6,23,.25);border:1px solid rgba(148,163,184,.2);display:flex;flex-direction:column}
 .wallet-pass-head{padding:15px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.14)}
 .wallet-pass-brand{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.02em}
@@ -413,7 +486,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
 #qrStaging{position:fixed;left:-9999px;top:-9999px;visibility:hidden;pointer-events:none}
 
 @media (max-width:1024px){.studio-main{grid-template-columns:1fr}.preview-pane{padding:20px 14px;touch-action:pan-y}.preview-stage-wrapper{position:static;gap:16px}.controls-pane{height:auto;position:static;border-left:none;border-top:1px solid var(--ui-border)}.tabs-body{overflow-y:visible}}
-@media (max-width:760px){.modal-body{grid-template-columns:1fr}}
+@media (max-width:760px){.modal-body,.bulk-adjust-drawer{grid-template-columns:1fr}}
 @media (max-width:520px){.studio-header{padding:10px 12px}.tabs-body{padding:16px 14px 28px}.header-actions{width:100%;justify-content:flex-start}.header-actions .btn,.header-actions .theme-toggle-btn{padding:6px 9px;font-size:11.5px}.framing-sliders-grid,.field-row-2{grid-template-columns:1fr}.shape-grid,.placement-grid{grid-template-columns:repeat(2,1fr)}.arrange-presets-row{grid-template-columns:repeat(2,1fr)}.flip-pill-bar{padding:6px 10px;gap:6px;border-radius:14px}}
 </style>
 </head>
@@ -421,17 +494,25 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
 <header class="studio-header">
   <div class="brand-group">
     <div class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M14 9h4"/><path d="M14 13h4"/><path d="M6 16c.8-1.6 2-2.2 3-2.2s2.2.6 3 2.2"/></svg></div>
-    <div><div class="brand-title">Executive Card Studio</div><div class="brand-subtitle">LinkedIn, Contact QR, NFC &amp; Print Builder</div></div>
+    <div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div class="brand-title">Executive Card Studio</div>
+        <span class="recipient-badge-pill">Digital Business Card</span>
+      </div>
+      <div class="brand-subtitle">LinkedIn, Contact QR, NFC, Bulk Teams &amp; Print Builder</div>
+    </div>
   </div>
   <div class="header-actions">
     <button type="button" class="theme-toggle-btn" id="studioThemeBtn" aria-label="Toggle studio theme"><span id="themeIconSlot"></span><span id="themeLabelSlot">Dark Mode</span></button>
-    <button type="button" class="btn btn-wallet btn-sm" id="openWalletModalBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/><circle cx="17" cy="14.5" r="1.2" fill="currentColor"/></svg>Wallet &amp; NFC</button>
-    <button type="button" class="btn btn-secondary btn-sm" id="copyLinkBtn">Share Link</button>
-    <button type="button" class="btn btn-primary btn-sm" id="exportFrontBtn">Front PNG</button>
-    <button type="button" class="btn btn-secondary btn-sm" id="exportBackBtn">Back PNG</button>
-    <button type="button" class="btn btn-secondary btn-sm" id="exportSheetBtn">Presentation Sheet</button>
-    <button type="button" class="btn btn-secondary btn-sm" id="exportPrintBtn">Print Sheet (Crop Marks)</button>
-    <button type="button" class="btn btn-ghost btn-sm" id="resetDefaultBtn">Reset</button>
+    <button type="button" class="btn btn-bulk btn-sm studio-only-action" id="openBulkModalBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Mass Create (Bulk)</button>
+    <button type="button" class="btn btn-wallet btn-sm studio-only-action" id="openWalletModalBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/><circle cx="17" cy="14.5" r="1.2" fill="currentColor"/></svg>Wallet &amp; NFC</button>
+    <button type="button" class="btn btn-secondary btn-sm studio-only-action" id="copyLinkBtn">Share Link</button>
+    <button type="button" class="btn btn-primary btn-sm studio-only-action" id="exportFrontBtn">Front PNG</button>
+    <button type="button" class="btn btn-secondary btn-sm studio-only-action" id="exportBackBtn">Back PNG</button>
+    <button type="button" class="btn btn-secondary btn-sm studio-only-action" id="exportSheetBtn">Presentation Sheet</button>
+    <button type="button" class="btn btn-secondary btn-sm studio-only-action" id="exportPrintBtn">Print Sheet (Crop Marks)</button>
+    <button type="button" class="btn btn-ghost btn-sm studio-only-action" id="resetDefaultBtn">Reset</button>
+    <button type="button" class="btn btn-primary btn-sm recipient-only-action" id="recipientOpenStudioBtn">Create Your Own Card</button>
   </div>
 </header>
 
@@ -456,7 +537,13 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
           <button type="button" class="btn btn-primary btn-sm" id="spin360Btn">Spin 360&deg;</button>
           <button type="button" class="btn btn-ghost btn-sm" id="resetAngleBtn">Reset Angle</button>
         </div>
-        <div class="preview-hint">Drag card for 360&deg; X/Y rotation &bull; Tap card to flip &bull; Drag badges on back</div>
+        <div class="recipient-action-bar" id="recipientActionBar">
+          <button type="button" class="btn btn-primary" id="recipientSaveVcardBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Save Contact (.vcf)</button>
+          <a class="btn btn-secondary" id="recipientLinkedInLink" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+          <a class="btn btn-secondary" id="recipientWebsiteLink" target="_blank" rel="noopener noreferrer">Visit Website</a>
+          <button type="button" class="btn btn-wallet" id="recipientWalletPassBtn">Save Wallet Pass PNG</button>
+        </div>
+        <div class="preview-hint" id="previewHint">Drag card for 360&deg; X/Y rotation &bull; Tap card to flip &bull; Drag badges on back</div>
       </div>
     </div>
   </section>
@@ -629,6 +716,155 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
   </aside>
 </main>
 
+<!-- Mass Card Studio Modal -->
+<div class="modal-backdrop" id="bulkModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="bulkModalTitle">
+  <div class="modal-dialog bulk-dialog">
+    <div class="modal-header">
+      <div class="modal-title-group">
+        <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#0f766e,#047857);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+        <div>
+          <h2 class="modal-title" id="bulkModalTitle">Mass Team Card Studio (Excel, CSV &amp; PDF)</h2>
+          <p class="modal-sub">Uses your current Studio Layout, Colors, Logo, QR Mode &amp; Badges as the Master Template</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="bulk-stats-pill" id="bulkCountPill">0 People Loaded</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeBulkModalBtn">Close</button>
+      </div>
+    </div>
+
+    <div class="bulk-body">
+      <div class="bulk-dropzone" id="bulkDropzone">
+        <div>
+          <div style="font-size:13.5px;font-weight:700;color:var(--ui-text);">1. Upload Team Data (Excel `.xlsx` / `.csv` / Text `.pdf`)</div>
+          <div style="font-size:11.5px;color:var(--ui-text-muted);margin-top:2px;">Drag &amp; drop sheet/PDF here, or pick files. Edit any parsed row &amp; crop every person's photo below before export.</div>
+        </div>
+        <div class="bulk-toolbar-group">
+          <label class="btn btn-primary btn-sm" for="bulkDataFileInput">Upload Excel / CSV / PDF</label>
+          <input type="file" id="bulkDataFileInput" accept=".xlsx,.xls,.csv,.pdf" hidden />
+          <button type="button" class="btn btn-secondary btn-sm" id="downloadSampleExcelBtn">Sample Excel (.xlsx)</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="addBulkRowBtn">+ Add Person</button>
+        </div>
+      </div>
+
+      <div class="status-banner" id="bulkStatusBanner" role="status" aria-live="polite"><span id="bulkStatusIcon"></span><span id="bulkStatusText"></span></div>
+
+      <div class="bulk-mapping-bar" id="bulkMappingBar">
+        <div style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:12px;font-weight:700;color:var(--ui-text);">Column Auto-Mapping (Adjust if sheet headers differ)</span>
+          <button type="button" class="btn btn-primary btn-xs" id="applyBulkMappingBtn">Re-Apply Mapping</button>
+        </div>
+        <div class="bulk-map-field"><label for="mapColName">Full Name</label><select id="mapColName"></select></div>
+        <div class="bulk-map-field"><label for="mapColHeadline">Headline / Role</label><select id="mapColHeadline"></select></div>
+        <div class="bulk-map-field"><label for="mapColCompany">Company</label><select id="mapColCompany"></select></div>
+        <div class="bulk-map-field"><label for="mapColLocation">Location</label><select id="mapColLocation"></select></div>
+        <div class="bulk-map-field"><label for="mapColPhone">Mobile</label><select id="mapColPhone"></select></div>
+        <div class="bulk-map-field"><label for="mapColEmail">Email</label><select id="mapColEmail"></select></div>
+        <div class="bulk-map-field"><label for="mapColWebsite">Website</label><select id="mapColWebsite"></select></div>
+        <div class="bulk-map-field"><label for="mapColLinkedin">LinkedIn URL</label><select id="mapColLinkedin"></select></div>
+        <div class="bulk-map-field"><label for="mapColPhoto">Photo URL</label><select id="mapColPhoto"></select></div>
+      </div>
+
+      <div class="bulk-toolbar">
+        <div class="bulk-toolbar-group">
+          <label class="btn btn-secondary btn-sm" for="bulkMultiPhotoInput"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Bulk Upload Photos (Auto-Match Names)</label>
+          <input type="file" id="bulkMultiPhotoInput" accept="image/*" multiple hidden />
+          <button type="button" class="btn btn-secondary btn-sm" id="bulkFetchRemotePhotosBtn">Fetch URL Photos</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="bulkSmartPortraitFrameBtn" title="Focus upper-center (Pan Y 30%) across all photos so heads never clip">Smart Headshot Frame All</button>
+        </div>
+        <div class="bulk-toolbar-group">
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ui-text-secondary);cursor:pointer;">
+            <input type="checkbox" id="bulkInheritCompanyChk" checked /> Inherit Studio Company if blank
+          </label>
+          <button type="button" class="btn btn-danger-ghost btn-sm" id="clearBulkRowsBtn">Clear All</button>
+        </div>
+      </div>
+
+      <div class="bulk-adjust-drawer" id="bulkAdjustDrawer">
+        <div class="bulk-crop-stage">
+          <div class="bulk-crop-viewport is-circle" id="bulkCropViewport" title="Drag image to pan">
+            <img id="bulkCropImg" alt="Crop preview" />
+            <div class="bulk-crop-grid-overlay"></div>
+          </div>
+          <span style="font-size:11px;color:var(--ui-text-muted);text-align:center;">Drag photo directly to adjust framing</span>
+        </div>
+        <div class="bulk-adjust-controls">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:14px;font-weight:700;color:var(--ui-text);" id="bulkAdjustPersonName">Adjust Photo</div>
+              <div style="font-size:11.5px;color:var(--ui-text-muted);" id="bulkAdjustPersonSub">Exact crop synced to PNG, vCard &amp; Digital Card</div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button type="button" class="btn btn-secondary btn-xs" id="bulkAdjustPrevBtn">&larr; Prev</button>
+              <button type="button" class="btn btn-secondary btn-xs" id="bulkAdjustNextBtn">Next &rarr;</button>
+              <button type="button" class="btn btn-ghost btn-xs" id="bulkAdjustCloseBtn">Done</button>
+            </div>
+          </div>
+          <div class="framing-sliders-grid" style="border-top:1px solid var(--ui-border);padding-top:10px;">
+            <div class="mini-slider-box"><div class="mini-slider-head"><span>Zoom</span><span id="bulkZoomVal">1.00x</span></div><input type="range" id="bulkZoomSlider" class="range-slider" min="1" max="2.4" step="0.05" /></div>
+            <div class="mini-slider-box"><div class="mini-slider-head"><span>Pan X</span><span id="bulkPosXVal">50%</span></div><input type="range" id="bulkPosXSlider" class="range-slider" min="0" max="100" step="1" /></div>
+            <div class="mini-slider-box"><div class="mini-slider-head"><span>Pan Y</span><span id="bulkPosYVal">50%</span></div><input type="range" id="bulkPosYSlider" class="range-slider" min="0" max="100" step="1" /></div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;">
+            <label class="btn btn-primary btn-xs" for="bulkSingleRowPhotoInput">Upload / Replace Photo</label>
+            <input type="file" id="bulkSingleRowPhotoInput" accept="image/*" hidden />
+            <button type="button" class="btn btn-secondary btn-xs" id="bulkRowCenterFaceBtn">Top Headshot Focus (30%)</button>
+            <button type="button" class="btn btn-secondary btn-xs" id="bulkRowApplyFramingAllBtn">Apply Zoom/Pan to All Rows</button>
+            <button type="button" class="btn btn-ghost btn-xs" id="bulkRowResetPhotoBtn">Use Initials</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bulk-table-wrap">
+        <table class="bulk-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Photo &amp; Adjust</th>
+              <th>Full Name</th>
+              <th>Headline / Role</th>
+              <th>Company</th>
+              <th>Location</th>
+              <th>Mobile</th>
+              <th>Email</th>
+              <th>Website</th>
+              <th>LinkedIn URL</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="bulkTableBody"></tbody>
+        </table>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ui-text-secondary);">Quick Visual Roster Preview</span>
+          <span style="font-size:11.5px;color:var(--ui-text-muted);">Click "Studio" on any row to preview/flip in 3D</span>
+        </div>
+        <div class="bulk-preview-grid" id="bulkPreviewGrid"></div>
+      </div>
+    </div>
+
+    <div class="bulk-footer">
+      <div class="bulk-progress-wrap" id="bulkProgressWrap">
+        <div class="bulk-progress-track"><div class="bulk-progress-fill" id="bulkProgressFill"></div></div>
+        <span style="font-size:12px;font-weight:600;color:var(--ui-text-secondary);white-space:nowrap;" id="bulkProgressLabel">0 / 0</span>
+        <button type="button" class="btn btn-danger-ghost btn-xs" id="bulkCancelExportBtn">Cancel</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto;">
+        <select id="bulkExportScaleSelect" class="select-control" style="width:auto;padding:6px 10px;font-size:12px;" title="PNG export resolution">
+          <option value="3">HD 3x (Fast)</option>
+          <option value="4">Ultra Print 4x</option>
+        </select>
+        <button type="button" class="btn btn-secondary btn-sm" id="bulkExportCsvLinksBtn">Share Links (.csv)</button>
+        <button type="button" class="btn btn-primary btn-sm" id="bulkExportZipBtn">Download Master ZIP (PNG + vCard + Links)</button>
+        <button type="button" class="btn btn-bulk btn-sm" id="bulkExportPrintSheetsBtn">Print Press Sheets (Crop Marks)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Wallet & NFC Modal -->
 <div class="modal-backdrop" id="walletModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="walletModalTitle">
   <div class="modal-dialog">
     <div class="modal-header">
@@ -672,11 +908,15 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
 
 <div id="qrStaging" aria-hidden="true"></div>
 <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
 <script>
 (function () {
   'use strict';
   const STORAGE_KEY = 'executive_linkedin_card_v11';
   const THEME_STORAGE_KEY = 'executive_studio_theme_v1';
+  if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
 
   const SHAPE_PRESETS = {
     'portrait-rounded': { format: 'portrait', width: 340, height: 520, radius: '24px', isCircle: false, scale: 1 },
@@ -759,6 +999,8 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
   }
 
   let cardState = createDefaultState(), activeColorSide = 'front', currentQrDataUrl = '', isDraggingBadge = false, selectedBadgeId = 'leadership', rotX = 0, rotY = 0, qrDebounceTimer = null;
+  let isRecipientMode = false, loadedFromSharedHash = false, isBulkRendering = false;
+  let bulkRows = [], bulkRawHeaders = [], bulkRawObjects = [], bulkAdjustRowId = null, bulkCancelRequested = false, bulkNextId = 1;
 
   function getShapeSpec() { return SHAPE_PRESETS[cardState.shapePreset] || SHAPE_PRESETS['portrait-rounded']; }
   function updateStageScale() {
@@ -801,10 +1043,18 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     });
     return m;
   }
+
   function loadInitialState() {
-    const hash = window.location.hash || '';
+    const params = new URLSearchParams(window.location.search), hash = window.location.hash || '';
     if (hash.startsWith('#card=') && window.LZString) {
-      try { const j = LZString.decompressFromEncodedURIComponent(hash.slice(6)); if (j) { cardState = deepMergeState(createDefaultState(), JSON.parse(j)); return; } } catch (e) {}
+      try {
+        const j = LZString.decompressFromEncodedURIComponent(hash.slice(6));
+        if (j) {
+          cardState = deepMergeState(createDefaultState(), JSON.parse(j));
+          loadedFromSharedHash = true; isRecipientMode = params.get('view') === '1';
+          return;
+        }
+      } catch (e) {}
     }
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -815,7 +1065,24 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       }
     } catch (e) {}
   }
-  function persistState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cardState)); } catch (e) {} }
+
+  function persistState(fromUserEdit) {
+    if (isRecipientMode || isBulkRendering) return;
+    if (loadedFromSharedHash && !fromUserEdit) return;
+    loadedFromSharedHash = false;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cardState)); } catch (e) {}
+  }
+
+  function applyRecipientModeUI() {
+    document.body.classList.toggle('is-recipient-mode', isRecipientMode);
+    if (!isRecipientMode) return;
+    document.getElementById('previewHint').textContent = 'Drag card for 360\u00B0 view \u2022 Tap card to flip for QR & signature';
+    const liBtn = document.getElementById('recipientLinkedInLink'), webBtn = document.getElementById('recipientWebsiteLink');
+    if (cardState.linkedinUrl && cardState.linkedinUrl.trim()) { liBtn.href = normalizeUrl(cardState.linkedinUrl); liBtn.style.display = 'inline-flex'; }
+    else liBtn.style.display = 'none';
+    if (cardState.websiteUrl && cardState.websiteUrl.trim()) { webBtn.href = normalizeUrl(cardState.websiteUrl); webBtn.style.display = 'inline-flex'; }
+    else webBtn.style.display = 'none';
+  }
 
   function setupStudioTheme() {
     const btn = document.getElementById('studioThemeBtn'), iconSlot = document.getElementById('themeIconSlot'), labelSlot = document.getElementById('themeLabelSlot');
@@ -833,6 +1100,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
 
   function clamp(v, min, max) { return Math.min(max, Math.max(min, v)); }
   function escapeHtml(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+  function slugify(s) { return String(s || 'executive-card').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'executive-card'; }
   function hexToRgb(hex) { const c = String(hex || '#0A66C2').replace('#', ''), f = c.length === 3 ? c.split('').map((x) => x + x).join('') : c.padEnd(6, '0').slice(0, 6), n = parseInt(f, 16); return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 }; }
   function getRelativeLuminance(hex) { const { r, g, b } = hexToRgb(hex); const [rs, gs, bs] = [r, g, b].map((v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); }); return 0.2126 * rs + 0.7152 * gs + 0.0722 * bs; }
   function getContrastRatio(a, b) { const l1 = getRelativeLuminance(a), l2 = getRelativeLuminance(b); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); }
@@ -858,15 +1126,17 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     return c.toDataURL('image/png');
   }
 
-  function getLiveAvatarSrc() { return cardState.photoDataUrl || generateMonogramAvatarPng(cardState.fullName, cardState.frontPrimary, cardState.frontSecondary); }
-  function getLiveAvatarImgStyle() {
-    if (!cardState.photoDataUrl) return 'object-fit:cover;object-position:50% 50%;transform:none;';
-    const z = Number(cardState.photoZoom) || 1, px = clamp(Number(cardState.photoPosX) || 50, 0, 100), py = clamp(Number(cardState.photoPosY) || 50, 0, 100);
+  function getLiveAvatarSrcFor(st) { return st.photoDataUrl || generateMonogramAvatarPng(st.fullName, st.frontPrimary || cardState.frontPrimary, st.frontSecondary || cardState.frontSecondary); }
+  function getLiveAvatarSrc() { return getLiveAvatarSrcFor(cardState); }
+  function getAvatarImgStyleFor(st) {
+    if (!st.photoDataUrl) return 'object-fit:cover;object-position:50% 50%;transform:none;';
+    const z = Number(st.photoZoom) || 1, px = clamp(Number(st.photoPosX) || 50, 0, 100), py = clamp(Number(st.photoPosY) || 50, 0, 100);
     return `object-fit:cover;object-position:${px}% ${py}%;transform:scale(${z});transform-origin:${px}% ${py}%;`;
   }
+  function getLiveAvatarImgStyle() { return getAvatarImgStyleFor(cardState); }
 
-  async function bakeHighResAvatarPng(overrideFrame, applyFrameClip, targetW, targetH) {
-    const srcUrl = getLiveAvatarSrc();
+  async function bakeHighResAvatarPng(overrideFrame, applyFrameClip, targetW, targetH, stateObj) {
+    const st = stateObj || cardState, srcUrl = getLiveAvatarSrcFor(st);
     return new Promise((resolve) => {
       const img = new Image();
       if (!srcUrl.startsWith('data:')) img.crossOrigin = 'anonymous';
@@ -880,14 +1150,14 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
           const c = document.createElement('canvas'); c.width = cw; c.height = ch;
           const ctx = c.getContext('2d'); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
           if (applyFrameClip) {
-            const frame = overrideFrame || cardState.avatarFrame || 'circle'; ctx.save();
+            const frame = overrideFrame || st.avatarFrame || 'circle'; ctx.save();
             if (frame === 'circle') { ctx.beginPath(); ctx.arc(cw / 2, ch / 2, Math.min(cw, ch) / 2, 0, Math.PI * 2); ctx.closePath(); ctx.clip(); }
             else if (frame === 'rounded' || frame === 'bordered') { drawRoundedRectPath(ctx, 0, 0, cw, ch, Math.round(Math.min(cw, ch) * 0.18)); ctx.clip(); }
           }
           const iw = img.naturalWidth || cw, ih = img.naturalHeight || ch;
-          const z = cardState.photoDataUrl ? (Number(cardState.photoZoom) || 1) : 1;
-          const px = cardState.photoDataUrl ? ((Number(cardState.photoPosX) || 50) / 100) : 0.5;
-          const py = cardState.photoDataUrl ? ((Number(cardState.photoPosY) || 50) / 100) : 0.5;
+          const z = st.photoDataUrl ? (Number(st.photoZoom) || 1) : 1;
+          const px = st.photoDataUrl ? ((Number(st.photoPosX) || 50) / 100) : 0.5;
+          const py = st.photoDataUrl ? ((Number(st.photoPosY) || 50) / 100) : 0.5;
           const fs = Math.max(cw / iw, ch / ih) * z, dw = iw * fs, dh = ih * fs;
           ctx.drawImage(img, (cw - dw) * px, (ch - dh) * py, dw, dh);
           if (applyFrameClip) ctx.restore();
@@ -912,6 +1182,24 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
         } catch (e) { resolve(''); }
       };
       img.onerror = () => resolve(''); img.src = dataUrl;
+    });
+  }
+
+  function resizeImageFileToDataUrl(file, maxDim) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const s = Math.min((maxDim || 1080) / img.width, (maxDim || 1080) / img.height, 1), c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(img.width * s)); c.height = Math.max(1, Math.round(img.height * s));
+          const ctx = c.getContext('2d'); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+          ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
+          resolve(c.toDataURL('image/jpeg', 0.94));
+        };
+        img.onerror = () => resolve(''); img.src = ev.target.result;
+      };
+      reader.onerror = () => resolve(''); reader.readAsDataURL(file);
     });
   }
 
@@ -968,32 +1256,33 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     } catch (e) { return ''; }
   }
 
-  function buildCompactVcardForQr() {
-    const name = (cardState.fullName || 'Executive').trim(), parts = name.split(/\s+/);
+  function buildCompactVcardForQr(stObj) {
+    const st = stObj || cardState, name = (st.fullName || 'Executive').trim(), parts = name.split(/\s+/);
     const lines = ['BEGIN:VCARD', 'VERSION:3.0', `N:${parts.slice(1).join(' ')};${parts[0] || ''};;;`, `FN:${name}`];
-    if (cardState.company) lines.push(`ORG:${cardState.company.trim()}`);
-    if (cardState.headline) lines.push(`TITLE:${cardState.headline.trim().slice(0, 72)}`);
-    if (cardState.phone) lines.push(`TEL;TYPE=CELL:${cardState.phone.trim()}`);
-    if (cardState.email) lines.push(`EMAIL:${cardState.email.trim()}`);
-    if (cardState.websiteUrl) lines.push(`URL:${normalizeUrl(cardState.websiteUrl)}`);
-    else if (cardState.linkedinUrl) lines.push(`URL:${normalizeUrl(cardState.linkedinUrl)}`);
-    if (cardState.location) lines.push(`ADR;TYPE=WORK:;;${cardState.location.trim()};;;;`);
-    if (cardState.linkedinUrl && cardState.websiteUrl) lines.push(`NOTE:LinkedIn: ${normalizeUrl(cardState.linkedinUrl)}`);
+    if (st.company) lines.push(`ORG:${st.company.trim()}`);
+    if (st.headline) lines.push(`TITLE:${st.headline.trim().slice(0, 72)}`);
+    if (st.phone) lines.push(`TEL;TYPE=CELL:${st.phone.trim()}`);
+    if (st.email) lines.push(`EMAIL:${st.email.trim()}`);
+    if (st.websiteUrl) lines.push(`URL:${normalizeUrl(st.websiteUrl)}`);
+    else if (st.linkedinUrl) lines.push(`URL:${normalizeUrl(st.linkedinUrl)}`);
+    if (st.location) lines.push(`ADR;TYPE=WORK:;;${st.location.trim()};;;;`);
+    if (st.linkedinUrl && st.websiteUrl) lines.push(`NOTE:LinkedIn: ${normalizeUrl(st.linkedinUrl)}`);
     lines.push('END:VCARD');
     return lines.join('\n');
   }
 
-  function getActiveQrMeta() {
-    if (cardState.qrMode === 'vcard') return { payload: buildCompactVcardForQr(), backLabel: 'Scan to Save Contact', subLabel: cardState.phone || cardState.email || formatDisplayUrl(cardState.linkedinUrl), level: window.QRCode ? window.QRCode.CorrectLevel.L : 1 };
-    if (cardState.qrMode === 'custom') { const target = normalizeUrl(cardState.websiteUrl || cardState.linkedinUrl); return { payload: target, backLabel: 'Scan to Visit Website', subLabel: formatDisplayUrl(target), level: window.QRCode ? window.QRCode.CorrectLevel.M : 0 }; }
-    const li = normalizeUrl(cardState.linkedinUrl);
+  function getActiveQrMeta(stObj) {
+    const st = stObj || cardState;
+    if (st.qrMode === 'vcard') return { payload: buildCompactVcardForQr(st), backLabel: 'Scan to Save Contact', subLabel: st.phone || st.email || formatDisplayUrl(st.linkedinUrl), level: window.QRCode ? window.QRCode.CorrectLevel.L : 1 };
+    if (st.qrMode === 'custom') { const target = normalizeUrl(st.websiteUrl || st.linkedinUrl); return { payload: target, backLabel: 'Scan to Visit Website', subLabel: formatDisplayUrl(target), level: window.QRCode ? window.QRCode.CorrectLevel.M : 0 }; }
+    const li = normalizeUrl(st.linkedinUrl);
     return { payload: li, backLabel: 'Connect on LinkedIn', subLabel: formatDisplayUrl(li), level: window.QRCode ? window.QRCode.CorrectLevel.M : 0 };
   }
 
   function generateQrDataUrl() {
     const staging = document.getElementById('qrStaging'); staging.innerHTML = '';
     if (typeof window.QRCode !== 'function') return '';
-    const meta = getActiveQrMeta();
+    const meta = getActiveQrMeta(cardState);
     try {
       new window.QRCode(staging, { text: meta.payload, width: 280, height: 280, colorDark: '#0F172A', colorLight: '#FFFFFF', correctLevel: meta.level });
       const canvas = staging.querySelector('canvas'); if (canvas) return canvas.toDataURL('image/png');
@@ -1101,8 +1390,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     const headline = escapeHtml(cardState.headline || ''), company = escapeHtml(cardState.company || '');
     const metaItems = getActiveMetaItems();
     const useWideMeta = (spec.format === 'landscape' && metaItems.length >= 3) || (spec.format === 'square' && !spec.isCircle && metaItems.length >= 3);
-    const metaHtml = buildMetaListHtml(metaItems, useWideMeta);
-    const compactMetaHtml = buildMetaListHtml(metaItems, false);
+    const metaHtml = buildMetaListHtml(metaItems, useWideMeta), compactMetaHtml = buildMetaListHtml(metaItems, false);
     const avatarHtml = `<div class="card-avatar-frame avatar-${cardState.avatarFrame}"><img class="card-avatar" src="${avatarSrc}" style="${avatarImgStyle}" alt="${name}" referrerpolicy="no-referrer" /></div>`;
     const heroCoverHtml = `<img class="card-avatar hero-cover-img" src="${avatarSrc}" style="${avatarImgStyle}" alt="${name}" referrerpolicy="no-referrer" />`;
     const qrHtml = `<div class="card-qr-box"><img class="card-qr-img" src="${currentQrDataUrl}" alt="Scannable QR Code" /></div>`;
@@ -1199,7 +1487,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     const pat = getPatternStyle(cardState.pattern, tokens.patternInk, cardState.patternOpacity);
     patternLayer.style.backgroundImage = pat.backgroundImage; patternLayer.style.backgroundSize = pat.backgroundSize;
 
-    const name = escapeHtml(cardState.fullName || 'Executive Name'), qrMeta = getActiveQrMeta(), handle = escapeHtml(qrMeta.subLabel);
+    const name = escapeHtml(cardState.fullName || 'Executive Name'), qrMeta = getActiveQrMeta(cardState), handle = escapeHtml(qrMeta.subLabel);
     const sigDataUrl = renderSignatureDataUrl(primary), logoHtml = getCompanyLogoHtml();
     const topIcon = cardState.qrMode === 'vcard' ? PHONE_SVG : (cardState.qrMode === 'custom' ? WEBSITE_SVG : LINKEDIN_MONO_SVG);
 
@@ -1211,22 +1499,22 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       const def = VECTOR_BADGES.find((b) => b.id === bState.id); if (!def) return;
       const clamped = clampBadgeCoords(bState.x, bState.y);
       const el = document.createElement('div'), isPill = cardState.badgeStyle === 'pill';
-      el.className = `card-badge-item${isPill ? ' is-pill' : ''}${selectedBadgeId === def.id ? ' is-selected' : ''}`;
-      el.dataset.badgeId = def.id; el.title = `${def.name} (Drag to reposition)`;
+      el.className = `card-badge-item${isPill ? ' is-pill' : ''}${selectedBadgeId === def.id && !isRecipientMode ? ' is-selected' : ''}`;
+      el.dataset.badgeId = def.id; el.title = isRecipientMode ? def.name : `${def.name} (Drag to reposition)`;
       el.style.left = `${clamped.x}%`; el.style.top = `${clamped.y}%`;
       el.innerHTML = isPill ? `${def.svg}<span>${escapeHtml(def.name)}</span>` : def.svg;
-      attachBadgeDrag(el, bState);
+      if (!isRecipientMode) attachBadgeDrag(el, bState); else el.style.cursor = 'default';
       badgesLayer.appendChild(el);
     });
   }
 
-  function renderAll() {
+  function renderAll(fromUserEdit) {
     currentQrDataUrl = generateQrDataUrl();
     renderFrontCard(); renderBackCard(); updatePhotoThumbnail(); updateLogoThumbnail();
     if (document.getElementById('walletModalBackdrop').classList.contains('is-open')) renderWalletPassPreview();
-    persistState();
+    if (!isBulkRendering) persistState(Boolean(fromUserEdit));
   }
-  function scheduleDebouncedRender() { clearTimeout(qrDebounceTimer); qrDebounceTimer = setTimeout(() => renderAll(), 140); }
+  function scheduleDebouncedRender(fromUserEdit) { clearTimeout(qrDebounceTimer); qrDebounceTimer = setTimeout(() => renderAll(fromUserEdit), 140); }
   function updatePhotoThumbnail() {
     const thumb = document.getElementById('photoThumbPreview');
     if (thumb) { thumb.src = getLiveAvatarSrc(); thumb.style.cssText = getLiveAvatarImgStyle(); thumb.onerror = () => { thumb.style.transform = 'none'; thumb.src = generateMonogramAvatarPng(cardState.fullName, cardState.frontPrimary, cardState.frontSecondary); }; }
@@ -1258,7 +1546,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     const end = (e) => {
       if (!isDraggingBadge) return; isDraggingBadge = false; el.classList.remove('is-dragging');
       if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
-      renderBackCard(); persistState();
+      renderBackCard(); persistState(true);
     };
     el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
   }
@@ -1283,7 +1571,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     else if (preset === 'corners') { const pts = isC ? [[26, 26], [74, 26], [26, 74], [74, 74], [14, 50], [86, 50]] : [[16, 14], [84, 14], [16, 84], [84, 84], [16, 50], [84, 50]]; enabled.forEach((b, i) => { const p = pts[i % pts.length]; b.x = p[0]; b.y = p[1]; }); }
     else if (preset === 'top') enabled.forEach((b, i) => { const c = clampBadgeCoords(enabled.length === 1 ? 50 : Math.round(20 + (60 * i) / (enabled.length - 1)), isC ? 22 : 14); b.x = c.x; b.y = c.y; });
     else if (preset === 'sides') enabled.forEach((b, i) => { const c = clampBadgeCoords(i % 2 === 0 ? (isC ? 18 : 14) : (isC ? 82 : 86), clamp(24 + Math.floor(i / 2) * 22, 16, 82)); b.x = c.x; b.y = c.y; });
-    renderBackCard(); syncBadgeArrangeInspector(); persistState();
+    renderBackCard(); syncBadgeArrangeInspector(); persistState(true);
   }
 
   function applyCardRotation(animate) {
@@ -1306,7 +1594,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     document.getElementById('spin360Btn').addEventListener('click', () => { rotX = Math.round(rotX / 360) * 360; rotY += 360; applyCardRotation(true); });
     document.getElementById('resetAngleBtn').addEventListener('click', () => { rotX = 0; rotY = 0; applyCardRotation(true); });
     pane.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('.flip-pill-bar') || e.target.closest('.card-badge-item') || isDraggingBadge) return;
+      if (e.target.closest('.flip-pill-bar') || e.target.closest('.recipient-action-bar') || e.target.closest('.card-badge-item') || isDraggingBadge) return;
       if (window.innerWidth <= 1024 && !e.target.closest('#cardPerspective')) return;
       orbiting = true; moved = 0; lx = e.clientX; ly = e.clientY;
       flipper.classList.add('is-orbiting'); flipper.classList.remove('is-animating');
@@ -1338,8 +1626,9 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     applyCardRotation(false);
   }
 
-  function showFetchBanner(type, message) {
-    const b = document.getElementById('fetchStatusBanner'), i = document.getElementById('fetchStatusIcon'), t = document.getElementById('fetchStatusText');
+  function showBannerMsg(bannerId, iconId, textId, type, message) {
+    const b = document.getElementById(bannerId), i = document.getElementById(iconId), t = document.getElementById(textId);
+    if (!b) return;
     b.className = `status-banner is-visible is-${type}`; t.textContent = message;
     const icons = {
       success: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>',
@@ -1348,6 +1637,8 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     };
     i.innerHTML = icons[type] || icons.info;
   }
+  function showFetchBanner(type, message) { showBannerMsg('fetchStatusBanner', 'fetchStatusIcon', 'fetchStatusText', type, message); }
+  function showBulkBanner(type, message) { showBannerMsg('bulkStatusBanner', 'bulkStatusIcon', 'bulkStatusText', type, message); }
 
   function isInvalidTitle(title) {
     const t = String(title || '').trim().toLowerCase();
@@ -1386,10 +1677,10 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       cardState.fullName = extracted.name.slice(0, 54);
       if (extracted.headline) cardState.headline = extracted.headline.slice(0, 120);
       if (extracted.photo) { cardState.photoSourceUrl = extracted.photo; cardState.photoDataUrl = (await importRemoteImageAsDataUrl(extracted.photo)) || extracted.photo; }
-      syncControlsFromState(); renderAll(); showFetchBanner('success', `Imported public profile via ${used} for ${cardState.fullName}.`);
+      syncControlsFromState(); renderAll(true); showFetchBanner('success', `Imported public profile via ${used} for ${cardState.fullName}.`);
     } else {
       const parsed = parseNameFromLinkedInSlug(normalized); if (parsed) cardState.fullName = parsed.slice(0, 54);
-      syncControlsFromState(); renderAll();
+      syncControlsFromState(); renderAll(true);
       showFetchBanner('info', parsed ? `Profile URL & QR synced for "${cardState.fullName}". Complete headline, mobile, email & photo below.` : 'LinkedIn QR code synced. Enter details and upload or paste your photo below.');
     }
     btn.disabled = false; btnText.textContent = 'Sync Profile';
@@ -1404,20 +1695,20 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     function pt(e) { const r = canvas.getBoundingClientRect(); return [Math.round(clamp((e.clientX - r.left) / r.width, 0, 1) * 1000) / 1000, Math.round(clamp((e.clientY - r.top) / r.height, 0, 1) * 1000) / 1000]; }
     canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); canvas.setPointerCapture(e.pointerId); drawing = true; cur = { color: cardState.signature.inkColor, width: cardState.signature.strokeWidth, points: [pt(e)] }; cardState.signature.strokes.push(cur); redraw(); });
     canvas.addEventListener('pointermove', (e) => { if (!drawing || !cur) return; const p = pt(e), prev = cur.points[cur.points.length - 1]; if (Math.hypot(p[0] - prev[0], p[1] - prev[1]) > 0.004) { cur.points.push(p); redraw(); } });
-    const stop = (e) => { if (!drawing) return; drawing = false; cur = null; if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId); renderBackCard(); persistState(); };
+    const stop = (e) => { if (!drawing) return; drawing = false; cur = null; if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId); renderBackCard(); persistState(true); };
     canvas.addEventListener('pointerup', stop); canvas.addEventListener('pointercancel', stop);
-    document.getElementById('undoSignatureBtn').addEventListener('click', () => { if (cardState.signature.strokes.length) { cardState.signature.strokes.pop(); redraw(); renderBackCard(); persistState(); } });
-    document.getElementById('clearSignatureBtn').addEventListener('click', () => { cardState.signature.strokes = []; redraw(); renderBackCard(); persistState(); });
+    document.getElementById('undoSignatureBtn').addEventListener('click', () => { if (cardState.signature.strokes.length) { cardState.signature.strokes.pop(); redraw(); renderBackCard(); persistState(true); } });
+    document.getElementById('clearSignatureBtn').addEventListener('click', () => { cardState.signature.strokes = []; redraw(); renderBackCard(); persistState(true); });
     function setInk(hex) {
       cardState.signature.inkColor = hex.toUpperCase(); inkPicker.value = hex;
       presets.forEach((b) => b.classList.toggle('is-active', b.dataset.ink.toUpperCase() === hex.toUpperCase()));
       cardState.signature.strokes.forEach((s) => { s.color = cardState.signature.inkColor; });
-      redraw(); renderBackCard(); persistState();
+      redraw(); renderBackCard(); persistState(true);
     }
     presets.forEach((b) => b.addEventListener('click', () => setInk(b.dataset.ink)));
     inkPicker.addEventListener('input', (e) => setInk(e.target.value));
     inkPicker.addEventListener('change', (e) => setInk(e.target.value));
-    slider.addEventListener('input', (e) => { cardState.signature.strokeWidth = parseFloat(e.target.value); sVal.textContent = `${cardState.signature.strokeWidth}px`; persistState(); });
+    slider.addEventListener('input', (e) => { cardState.signature.strokeWidth = parseFloat(e.target.value); sVal.textContent = `${cardState.signature.strokeWidth}px`; persistState(true); });
     window.addEventListener('resize', resize);
     window.__refreshSignaturePad = () => {
       inkPicker.value = cardState.signature.inkColor; slider.value = cardState.signature.strokeWidth; sVal.textContent = `${cardState.signature.strokeWidth}px`;
@@ -1445,11 +1736,11 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       duo: '<div class="layout-wireframe" style="flex-direction:column;padding:0;justify-content:space-between;"><div style="padding:5px 6px;"><div class="wf-block" style="width:60%;height:6px;"></div></div><div class="wf-block accent" style="width:100%;height:14px;border-radius:0;"></div></div>'
     };
     lg.innerHTML = LAYOUTS.map((l) => `<button type="button" class="option-card" data-layout="${l.id}">${wf[l.id]}<span class="option-label">${l.name}</span></button>`).join('');
-    lg.querySelectorAll('[data-layout]').forEach((b) => b.addEventListener('click', () => { cardState.layout = b.dataset.layout; syncControlsFromState(); renderFrontCard(); persistState(); }));
+    lg.querySelectorAll('[data-layout]').forEach((b) => b.addEventListener('click', () => { cardState.layout = b.dataset.layout; syncControlsFromState(); renderFrontCard(); persistState(true); }));
 
     const fg = document.getElementById('fontGrid');
     fg.innerHTML = FONTS.map((f) => `<button type="button" class="font-card" data-font="${f.id}"><span class="font-sample" style="font-family:${f.stack};">${f.name}</span><span class="font-meta">${f.category}</span></button>`).join('');
-    fg.querySelectorAll('[data-font]').forEach((b) => b.addEventListener('click', () => { cardState.font = b.dataset.font; syncControlsFromState(); renderFrontCard(); renderBackCard(); persistState(); }));
+    fg.querySelectorAll('[data-font]').forEach((b) => b.addEventListener('click', () => { cardState.font = b.dataset.font; syncControlsFromState(); renderFrontCard(); renderBackCard(); persistState(true); }));
 
     const pg = document.getElementById('paletteGrid');
     pg.innerHTML = PALETTES.map((p) => `<button type="button" class="palette-btn" data-palette="${p.id}"><span class="palette-swatch"><span style="background:${p.primary};"></span><span style="background:${p.secondary};"></span></span><span class="palette-name">${p.name}</span></button>`).join('');
@@ -1459,7 +1750,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       if (!cardState.independentColors) { cardState.frontPrimary = p.primary; cardState.frontSecondary = p.secondary; cardState.backPrimary = p.primary; cardState.backSecondary = p.secondary; }
       else if (activeColorSide === 'front') { cardState.frontPrimary = p.primary; cardState.frontSecondary = p.secondary; }
       else { cardState.backPrimary = p.primary; cardState.backSecondary = p.secondary; }
-      syncControlsFromState(); renderAll();
+      syncControlsFromState(); renderAll(true);
     }));
 
     const patG = document.getElementById('patternGrid');
@@ -1467,14 +1758,14 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       const st = getPatternStyle(pat.id, '#0F172A', 32, { width: 24, height: 24, radius: '4px', isCircle: false });
       return `<button type="button" class="pattern-btn" data-pattern="${pat.id}"><span class="pattern-thumb" style="background-image:${st.backgroundImage};background-size:${st.backgroundSize};"></span><span>${pat.name}</span></button>`;
     }).join('');
-    patG.querySelectorAll('[data-pattern]').forEach((b) => b.addEventListener('click', () => { cardState.pattern = b.dataset.pattern; syncControlsFromState(); renderFrontCard(); renderBackCard(); persistState(); }));
+    patG.querySelectorAll('[data-pattern]').forEach((b) => b.addEventListener('click', () => { cardState.pattern = b.dataset.pattern; syncControlsFromState(); renderFrontCard(); renderBackCard(); persistState(true); }));
 
     const bg = document.getElementById('badgesGrid');
     bg.innerHTML = VECTOR_BADGES.map((b) => `<button type="button" class="badge-toggle-card" data-badge-toggle="${b.id}"><span class="badge-toggle-left">${b.svg}<span>${b.name}</span></span><span class="badge-check-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></button>`).join('');
     bg.querySelectorAll('[data-badge-toggle]').forEach((b) => b.addEventListener('click', () => {
       const t = cardState.badges.find((x) => x.id === b.dataset.badgeToggle); if (!t) return;
       t.enabled = !t.enabled; if (t.enabled) { selectedBadgeId = t.id; focusFlatBackSide(); }
-      syncControlsFromState(); renderBackCard(); persistState();
+      syncControlsFromState(); renderBackCard(); persistState(true);
     }));
   }
 
@@ -1484,10 +1775,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     document.querySelectorAll('#colorSideSelector [data-color-side]').forEach((b) => b.classList.toggle('is-active', b.dataset.colorSide === activeColorSide));
     const backEd = cardState.independentColors && activeColorSide === 'back';
     const pH = backEd ? cardState.backPrimary : cardState.frontPrimary, sH = backEd ? cardState.backSecondary : cardState.frontSecondary;
-    if (!skipPickerValues) {
-      document.getElementById('primaryColorPicker').value = pH;
-      document.getElementById('secondaryColorPicker').value = sH;
-    }
+    if (!skipPickerValues) { document.getElementById('primaryColorPicker').value = pH; document.getElementById('secondaryColorPicker').value = sH; }
     document.getElementById('primaryHexLabel').textContent = pH.toUpperCase();
     document.getElementById('secondaryHexLabel').textContent = sH.toUpperCase();
     document.querySelectorAll('#paletteGrid [data-palette]').forEach((b) => b.classList.toggle('is-active', b.dataset.palette === cardState.paletteId));
@@ -1546,13 +1834,13 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
   function onCropChanged() {
     renderFrontCard(); updatePhotoThumbnail();
     if (document.getElementById('walletModalBackdrop').classList.contains('is-open')) renderWalletPassPreview();
-    persistState();
+    persistState(true);
   }
   function refreshCardAndWallet() {
     renderFrontCard();
-    if (cardState.qrMode === 'vcard' || cardState.qrMode === 'custom') scheduleDebouncedRender();
+    if (cardState.qrMode === 'vcard' || cardState.qrMode === 'custom') scheduleDebouncedRender(true);
     if (document.getElementById('walletModalBackdrop').classList.contains('is-open')) renderWalletPassPreview();
-    persistState();
+    persistState(true);
   }
 
   function bindControlEvents() {
@@ -1570,39 +1858,31 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       cardState.photoDataUrl = ''; cardState.photoSourceUrl = ''; cardState.companyLogoDataUrl = '';
       cardState.photoZoom = 1; cardState.photoPosX = 50; cardState.photoPosY = 50;
       document.getElementById('fetchStatusBanner').className = 'status-banner';
-      syncControlsFromState(); renderAll(); document.getElementById('linkedinUrlInput').focus();
+      syncControlsFromState(); renderAll(true); document.getElementById('linkedinUrlInput').focus();
       showToast('Cleared fields for a new profile.');
     });
 
     document.querySelectorAll('#qrModeGroup [data-qr-mode]').forEach((b) => b.addEventListener('click', () => {
-      cardState.qrMode = b.dataset.qrMode; syncControlsFromState(); renderAll();
+      cardState.qrMode = b.dataset.qrMode; syncControlsFromState(); renderAll(true);
       const labels = { linkedin: 'QR now opens LinkedIn profile.', vcard: 'QR now triggers Instant Phone Contact save!', custom: 'QR now opens Website / Custom URL.' };
       showToast(labels[cardState.qrMode]);
     }));
 
     document.getElementById('resetDataOnRefreshToggle').addEventListener('change', (e) => {
-      cardState.resetDataOnRefresh = e.target.checked; persistState();
+      cardState.resetDataOnRefresh = e.target.checked; persistState(true);
       showToast(cardState.resetDataOnRefresh ? 'Data will reset on page refresh.' : 'Auto-save enabled across page refresh.');
     });
-    document.getElementById('linkedinUrlInput').addEventListener('input', (e) => { cardState.linkedinUrl = e.target.value; scheduleDebouncedRender(); });
+    document.getElementById('linkedinUrlInput').addEventListener('input', (e) => { cardState.linkedinUrl = e.target.value; scheduleDebouncedRender(true); });
 
-    document.getElementById('photoFileInput').addEventListener('change', (e) => {
+    document.getElementById('photoFileInput').addEventListener('change', async (e) => {
       const file = e.target.files && e.target.files[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const s = Math.min(1080 / img.width, 1080 / img.height, 1), c = document.createElement('canvas');
-          c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
-          const ctx = c.getContext('2d'); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-          ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
-          cardState.photoDataUrl = c.toDataURL('image/jpeg', 0.96); cardState.photoSourceUrl = '';
-          cardState.photoZoom = 1; cardState.photoPosX = 50; cardState.photoPosY = 50;
-          syncControlsFromState(); onCropChanged(); showToast('HD profile photo uploaded.');
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file); e.target.value = '';
+      const dataUrl = await resizeImageFileToDataUrl(file, 1080);
+      if (dataUrl) {
+        cardState.photoDataUrl = dataUrl; cardState.photoSourceUrl = '';
+        cardState.photoZoom = 1; cardState.photoPosX = 50; cardState.photoPosY = 50;
+        syncControlsFromState(); onCropChanged(); showToast('HD profile photo uploaded.');
+      }
+      e.target.value = '';
     });
 
     document.getElementById('companyLogoInput').addEventListener('change', (e) => {
@@ -1616,17 +1896,17 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
           const ctx = c.getContext('2d'); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
           ctx.drawImage(img, 0, 0, c.width, c.height);
           cardState.companyLogoDataUrl = c.toDataURL('image/png'); cardState.showCompanyLogo = true;
-          syncControlsFromState(); renderAll(); showToast('Company logo added to card.');
+          syncControlsFromState(); renderAll(true); showToast('Company logo added to card.');
         };
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file); e.target.value = '';
     });
-    document.getElementById('clearLogoBtn').addEventListener('click', () => { cardState.companyLogoDataUrl = ''; syncControlsFromState(); renderAll(); showToast('Company logo removed.'); });
+    document.getElementById('clearLogoBtn').addEventListener('click', () => { cardState.companyLogoDataUrl = ''; syncControlsFromState(); renderAll(true); showToast('Company logo removed.'); });
     document.getElementById('showCompanyLogoToggle').addEventListener('change', (e) => {
       cardState.showCompanyLogo = e.target.checked; renderFrontCard(); renderBackCard();
       if (document.getElementById('walletModalBackdrop').classList.contains('is-open')) renderWalletPassPreview();
-      persistState();
+      persistState(true);
     });
 
     const applyDirectPhotoUrl = async () => {
@@ -1651,16 +1931,16 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     document.querySelectorAll('#photoPlacementGroup [data-place]').forEach((b) => b.addEventListener('click', () => { cardState.photoPlacement = b.dataset.place; syncControlsFromState(); refreshCardAndWallet(); }));
     document.querySelectorAll('#avatarFrameGroup [data-frame]').forEach((b) => b.addEventListener('click', () => { cardState.avatarFrame = b.dataset.frame; syncControlsFromState(); refreshCardAndWallet(); }));
 
-    document.querySelectorAll('#cardShapePresetsGrid [data-shape-preset]').forEach((b) => b.addEventListener('click', () => { cardState.shapePreset = b.dataset.shapePreset; syncControlsFromState(); renderFrontCard(); renderBackCard(); persistState(); }));
-    document.querySelectorAll('#frontModeGroup [data-front-mode]').forEach((b) => b.addEventListener('click', () => { cardState.frontMode = b.dataset.frontMode; syncControlsFromState(); renderFrontCard(); persistState(); }));
-    document.querySelectorAll('#nameAngleGroup [data-name-angle]').forEach((b) => b.addEventListener('click', () => { cardState.nameAngle = parseInt(b.dataset.nameAngle, 10); syncControlsFromState(); renderFrontCard(); persistState(); }));
-    document.querySelectorAll('#nameScaleGroup [data-name-scale]').forEach((b) => b.addEventListener('click', () => { cardState.nameScale = b.dataset.nameScale; syncControlsFromState(); renderFrontCard(); persistState(); }));
+    document.querySelectorAll('#cardShapePresetsGrid [data-shape-preset]').forEach((b) => b.addEventListener('click', () => { cardState.shapePreset = b.dataset.shapePreset; syncControlsFromState(); renderFrontCard(); renderBackCard(); persistState(true); }));
+    document.querySelectorAll('#frontModeGroup [data-front-mode]').forEach((b) => b.addEventListener('click', () => { cardState.frontMode = b.dataset.frontMode; syncControlsFromState(); renderFrontCard(); persistState(true); }));
+    document.querySelectorAll('#nameAngleGroup [data-name-angle]').forEach((b) => b.addEventListener('click', () => { cardState.nameAngle = parseInt(b.dataset.nameAngle, 10); syncControlsFromState(); renderFrontCard(); persistState(true); }));
+    document.querySelectorAll('#nameScaleGroup [data-name-scale]').forEach((b) => b.addEventListener('click', () => { cardState.nameScale = b.dataset.nameScale; syncControlsFromState(); renderFrontCard(); persistState(true); }));
 
     document.getElementById('fullNameInput').addEventListener('input', (e) => {
       cardState.fullName = e.target.value; renderFrontCard(); renderBackCard(); updatePhotoThumbnail();
-      if (cardState.qrMode === 'vcard') scheduleDebouncedRender();
+      if (cardState.qrMode === 'vcard') scheduleDebouncedRender(true);
       if (document.getElementById('walletModalBackdrop').classList.contains('is-open')) renderWalletPassPreview();
-      persistState();
+      persistState(true);
     });
     document.getElementById('headlineInput').addEventListener('input', (e) => { cardState.headline = e.target.value; document.getElementById('headlineCounter').textContent = `${cardState.headline.length} / 120`; refreshCardAndWallet(); });
     document.getElementById('companyInput').addEventListener('input', (e) => { cardState.company = e.target.value; refreshCardAndWallet(); });
@@ -1677,7 +1957,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     document.getElementById('independentColorsToggle').addEventListener('change', (e) => {
       cardState.independentColors = e.target.checked;
       if (!cardState.independentColors) { cardState.backPrimary = cardState.frontPrimary; cardState.backSecondary = cardState.frontSecondary; activeColorSide = 'front'; focusFlatFrontSide(); }
-      syncColorControlsUI(false); renderAll();
+      syncColorControlsUI(false); renderAll(true);
     });
     document.querySelectorAll('#colorSideSelector [data-color-side]').forEach((b) => b.addEventListener('click', () => {
       activeColorSide = b.dataset.colorSide;
@@ -1700,7 +1980,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       syncColorControlsUI(isLiveInput);
       renderFrontCard(); renderBackCard(); updatePhotoThumbnail();
       if (document.getElementById('walletModalBackdrop').classList.contains('is-open')) renderWalletPassPreview();
-      persistState();
+      persistState(true);
     }
     const pPicker = document.getElementById('primaryColorPicker'), sPicker = document.getElementById('secondaryColorPicker');
     pPicker.addEventListener('input', (e) => applyPickedColor('primary', e.target.value, true));
@@ -1708,10 +1988,10 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     sPicker.addEventListener('input', (e) => applyPickedColor('secondary', e.target.value, true));
     sPicker.addEventListener('change', (e) => applyPickedColor('secondary', e.target.value, false));
 
-    document.getElementById('patternOpacitySlider').addEventListener('input', (e) => { cardState.patternOpacity = parseInt(e.target.value, 10); document.getElementById('patternOpacityVal').textContent = `${cardState.patternOpacity}%`; renderFrontCard(); renderBackCard(); persistState(); });
-    document.getElementById('autoSignatureContrastToggle').addEventListener('change', (e) => { cardState.signature.autoContrast = e.target.checked; renderBackCard(); persistState(); });
+    document.getElementById('patternOpacitySlider').addEventListener('input', (e) => { cardState.patternOpacity = parseInt(e.target.value, 10); document.getElementById('patternOpacityVal').textContent = `${cardState.patternOpacity}%`; renderFrontCard(); renderBackCard(); persistState(true); });
+    document.getElementById('autoSignatureContrastToggle').addEventListener('change', (e) => { cardState.signature.autoContrast = e.target.checked; renderBackCard(); persistState(true); });
 
-    document.querySelectorAll('#badgeStyleGroup [data-badge-style]').forEach((b) => b.addEventListener('click', () => { cardState.badgeStyle = b.dataset.badgeStyle; syncControlsFromState(); renderBackCard(); persistState(); }));
+    document.querySelectorAll('#badgeStyleGroup [data-badge-style]').forEach((b) => b.addEventListener('click', () => { cardState.badgeStyle = b.dataset.badgeStyle; syncControlsFromState(); renderBackCard(); persistState(true); }));
     document.getElementById('showBackForBadgesBtn').addEventListener('click', focusFlatBackSide);
     document.querySelectorAll('[data-arrange-preset]').forEach((b) => b.addEventListener('click', () => { focusFlatBackSide(); applyBadgeArrangePreset(b.dataset.arrangePreset); }));
     document.getElementById('selectedBadgeSelect').addEventListener('change', (e) => { selectedBadgeId = e.target.value; focusFlatBackSide(); syncBadgeArrangeInspector(true); renderBackCard(); });
@@ -1719,13 +1999,13 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       const b = cardState.badges.find((x) => x.id === selectedBadgeId && x.enabled); if (!b) return;
       const c = clampBadgeCoords(parseInt(e.target.value, 10), b.y); b.x = c.x; b.y = c.y;
       document.getElementById('badgePosXVal').textContent = `${b.x}%`; document.getElementById('badgePosYVal').textContent = `${b.y}%`;
-      renderBackCard(); persistState();
+      renderBackCard(); persistState(true);
     });
     document.getElementById('badgePosYSlider').addEventListener('input', (e) => {
       const b = cardState.badges.find((x) => x.id === selectedBadgeId && x.enabled); if (!b) return;
       const c = clampBadgeCoords(b.x, parseInt(e.target.value, 10)); b.x = c.x; b.y = c.y;
       document.getElementById('badgePosXVal').textContent = `${b.x}%`; document.getElementById('badgePosYVal').textContent = `${b.y}%`;
-      renderBackCard(); persistState();
+      renderBackCard(); persistState(true);
     });
     window.addEventListener('resize', updateStageScale);
   }
@@ -1752,7 +2032,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
   function renderWalletPassPreview() {
     const container = document.getElementById('walletPassPreview'), primary = cardState.frontPrimary || '#0A66C2', secondary = cardState.frontSecondary || '#004182';
     const tokens = getContrastTokens(primary, secondary), name = escapeHtml(cardState.fullName || 'Executive Name'), headline = escapeHtml(cardState.headline || 'Professional Profile');
-    const qrMeta = getActiveQrMeta(), handle = escapeHtml(qrMeta.subLabel), avatarSrc = getLiveAvatarSrc(), avatarImgStyle = getLiveAvatarImgStyle();
+    const qrMeta = getActiveQrMeta(cardState), handle = escapeHtml(qrMeta.subLabel), avatarSrc = getLiveAvatarSrc(), avatarImgStyle = getLiveAvatarImgStyle();
     const metaCells = getWalletContactFields(), walletAvSize = Math.round(clamp(cardState.photoSize * 0.72, 38, 92)), nameSize = cardState.photoSize > 100 ? '14.5px' : '16px';
     const place = cardState.photoPlacement === 'auto' ? 'inline-left' : cardState.photoPlacement;
     let personFlex = 'flex-direction:row;align-items:center;text-align:left;';
@@ -1768,20 +2048,66 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     container.innerHTML = `<div class="wallet-pass-head" style="border-bottom-color:${tokens.divider};background:linear-gradient(135deg,${secondary},${primary});"><div class="wallet-pass-brand"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg><span>Google Wallet Pass</span></div>${logoHtml || '<span style="font-size:10px;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.06em;">Business Card</span>'}</div><div class="wallet-pass-body"><div class="wallet-pass-person" style="${personFlex}"><div class="wallet-pass-avatar-frame avatar-${cardState.avatarFrame}" style="width:${walletAvSize}px;height:${walletAvSize}px;"><img class="wallet-pass-avatar" src="${avatarSrc}" style="${avatarImgStyle}" alt="${name}" referrerpolicy="no-referrer" /></div><div style="flex:1;min-width:0;"><div style="font-size:${nameSize};font-weight:700;line-height:1.2;">${name}</div><div style="font-size:11px;color:${tokens.muted};line-height:1.35;margin-top:3px;">${headline}</div></div></div>${metaHtml}<div class="wallet-pass-qr-wrap"><img src="${currentQrDataUrl}" alt="Scannable QR" /><span class="wallet-qr-caption">${handle}</span></div></div>`;
   }
 
-  async function buildCompactShareUrl() {
-    const clone = JSON.parse(JSON.stringify(cardState));
+  async function buildCompactShareUrlForState(stObj, readOnlyView) {
+    const clone = JSON.parse(JSON.stringify(stObj || cardState));
     if (clone.photoDataUrl && clone.photoDataUrl.startsWith('data:image/')) clone.photoDataUrl = await compressDataUrlForShare(clone.photoDataUrl, 220, 'image/jpeg', 0.7);
     if (clone.companyLogoDataUrl && clone.companyLogoDataUrl.startsWith('data:image/')) clone.companyLogoDataUrl = await compressDataUrlForShare(clone.companyLogoDataUrl, 160, 'image/png', 0.85);
+    const query = readOnlyView ? '?view=1' : '';
     let compressed = LZString.compressToEncodedURIComponent(JSON.stringify(clone));
-    let shareUrl = `${window.location.origin}${window.location.pathname}#card=${compressed}`;
+    let shareUrl = `${window.location.origin}${window.location.pathname}${query}#card=${compressed}`;
     let omittedPhoto = false;
     if (shareUrl.length > 16000 && clone.photoDataUrl) {
       clone.photoDataUrl = '';
       compressed = LZString.compressToEncodedURIComponent(JSON.stringify(clone));
-      shareUrl = `${window.location.origin}${window.location.pathname}#card=${compressed}`;
+      shareUrl = `${window.location.origin}${window.location.pathname}${query}#card=${compressed}`;
       omittedPhoto = true;
     }
     return { shareUrl, compressed, omittedPhoto };
+  }
+
+  async function buildVcardStringForState(stObj) {
+    const st = stObj || cardState, name = (st.fullName || 'Executive').trim(), parts = name.split(/\s+/);
+    const lines = ['BEGIN:VCARD', 'VERSION:3.0', `N:${parts.slice(1).join(' ')};${parts[0] || ''};;;`, `FN:${name}`];
+    if (st.company) lines.push(`ORG:${st.company.trim()}`);
+    if (st.headline) lines.push(`TITLE:${st.headline.trim()}`);
+    if (st.phone) lines.push(`TEL;TYPE=CELL,VOICE:${st.phone.trim()}`);
+    if (st.email) lines.push(`EMAIL;TYPE=PREF,INTERNET:${st.email.trim()}`);
+    if (st.location) lines.push(`ADR;TYPE=WORK:;;${st.location.trim()};;;;`);
+    if (st.websiteUrl) lines.push(`URL:${normalizeUrl(st.websiteUrl)}`);
+    if (st.linkedinUrl) lines.push(`URL;TYPE=LinkedIn:${normalizeUrl(st.linkedinUrl)}`);
+    const p = st.photoDataUrl ? await bakeHighResAvatarPng('square', false, 1, 1, st) : getLiveAvatarSrcFor(st);
+    if (p && p.startsWith('data:image/')) { const b64 = p.split(',')[1]; if (b64) lines.push(`PHOTO;ENCODING=b;TYPE=${p.includes('png') ? 'PNG' : 'JPEG'}:${b64}`); }
+    lines.push('END:VCARD');
+    return lines.join('\r\n');
+  }
+
+  async function downloadVcardForCurrent() {
+    const vcf = await buildVcardStringForState(cardState);
+    const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.download = `${slugify(cardState.fullName)}.vcf`; a.href = url; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000); showToast('Saved digital contact (.vcf) card.');
+  }
+
+  async function downloadWalletPassPng() {
+    if (typeof window.html2canvas !== 'function') { showToast('Export library unavailable.'); return; }
+    renderWalletPassPreview();
+    const previewEl = document.getElementById('walletPassPreview'), clone = previewEl.cloneNode(true);
+    clone.style.position = 'fixed'; clone.style.left = '-9999px'; clone.style.top = '0'; clone.style.width = '340px'; clone.style.borderRadius = '0px'; clone.style.boxShadow = 'none';
+    const av = clone.querySelector('.wallet-pass-avatar');
+    if (av) {
+      const clipped = await bakeHighResAvatarPng(cardState.avatarFrame, true, 1, 1, cardState);
+      av.src = clipped || generateMonogramAvatarPng(cardState.fullName, cardState.frontPrimary, cardState.frontSecondary);
+      av.style.transform = 'none'; av.style.objectFit = 'fill';
+    }
+    document.body.appendChild(clone);
+    try {
+      await waitForImagesLoaded(clone);
+      const canvas = await window.html2canvas(clone, { scale: 3, useCORS: true, allowTaint: false, backgroundColor: null, width: 340 });
+      const out = document.createElement('canvas'); out.width = canvas.width; out.height = canvas.height;
+      const ctx = out.getContext('2d'); drawRoundedRectPath(ctx, 0, 0, out.width, out.height, 60); ctx.clip(); ctx.drawImage(canvas, 0, 0);
+      const a = document.createElement('a'); a.download = `${slugify(cardState.fullName)}-google-wallet-pass.png`;
+      a.href = out.toDataURL('image/png'); a.click(); showToast('Downloaded HD Google Wallet Pass PNG.');
+    } catch (e) { showToast('Unable to export Wallet Pass.'); } finally { clone.remove(); }
   }
 
   function setupWalletModal() {
@@ -1791,27 +2117,8 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     document.getElementById('openWalletModalBtn').addEventListener('click', () => { renderWalletPassPreview(); backdrop.classList.add('is-open'); });
     document.getElementById('closeWalletModalBtn').addEventListener('click', () => backdrop.classList.remove('is-open'));
     backdrop.addEventListener('click', (e) => { if (e.target === backdrop) backdrop.classList.remove('is-open'); });
-
-    document.getElementById('downloadWalletPassBtn').addEventListener('click', async () => {
-      if (typeof window.html2canvas !== 'function') { showToast('Export library unavailable.'); return; }
-      const previewEl = document.getElementById('walletPassPreview'), clone = previewEl.cloneNode(true);
-      clone.style.position = 'fixed'; clone.style.left = '-9999px'; clone.style.top = '0'; clone.style.width = '340px'; clone.style.borderRadius = '0px'; clone.style.boxShadow = 'none';
-      const av = clone.querySelector('.wallet-pass-avatar');
-      if (av) {
-        const clipped = await bakeHighResAvatarPng(cardState.avatarFrame, true, 1, 1);
-        av.src = clipped || generateMonogramAvatarPng(cardState.fullName, cardState.frontPrimary, cardState.frontSecondary);
-        av.style.transform = 'none'; av.style.objectFit = 'fill';
-      }
-      document.body.appendChild(clone);
-      try {
-        await waitForImagesLoaded(clone);
-        const canvas = await window.html2canvas(clone, { scale: 3, useCORS: true, allowTaint: false, backgroundColor: null, width: 340 });
-        const out = document.createElement('canvas'); out.width = canvas.width; out.height = canvas.height;
-        const ctx = out.getContext('2d'); drawRoundedRectPath(ctx, 0, 0, out.width, out.height, 60); ctx.clip(); ctx.drawImage(canvas, 0, 0);
-        const a = document.createElement('a'); a.download = `${(cardState.fullName || 'business-card').toLowerCase().replace(/[^a-z0-9]+/g, '-')}-google-wallet-pass.png`;
-        a.href = out.toDataURL('image/png'); a.click(); showToast('Downloaded HD Google Wallet Pass PNG.');
-      } catch (e) { showToast('Unable to export Wallet Pass.'); } finally { clone.remove(); }
-    });
+    document.getElementById('downloadWalletPassBtn').addEventListener('click', downloadWalletPassPng);
+    document.getElementById('downloadVcardBtn').addEventListener('click', downloadVcardForCurrent);
 
     document.getElementById('writeNfcBtn').addEventListener('click', async () => {
       if (!('NDEFReader' in window)) { showToast('Web NFC requires Chrome on Android with NFC turned on.'); return; }
@@ -1819,7 +2126,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       btn.disabled = true; btn.textContent = 'Hold NFC Card...';
       try {
         let urlToWrite = '';
-        if (mode === 'share-card') { const built = await buildCompactShareUrl(); urlToWrite = built.shareUrl; }
+        if (mode === 'share-card') { const built = await buildCompactShareUrlForState(cardState, true); urlToWrite = built.shareUrl; }
         else urlToWrite = cardState.qrMode === 'custom' && cardState.websiteUrl ? normalizeUrl(cardState.websiteUrl) : normalizeUrl(cardState.linkedinUrl);
         const ndef = new window.NDEFReader();
         await ndef.write({ records: [{ recordType: 'url', data: urlToWrite }] });
@@ -1827,24 +2134,6 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       } catch (err) {
         showToast(err && err.name === 'NotAllowedError' ? 'NFC permission denied.' : 'Tap cancelled or NFC tag unreachable.');
       } finally { btn.disabled = false; btn.textContent = 'Write NFC Tag'; }
-    });
-
-    document.getElementById('downloadVcardBtn').addEventListener('click', async () => {
-      const name = (cardState.fullName || 'Executive').trim(), parts = name.split(/\s+/);
-      const lines = ['BEGIN:VCARD', 'VERSION:3.0', `N:${parts.slice(1).join(' ')};${parts[0] || ''};;;`, `FN:${name}`];
-      if (cardState.company) lines.push(`ORG:${cardState.company.trim()}`);
-      if (cardState.headline) lines.push(`TITLE:${cardState.headline.trim()}`);
-      if (cardState.phone) lines.push(`TEL;TYPE=CELL,VOICE:${cardState.phone.trim()}`);
-      if (cardState.email) lines.push(`EMAIL;TYPE=PREF,INTERNET:${cardState.email.trim()}`);
-      if (cardState.location) lines.push(`ADR;TYPE=WORK:;;${cardState.location.trim()};;;;`);
-      if (cardState.websiteUrl) lines.push(`URL:${normalizeUrl(cardState.websiteUrl)}`);
-      if (cardState.linkedinUrl) lines.push(`URL;TYPE=LinkedIn:${normalizeUrl(cardState.linkedinUrl)}`);
-      const p = cardState.photoDataUrl ? await bakeHighResAvatarPng('square', false, 1, 1) : getLiveAvatarSrc();
-      if (p && p.startsWith('data:image/')) { const b64 = p.split(',')[1]; if (b64) lines.push(`PHOTO;ENCODING=b;TYPE=${p.includes('png') ? 'PNG' : 'JPEG'}:${b64}`); }
-      lines.push('END:VCARD');
-      const blob = new Blob([lines.join('\r\n')], { type: 'text/vcard;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a');
-      a.download = `${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.vcf`; a.href = url; a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000); showToast('Saved digital contact (.vcf) card.');
     });
 
     document.getElementById('copyWalletJsonBtn').addEventListener('click', async () => {
@@ -1857,10 +2146,628 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
         cardTitle: { defaultValue: { language: 'en-US', value: cardState.company || 'Executive Business Card' } },
         subheader: { defaultValue: { language: 'en-US', value: cardState.headline || 'LinkedIn Profile' } },
         header: { defaultValue: { language: 'en-US', value: cardState.fullName || 'Executive' } },
-        barcode: { type: 'QR_CODE', value: getActiveQrMeta().payload, alternateText: getActiveQrMeta().subLabel },
+        barcode: { type: 'QR_CODE', value: getActiveQrMeta(cardState).payload, alternateText: getActiveQrMeta(cardState).subLabel },
         textModulesData: textModules
       };
       try { await navigator.clipboard.writeText(JSON.stringify(obj, null, 2)); showToast('Copied Google Wallet GenericObject JSON.'); } catch (e) { showToast('Clipboard unavailable.'); }
+    });
+  }
+
+  /* ==================== MASS / BULK STUDIO ==================== */
+  const BULK_MAP_FIELDS = [
+    { key: 'fullName', el: 'mapColName', hints: ['full name', 'fullname', 'name', 'employee', 'member', 'person', 'staff'] },
+    { key: 'headline', el: 'mapColHeadline', hints: ['headline', 'role', 'title', 'designation', 'position', 'job', 'department'] },
+    { key: 'company', el: 'mapColCompany', hints: ['company', 'org', 'organization', 'firm', 'business', 'brand'] },
+    { key: 'location', el: 'mapColLocation', hints: ['location', 'city', 'address', 'country', 'office', 'branch', 'region'] },
+    { key: 'phone', el: 'mapColPhone', hints: ['phone', 'mobile', 'tel', 'cell', 'contact', 'whatsapp', 'number'] },
+    { key: 'email', el: 'mapColEmail', hints: ['email', 'mail', 'e-mail'] },
+    { key: 'websiteUrl', el: 'mapColWebsite', hints: ['website', 'web', 'site', 'url', 'portfolio', 'booking'] },
+    { key: 'linkedinUrl', el: 'mapColLinkedin', hints: ['linkedin', 'profile url', 'li url'] },
+    { key: 'photoSourceUrl', el: 'mapColPhoto', hints: ['photo', 'image', 'avatar', 'headshot', 'pic', 'picture'] }
+  ];
+
+  function createBulkRow(data) {
+    return Object.assign({
+      id: bulkNextId++,
+      fullName: '', headline: '', company: '', location: '', phone: '', email: '', websiteUrl: '', linkedinUrl: '',
+      photoDataUrl: '', photoSourceUrl: '', photoZoom: 1, photoPosX: 50, photoPosY: 35
+    }, data || {});
+  }
+
+  function buildRowCardState(row, masterSnapshot) {
+    const inheritCo = document.getElementById('bulkInheritCompanyChk').checked;
+    const base = JSON.parse(JSON.stringify(masterSnapshot || cardState));
+    base.fullName = (row.fullName || 'Executive').slice(0, 54);
+    base.headline = (row.headline || '').slice(0, 120);
+    base.company = (row.company || (inheritCo ? base.company : '')).slice(0, 60);
+    base.location = (row.location || '').slice(0, 60);
+    base.phone = (row.phone || '').slice(0, 32);
+    base.email = (row.email || '').slice(0, 72);
+    base.websiteUrl = (row.websiteUrl || '').slice(0, 90);
+    base.linkedinUrl = row.linkedinUrl ? normalizeUrl(row.linkedinUrl) : '';
+    base.lastSyncedSlug = extractSlugRaw(base.linkedinUrl) || slugify(base.fullName);
+    base.photoDataUrl = row.photoDataUrl || '';
+    base.photoSourceUrl = row.photoSourceUrl || '';
+    base.photoZoom = Number(row.photoZoom) || 1;
+    base.photoPosX = clamp(Number(row.photoPosX) || 50, 0, 100);
+    base.photoPosY = clamp(Number(row.photoPosY) || 50, 0, 100);
+    return base;
+  }
+
+  function normalizeMatchToken(s) { return String(s || '').toLowerCase().replace(/\.[a-z0-9]{2,5}$/i, '').replace(/[^a-z0-9]+/g, ''); }
+
+  function renderBulkUI() {
+    document.getElementById('bulkCountPill').textContent = `${bulkRows.length} ${bulkRows.length === 1 ? 'Person' : 'People'} Loaded`;
+    const tbody = document.getElementById('bulkTableBody'), grid = document.getElementById('bulkPreviewGrid');
+    const frameCls = cardState.avatarFrame === 'square' ? 'frame-square' : (cardState.avatarFrame === 'circle' ? '' : 'frame-rounded');
+
+    if (!bulkRows.length) {
+      tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;padding:24px;color:var(--ui-text-muted);">No records loaded yet. Upload an Excel/CSV/PDF file, download the Sample Excel template, or click <strong>+ Add Person</strong>.</td></tr>';
+      grid.innerHTML = '<div style="font-size:12px;color:var(--ui-text-muted);padding:6px 0;">Cards preview will appear here as soon as you add or import people.</div>';
+      closeBulkAdjustDrawer();
+      return;
+    }
+
+    tbody.innerHTML = bulkRows.map((row, idx) => {
+      const avSrc = getLiveAvatarSrcFor(row), avStyle = getAvatarImgStyleFor(row);
+      const isActive = row.id === bulkAdjustRowId;
+      return `<tr data-row-id="${row.id}" class="${isActive ? 'is-active-row' : ''}">
+        <td style="font-weight:700;color:var(--ui-text-muted);padding-left:10px;">${idx + 1}</td>
+        <td>
+          <div class="bulk-photo-cell">
+            <div class="bulk-row-thumb ${frameCls}" data-act="adjust" title="Click to crop/adjust photo"><img src="${avSrc}" style="${avStyle}" alt="" referrerpolicy="no-referrer" /></div>
+            <button type="button" class="btn ${isActive ? 'btn-primary' : 'btn-secondary'} btn-xs" data-act="adjust">${row.photoDataUrl ? 'Adjust' : 'Photo'}</button>
+          </div>
+        </td>
+        <td><input class="bulk-cell-input" data-field="fullName" value="${escapeHtml(row.fullName)}" placeholder="Full Name" /></td>
+        <td><input class="bulk-cell-input" data-field="headline" value="${escapeHtml(row.headline)}" placeholder="Role / Headline" /></td>
+        <td><input class="bulk-cell-input" data-field="company" value="${escapeHtml(row.company)}" placeholder="Company" /></td>
+        <td><input class="bulk-cell-input" data-field="location" value="${escapeHtml(row.location)}" placeholder="City" /></td>
+        <td><input class="bulk-cell-input" data-field="phone" value="${escapeHtml(row.phone)}" placeholder="+91..." /></td>
+        <td><input class="bulk-cell-input" data-field="email" value="${escapeHtml(row.email)}" placeholder="Email" /></td>
+        <td><input class="bulk-cell-input" data-field="websiteUrl" value="${escapeHtml(row.websiteUrl)}" placeholder="Website" /></td>
+        <td><input class="bulk-cell-input" data-field="linkedinUrl" value="${escapeHtml(row.linkedinUrl)}" placeholder="LinkedIn" /></td>
+        <td>
+          <div class="bulk-row-actions">
+            <button type="button" class="btn btn-secondary btn-xs" data-act="studio" title="Load into main 3D preview">Studio</button>
+            <button type="button" class="btn btn-danger-ghost btn-xs" data-act="delete" title="Remove row">&times;</button>
+          </div>
+        </td>
+      </tr>`;
+    }).join('');
+
+    grid.innerHTML = bulkRows.map((row) => {
+      const avSrc = getLiveAvatarSrcFor(row), avStyle = getAvatarImgStyleFor(row);
+      return `<div class="bulk-mini-card" style="border-left:4px solid ${cardState.frontPrimary};">
+        <div class="bulk-row-thumb ${frameCls}" onclick="window.__bulkAdjust(${row.id})" title="Adjust Photo"><img src="${avSrc}" style="${avStyle}" alt="" referrerpolicy="no-referrer" /></div>
+        <div class="bulk-mini-card-info">
+          <div class="bulk-mini-name">${escapeHtml(row.fullName || 'Unnamed')}</div>
+          <div class="bulk-mini-role">${escapeHtml(row.headline || row.company || row.email || 'Ready to generate')}</div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-xs" onclick="window.__bulkLoadStudio(${row.id})">3D</button>
+      </div>`;
+    }).join('');
+
+    if (bulkAdjustRowId && !bulkRows.some((r) => r.id === bulkAdjustRowId)) closeBulkAdjustDrawer();
+    else if (bulkAdjustRowId) refreshBulkAdjustDrawer();
+  }
+
+  function refreshBulkAdjustDrawer() {
+    const row = bulkRows.find((r) => r.id === bulkAdjustRowId);
+    if (!row) { closeBulkAdjustDrawer(); return; }
+    const drawer = document.getElementById('bulkAdjustDrawer'), vp = document.getElementById('bulkCropViewport'), img = document.getElementById('bulkCropImg');
+    drawer.classList.add('is-open');
+    vp.className = `bulk-crop-viewport ${cardState.avatarFrame === 'square' ? 'is-square' : (cardState.avatarFrame === 'circle' ? 'is-circle' : 'is-rounded')}`;
+    img.src = getLiveAvatarSrcFor(row); img.style.cssText = getAvatarImgStyleFor(row);
+    const idx = bulkRows.findIndex((r) => r.id === row.id);
+    document.getElementById('bulkAdjustPersonName').textContent = `#${idx + 1} ${row.fullName || 'Unnamed Person'} — Photo Crop & Framing`;
+    document.getElementById('bulkZoomSlider').value = row.photoZoom;
+    document.getElementById('bulkZoomVal').textContent = `${Number(row.photoZoom).toFixed(2)}x`;
+    document.getElementById('bulkPosXSlider').value = row.photoPosX;
+    document.getElementById('bulkPosXVal').textContent = `${Math.round(row.photoPosX)}%`;
+    document.getElementById('bulkPosYSlider').value = row.photoPosY;
+    document.getElementById('bulkPosYVal').textContent = `${Math.round(row.photoPosY)}%`;
+    document.getElementById('bulkAdjustPrevBtn').disabled = idx <= 0;
+    document.getElementById('bulkAdjustNextBtn').disabled = idx >= bulkRows.length - 1;
+  }
+
+  function openBulkAdjustDrawer(rowId) {
+    bulkAdjustRowId = rowId;
+    renderBulkUI();
+    document.getElementById('bulkAdjustDrawer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  function closeBulkAdjustDrawer() { bulkAdjustRowId = null; document.getElementById('bulkAdjustDrawer').classList.remove('is-open'); }
+
+  function updateRowThumbInPlace(row) {
+    const tr = document.querySelector(`#bulkTableBody tr[data-row-id="${row.id}"] .bulk-row-thumb img`);
+    if (tr) { tr.src = getLiveAvatarSrcFor(row); tr.style.cssText = getAvatarImgStyleFor(row); }
+    refreshBulkAdjustDrawer();
+  }
+
+  function populateColumnMappingBar(headers) {
+    const bar = document.getElementById('bulkMappingBar');
+    if (!headers.length) { bar.classList.remove('is-visible'); return; }
+    bar.classList.add('is-visible');
+    const opts = '<option value="">-- Ignore --</option>' + headers.map((h) => `<option value="${escapeHtml(h)}">${escapeHtml(h)}</option>`).join('');
+    BULK_MAP_FIELDS.forEach((f) => {
+      const sel = document.getElementById(f.el); sel.innerHTML = opts;
+      const lowerHeaders = headers.map((h) => ({ raw: h, norm: h.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').trim() }));
+      let match = lowerHeaders.find((h) => f.hints.some((hint) => h.norm === hint));
+      if (!match) match = lowerHeaders.find((h) => f.hints.some((hint) => h.norm.includes(hint)));
+      if (match) sel.value = match.raw;
+    });
+  }
+
+  function applyMappedRowsFromRawObjects() {
+    if (!bulkRawObjects.length) return;
+    const map = {};
+    BULK_MAP_FIELDS.forEach((f) => { map[f.key] = document.getElementById(f.el).value; });
+    const parsed = [];
+    bulkRawObjects.forEach((obj) => {
+      const row = createBulkRow({
+        fullName: map.fullName ? String(obj[map.fullName] || '').trim() : '',
+        headline: map.headline ? String(obj[map.headline] || '').trim() : '',
+        company: map.company ? String(obj[map.company] || '').trim() : '',
+        location: map.location ? String(obj[map.location] || '').trim() : '',
+        phone: map.phone ? String(obj[map.phone] || '').trim() : '',
+        email: map.email ? String(obj[map.email] || '').trim() : '',
+        websiteUrl: map.websiteUrl ? String(obj[map.websiteUrl] || '').trim() : '',
+        linkedinUrl: map.linkedinUrl ? String(obj[map.linkedinUrl] || '').trim() : '',
+        photoSourceUrl: map.photoSourceUrl ? String(obj[map.photoSourceUrl] || '').trim() : ''
+      });
+      if (row.photoSourceUrl && row.photoSourceUrl.startsWith('data:image/')) row.photoDataUrl = row.photoSourceUrl;
+      if (row.fullName || row.email || row.phone || row.linkedinUrl) parsed.push(row);
+    });
+    bulkRows = parsed;
+    renderBulkUI();
+    showBulkBanner('success', `Loaded ${bulkRows.length} people from spreadsheet. Review, upload/adjust photos, and export!`);
+  }
+
+  async function parseExcelOrCsvFile(file) {
+    if (typeof window.XLSX === 'undefined') { showBulkBanner('error', 'Excel library failed to load.'); return; }
+    const buf = await file.arrayBuffer();
+    const wb = window.XLSX.read(buf, { type: 'array' });
+    const firstSheet = wb.Sheets[wb.SheetNames[0]];
+    const jsonRows = window.XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+    if (!jsonRows.length) { showBulkBanner('error', 'No rows found in the uploaded sheet.'); return; }
+    bulkRawObjects = jsonRows;
+    bulkRawHeaders = Object.keys(jsonRows[0]);
+    populateColumnMappingBar(bulkRawHeaders);
+    applyMappedRowsFromRawObjects();
+  }
+
+  function extractFieldsFromTextLines(lines) {
+    const joined = lines.join(' | ');
+    const emailM = joined.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+    const liM = joined.match(/(?:https?:\/\/)?(?:www\.)?linkedin\.com\/in\/[a-zA-Z0-9_%\-]+/i);
+    const phoneM = joined.match(/(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{2,4}\)?[\s.-]?)?\d{3,5}[\s.-]?\d{4,5}/);
+    let webM = null;
+    const urlMatches = joined.match(/(?:https?:\/\/)?(?:www\.)?[a-zA-Z0-9-]+\.[a-zA-Z]{2,}(?:\/[^\s|,;]*)?/gi) || [];
+    for (const u of urlMatches) {
+      if (!u.includes('@') && !/linkedin\.com/i.test(u) && /\.[a-z]{2,}/i.test(u)) { webM = u; break; }
+    }
+    const cleanPhone = phoneM && phoneM[0].replace(/\D/g, '').length >= 8 ? phoneM[0].trim() : '';
+    let leftovers = lines.map((l) => l
+      .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '')
+      .replace(/(?:https?:\/\/)?(?:www\.)?linkedin\.com\/in\/[a-zA-Z0-9_%\-]+/gi, '')
+      .replace(cleanPhone || '___NO_MATCH___', '')
+      .replace(webM || '___NO_MATCH___', '')
+      .replace(/^[\s\-|,•:]+|[\s\-|,•:]+$/g, '').trim()
+    ).filter((l) => l.length >= 2 && !/^(page\s+\d+|email|phone|mobile|name|role|linkedin)$/i.test(l));
+
+    let fullName = leftovers[0] || '';
+    if (!fullName && liM) fullName = parseNameFromLinkedInSlug(liM[0]);
+    if (!fullName && emailM) fullName = emailM[0].split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+    const headline = leftovers[1] || '';
+    const company = leftovers[2] || '';
+    const location = leftovers[3] || '';
+    if (!fullName && !emailM && !cleanPhone && !liM) return null;
+    return createBulkRow({ fullName, headline, company, location, phone: cleanPhone, email: emailM ? emailM[0] : '', websiteUrl: webM || '', linkedinUrl: liM ? normalizeUrl(liM[0]) : '' });
+  }
+
+  async function parsePdfFile(file) {
+    if (!window.pdfjsLib) { showBulkBanner('error', 'PDF reader library failed to load.'); return; }
+    showBulkBanner('info', 'Extracting text records from PDF...');
+    const buf = await file.arrayBuffer();
+    const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+    const allLines = [];
+    for (let p = 1; p <= pdf.numPages; p++) {
+      const page = await pdf.getPage(p);
+      const tc = await page.getTextContent();
+      const buckets = [];
+      tc.items.forEach((it) => {
+        const txt = String(it.str || '').trim(); if (!txt) return;
+        const x = it.transform[4], y = it.transform[5];
+        let b = buckets.find((bk) => Math.abs(bk.y - y) < 4.5);
+        if (!b) { b = { y, items: [] }; buckets.push(b); }
+        b.items.push({ x, w: it.width || 0, txt });
+      });
+      buckets.sort((a, b) => b.y - a.y);
+      buckets.forEach((b) => {
+        b.items.sort((a, c) => a.x - c.x);
+        let lineStr = '';
+        for (let i = 0; i < b.items.length; i++) {
+          const cur = b.items[i], prev = b.items[i - 1];
+          if (prev) lineStr += (cur.x - (prev.x + prev.w) > 16) ? '\t' : ' ';
+          lineStr += cur.txt;
+        }
+        allLines.push(lineStr.trim());
+      });
+      allLines.push('');
+    }
+
+    const tabLines = allLines.filter((l) => l.includes('\t'));
+    const parsed = [];
+    if (tabLines.length >= 2) {
+      tabLines.forEach((tl, idx) => {
+        const cols = tl.split('\t').map((c) => c.trim()).filter(Boolean);
+        if (idx === 0 && /name|email|phone|title|role/i.test(cols.join(' ')) && !/@/.test(cols.join(' '))) return;
+        const r = extractFieldsFromTextLines(cols);
+        if (r) parsed.push(r);
+      });
+    } else {
+      let block = [], hasAnchor = false;
+      const flush = () => { if (block.length) { const r = extractFieldsFromTextLines(block); if (r) parsed.push(r); block = []; hasAnchor = false; } };
+      allLines.forEach((line) => {
+        if (!line) { flush(); return; }
+        const lineHasAnchor = /@|linkedin\.com|\d{7,}/i.test(line);
+        if (hasAnchor && !lineHasAnchor && block.length >= 2) flush();
+        block.push(line);
+        if (lineHasAnchor) hasAnchor = true;
+      });
+      flush();
+    }
+
+    document.getElementById('bulkMappingBar').classList.remove('is-visible');
+    if (!parsed.length) {
+      showBulkBanner('error', 'Could not detect structured contact rows in this PDF (might be a scanned image PDF). Try CSV/Excel or add rows manually.');
+      return;
+    }
+    bulkRows = parsed;
+    renderBulkUI();
+    showBulkBanner('info', `Extracted ${bulkRows.length} contacts from PDF. Verify columns in the table below and adjust photos before exporting.`);
+  }
+
+  async function handleBulkDataFile(file) {
+    if (!file) return;
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    try {
+      if (ext === 'pdf') await parsePdfFile(file);
+      else if (['xlsx', 'xls', 'csv'].includes(ext)) await parseExcelOrCsvFile(file);
+      else showBulkBanner('error', 'Unsupported file format. Upload .xlsx, .xls, .csv, or text .pdf');
+    } catch (err) {
+      showBulkBanner('error', 'Failed to read file. Ensure it is not password-protected or corrupted.');
+    }
+  }
+
+  async function runBulkSequentialExport(mode) {
+    if (!bulkRows.length) { showToast('Add or upload at least 1 person first.'); return; }
+    if (mode === 'zip' && typeof window.JSZip === 'undefined') { showToast('ZIP library failed to load.'); return; }
+    if (typeof window.html2canvas !== 'function') { showToast('Export library failed to load.'); return; }
+
+    bulkCancelRequested = false;
+    isBulkRendering = true;
+    const masterSnapshot = JSON.parse(JSON.stringify(cardState));
+    const exportScale = parseInt(document.getElementById('bulkExportScaleSelect').value, 10) || 3;
+    const pWrap = document.getElementById('bulkProgressWrap'), pFill = document.getElementById('bulkProgressFill'), pLabel = document.getElementById('bulkProgressLabel');
+    const btns = [document.getElementById('bulkExportZipBtn'), document.getElementById('bulkExportPrintSheetsBtn'), document.getElementById('bulkExportCsvLinksBtn')];
+    btns.forEach((b) => { b.disabled = true; });
+    pWrap.classList.add('is-active');
+
+    const updateProg = (done, total, msg) => {
+      pFill.style.width = `${Math.round((done / Math.max(1, total)) * 100)}%`;
+      pLabel.textContent = `${done}/${total} ${msg || ''}`;
+    };
+
+    try {
+      if (mode === 'zip') {
+        const zip = new window.JSZip(), cardsDir = zip.folder('cards'), vcardDir = zip.folder('vcards');
+        const csvLines = ['Full Name,Headline,Company,Location,Phone,Email,Website,LinkedIn,Digital Card Link'];
+
+        for (let i = 0; i < bulkRows.length; i++) {
+          if (bulkCancelRequested) break;
+          const row = bulkRows[i];
+          updateProg(i + 1, bulkRows.length, row.fullName || `#${i + 1}`);
+          if (row.photoSourceUrl && !row.photoDataUrl) {
+            row.photoDataUrl = await importRemoteImageAsDataUrl(row.photoSourceUrl);
+          }
+          const st = buildRowCardState(row, masterSnapshot);
+          cardState = st;
+          currentQrDataUrl = generateQrDataUrl();
+          renderFrontCard(); renderBackCard();
+          await new Promise((r) => setTimeout(r, 25));
+
+          const [fc, bc, vcf, built] = await Promise.all([
+            renderFaceToExportCanvas('front', false, exportScale),
+            renderFaceToExportCanvas('back', false, exportScale),
+            buildVcardStringForState(st),
+            buildCompactShareUrlForState(st, true)
+          ]);
+          const fileSlug = `${String(i + 1).padStart(2, '0')}-${slugify(st.fullName)}`;
+          cardsDir.file(`${fileSlug}-front.png`, fc.toDataURL('image/png').split(',')[1], { base64: true });
+          cardsDir.file(`${fileSlug}-back.png`, bc.toDataURL('image/png').split(',')[1], { base64: true });
+          vcardDir.file(`${fileSlug}.vcf`, vcf);
+          const escCsv = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
+          csvLines.push([st.fullName, st.headline, st.company, st.location, st.phone, st.email, st.websiteUrl, st.linkedinUrl, built.shareUrl].map(escCsv).join(','));
+        }
+        if (!bulkCancelRequested) {
+          zip.file('share-links.csv', csvLines.join('\r\n'));
+          updateProg(bulkRows.length, bulkRows.length, 'Zipping...');
+          const blob = await zip.generateAsync({ type: 'blob' });
+          const url = URL.createObjectURL(blob), a = document.createElement('a');
+          a.download = `${slugify(masterSnapshot.company || 'team')}-business-cards-bundle.zip`;
+          a.href = url; a.click(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+          showToast(`Exported ${bulkRows.length} complete cards, vCards & links in ZIP!`);
+        } else showToast('Bulk ZIP export cancelled.');
+      } else if (mode === 'print-sheets') {
+        const zip = new window.JSZip();
+        const spec = getShapeSpec();
+        const cols = spec.format === 'landscape' ? 2 : (spec.format === 'portrait' ? 3 : 2);
+        const rowsPerSheet = 2, perPage = cols * rowsPerSheet;
+        const totalPages = Math.ceil(bulkRows.length / perPage);
+
+        for (let pg = 0; pg < totalPages; pg++) {
+          if (bulkCancelRequested) break;
+          const slice = bulkRows.slice(pg * perPage, (pg + 1) * perPage);
+          const frontCanvases = [], backCanvases = [];
+          for (let j = 0; j < slice.length; j++) {
+            if (bulkCancelRequested) break;
+            const globalIdx = pg * perPage + j, row = slice[j];
+            updateProg(globalIdx + 1, bulkRows.length, row.fullName || '');
+            if (row.photoSourceUrl && !row.photoDataUrl) row.photoDataUrl = await importRemoteImageAsDataUrl(row.photoSourceUrl);
+            cardState = buildRowCardState(row, masterSnapshot);
+            currentQrDataUrl = generateQrDataUrl();
+            renderFrontCard(); renderBackCard();
+            await new Promise((r) => setTimeout(r, 25));
+            frontCanvases.push(await renderFaceToExportCanvas('front', true, exportScale));
+            backCanvases.push(await renderFaceToExportCanvas('back', true, exportScale));
+          }
+          if (bulkCancelRequested) break;
+          const cw = frontCanvases[0].width, ch = frontCanvases[0].height, pad = 130, gap = 90;
+          const sw = cols * cw + (cols - 1) * gap + pad * 2, sh = rowsPerSheet * ch + (rowsPerSheet - 1) * gap + pad * 2;
+          const fSheet = document.createElement('canvas'); fSheet.width = sw; fSheet.height = sh;
+          const bSheet = document.createElement('canvas'); bSheet.width = sw; bSheet.height = sh;
+          const fCtx = fSheet.getContext('2d'), bCtx = bSheet.getContext('2d');
+          fCtx.fillStyle = '#FFFFFF'; fCtx.fillRect(0, 0, sw, sh);
+          bCtx.fillStyle = '#FFFFFF'; bCtx.fillRect(0, 0, sw, sh);
+
+          for (let idx = 0; idx < frontCanvases.length; idx++) {
+            const r = Math.floor(idx / cols), c = idx % cols;
+            const fx = pad + c * (cw + gap), fy = pad + r * (ch + gap);
+            fCtx.drawImage(frontCanvases[idx], fx, fy);
+            drawCornerCropMarks(fCtx, fx, fy, cw, ch);
+
+            const mirroredCol = cols - 1 - c;
+            const bx = pad + mirroredCol * (cw + gap), by = fy;
+            bCtx.drawImage(backCanvases[idx], bx, by);
+            drawCornerCropMarks(bCtx, bx, by, cw, ch);
+          }
+          fCtx.fillStyle = '#475569'; fCtx.font = '600 22px Inter, sans-serif'; fCtx.textAlign = 'center';
+          fCtx.fillText(`PRINT SHEET ${pg + 1} — FRONTS (Trim along crop marks)`, sw / 2, 66);
+          bCtx.fillStyle = '#475569'; bCtx.font = '600 22px Inter, sans-serif'; bCtx.textAlign = 'center';
+          bCtx.fillText(`PRINT SHEET ${pg + 1} — DUPLEX MIRRORED BACKS (Flip on long edge)`, sw / 2, 66);
+
+          zip.file(`sheet-${pg + 1}-front.png`, fSheet.toDataURL('image/png').split(',')[1], { base64: true });
+          zip.file(`sheet-${pg + 1}-back-duplex.png`, bSheet.toDataURL('image/png').split(',')[1], { base64: true });
+        }
+        if (!bulkCancelRequested) {
+          const blob = await zip.generateAsync({ type: 'blob' });
+          const url = URL.createObjectURL(blob), a = document.createElement('a');
+          a.download = `${slugify(masterSnapshot.company || 'team')}-print-press-sheets.zip`;
+          a.href = url; a.click(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+          showToast(`Exported ${totalPages} Front + Duplex Back Print Sheet(s) with crop marks!`);
+        } else showToast('Print sheet export cancelled.');
+      }
+    } catch (err) {
+      showToast('Bulk export encountered an error.');
+    } finally {
+      cardState = masterSnapshot;
+      isBulkRendering = false;
+      pWrap.classList.remove('is-active');
+      btns.forEach((b) => { b.disabled = false; });
+      syncControlsFromState();
+      renderAll(false);
+    }
+  }
+
+  function setupBulkStudio() {
+    const backdrop = document.getElementById('bulkModalBackdrop');
+    document.getElementById('openBulkModalBtn').addEventListener('click', () => { renderBulkUI(); backdrop.classList.add('is-open'); });
+    document.getElementById('closeBulkModalBtn').addEventListener('click', () => { if (!isBulkRendering) backdrop.classList.remove('is-open'); });
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop && !isBulkRendering) backdrop.classList.remove('is-open'); });
+
+    document.getElementById('downloadSampleExcelBtn').addEventListener('click', () => {
+      if (typeof window.XLSX === 'undefined') { showToast('Excel library unavailable.'); return; }
+      const sample = [
+        { 'Full Name': 'Priya Nair', 'Headline': 'Head of Enterprise Sales', 'Company': cardState.company || 'Meridian Cloud', 'Location': 'Mumbai, India', 'Phone': '+91 98201 11223', 'Email': 'priya.nair@meridiancloud.io', 'Website': 'https://meridiancloud.io', 'LinkedIn URL': 'https://www.linkedin.com/in/priya-nair', 'Photo URL': '' },
+        { 'Full Name': 'Rohan Verma', 'Headline': 'Principal Staff Engineer', 'Company': cardState.company || 'Meridian Cloud', 'Location': 'Bengaluru, India', 'Phone': '+91 99001 44556', 'Email': 'rohan.verma@meridiancloud.io', 'Website': 'https://meridiancloud.io', 'LinkedIn URL': 'https://www.linkedin.com/in/rohan-verma', 'Photo URL': '' },
+        { 'Full Name': 'Ananya Kapoor', 'Headline': 'Product Design Lead', 'Company': cardState.company || 'Meridian Cloud', 'Location': 'New Delhi, India', 'Phone': '+91 98112 77889', 'Email': 'ananya.kapoor@meridiancloud.io', 'Website': 'https://meridiancloud.io', 'LinkedIn URL': 'https://www.linkedin.com/in/ananya-kapoor', 'Photo URL': '' }
+      ];
+      const ws = window.XLSX.utils.json_to_sheet(sample), wb = window.XLSX.utils.book_new();
+      window.XLSX.utils.book_append_sheet(wb, ws, 'Team');
+      window.XLSX.writeFile(wb, 'team-business-cards-sample.xlsx');
+      showToast('Downloaded Sample Excel template!');
+    });
+
+    const fileInput = document.getElementById('bulkDataFileInput'), dz = document.getElementById('bulkDropzone');
+    fileInput.addEventListener('change', (e) => { if (e.target.files[0]) handleBulkDataFile(e.target.files[0]); e.target.value = ''; });
+    dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('is-dragover'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('is-dragover'));
+    dz.addEventListener('drop', (e) => { e.preventDefault(); dz.classList.remove('is-dragover'); if (e.dataTransfer.files[0]) handleBulkDataFile(e.dataTransfer.files[0]); });
+
+    document.getElementById('applyBulkMappingBtn').addEventListener('click', applyMappedRowsFromRawObjects);
+    document.getElementById('addBulkRowBtn').addEventListener('click', () => {
+      const nr = createBulkRow({ company: cardState.company || '' });
+      bulkRows.push(nr); renderBulkUI(); openBulkAdjustDrawer(nr.id);
+    });
+    document.getElementById('clearBulkRowsBtn').addEventListener('click', () => {
+      bulkRows = []; bulkRawObjects = []; bulkRawHeaders = [];
+      document.getElementById('bulkMappingBar').classList.remove('is-visible');
+      document.getElementById('bulkStatusBanner').className = 'status-banner';
+      renderBulkUI();
+    });
+
+    document.getElementById('bulkMultiPhotoInput').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      if (!bulkRows.length) {
+        for (const f of files) {
+          const d = await resizeImageFileToDataUrl(f, 960);
+          const cleanName = f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+          bulkRows.push(createBulkRow({ fullName: cleanName, photoDataUrl: d, photoPosY: 32 }));
+        }
+        renderBulkUI(); showBulkBanner('success', `Created ${files.length} rows from uploaded photos.`); e.target.value = ''; return;
+      }
+      let matched = 0, unmatchedFiles = [];
+      for (const f of files) {
+        const token = normalizeMatchToken(f.name);
+        let target = bulkRows.find((r) => {
+          const nTok = normalizeMatchToken(r.fullName);
+          const eTok = normalizeMatchToken((r.email || '').split('@')[0]);
+          const lTok = normalizeMatchToken(extractSlugRaw(r.linkedinUrl));
+          const pTok = (r.phone || '').replace(/\D/g, '');
+          return (nTok && (token.includes(nTok) || nTok.includes(token))) || (eTok && token.includes(eTok)) || (lTok && token.includes(lTok)) || (pTok.length >= 6 && token.includes(pTok.slice(-6)));
+        });
+        const d = await resizeImageFileToDataUrl(f, 960);
+        if (target && d) { target.photoDataUrl = d; target.photoZoom = 1; target.photoPosX = 50; target.photoPosY = 32; matched++; }
+        else if (d) unmatchedFiles.push({ name: f.name, dataUrl: d });
+      }
+      if (unmatchedFiles.length) {
+        const emptyRows = bulkRows.filter((r) => !r.photoDataUrl);
+        unmatchedFiles.forEach((uf, idx) => {
+          if (emptyRows[idx]) { emptyRows[idx].photoDataUrl = uf.dataUrl; emptyRows[idx].photoPosY = 32; matched++; }
+        });
+      }
+      renderBulkUI();
+      showBulkBanner('success', `Matched & assigned ${matched} of ${files.length} photos! Click "Adjust" on any person to fine-tune crop/zoom.`);
+      e.target.value = '';
+    });
+
+    document.getElementById('bulkFetchRemotePhotosBtn').addEventListener('click', async () => {
+      const targets = bulkRows.filter((r) => r.photoSourceUrl && !r.photoDataUrl);
+      if (!targets.length) { showToast('No pending Photo URLs to fetch.'); return; }
+      showBulkBanner('info', `Fetching ${targets.length} remote photo URL(s)...`);
+      let ok = 0;
+      for (const r of targets) {
+        const d = await importRemoteImageAsDataUrl(r.photoSourceUrl);
+        if (d) { r.photoDataUrl = d; r.photoPosY = 32; ok++; }
+      }
+      renderBulkUI();
+      showBulkBanner(ok ? 'success' : 'error', `Imported ${ok} / ${targets.length} remote photos.`);
+    });
+
+    document.getElementById('bulkSmartPortraitFrameBtn').addEventListener('click', () => {
+      if (!bulkRows.length) return;
+      bulkRows.forEach((r) => { r.photoPosX = 50; r.photoPosY = 30; r.photoZoom = Math.max(Number(r.photoZoom) || 1, 1.05); });
+      renderBulkUI(); showToast('Applied Smart Headshot Framing across all rows.');
+    });
+
+    document.getElementById('bulkTableBody').addEventListener('input', (e) => {
+      const inp = e.target.closest('.bulk-cell-input'); if (!inp) return;
+      const tr = inp.closest('tr'), row = bulkRows.find((r) => r.id === Number(tr.dataset.rowId));
+      if (!row) return;
+      row[inp.dataset.field] = inp.value;
+      const cardEl = document.querySelectorAll('#bulkPreviewGrid .bulk-mini-card')[bulkRows.indexOf(row)];
+      if (cardEl) {
+        cardEl.querySelector('.bulk-mini-name').textContent = row.fullName || 'Unnamed';
+        cardEl.querySelector('.bulk-mini-role').textContent = row.headline || row.company || row.email || 'Ready';
+      }
+      if (!row.photoDataUrl && inp.dataset.field === 'fullName') updateRowThumbInPlace(row);
+    });
+
+    document.getElementById('bulkTableBody').addEventListener('click', (e) => {
+      const actEl = e.target.closest('[data-act]'); if (!actEl) return;
+      const tr = actEl.closest('tr'), id = Number(tr.dataset.rowId), act = actEl.dataset.act;
+      if (act === 'adjust') openBulkAdjustDrawer(id);
+      else if (act === 'delete') { bulkRows = bulkRows.filter((r) => r.id !== id); renderBulkUI(); }
+      else if (act === 'studio') window.__bulkLoadStudio(id);
+    });
+
+    window.__bulkAdjust = openBulkAdjustDrawer;
+    window.__bulkLoadStudio = (id) => {
+      const row = bulkRows.find((r) => r.id === id); if (!row) return;
+      cardState = buildRowCardState(row, cardState);
+      syncControlsFromState(); renderAll(true);
+      backdrop.classList.remove('is-open');
+      showToast(`Loaded "${cardState.fullName}" into 3D Studio.`);
+    };
+
+    const vp = document.getElementById('bulkCropViewport');
+    let dragCrop = false, csx = 0, csy = 0, cox = 50, coy = 50;
+    vp.addEventListener('pointerdown', (e) => {
+      const row = bulkRows.find((r) => r.id === bulkAdjustRowId); if (!row) return;
+      dragCrop = true; csx = e.clientX; csy = e.clientY; cox = row.photoPosX; coy = row.photoPosY;
+      vp.setPointerCapture(e.pointerId);
+    });
+    vp.addEventListener('pointermove', (e) => {
+      if (!dragCrop) return;
+      const row = bulkRows.find((r) => r.id === bulkAdjustRowId); if (!row) return;
+      row.photoPosX = clamp(Math.round(cox - (e.clientX - csx) * 0.45), 0, 100);
+      row.photoPosY = clamp(Math.round(coy - (e.clientY - csy) * 0.45), 0, 100);
+      updateRowThumbInPlace(row);
+    });
+    const endCrop = (e) => { if (dragCrop) { dragCrop = false; if (vp.hasPointerCapture(e.pointerId)) vp.releasePointerCapture(e.pointerId); } };
+    vp.addEventListener('pointerup', endCrop); vp.addEventListener('pointercancel', endCrop);
+
+    document.getElementById('bulkZoomSlider').addEventListener('input', (e) => {
+      const row = bulkRows.find((r) => r.id === bulkAdjustRowId); if (!row) return;
+      row.photoZoom = parseFloat(e.target.value); updateRowThumbInPlace(row);
+    });
+    document.getElementById('bulkPosXSlider').addEventListener('input', (e) => {
+      const row = bulkRows.find((r) => r.id === bulkAdjustRowId); if (!row) return;
+      row.photoPosX = parseInt(e.target.value, 10); updateRowThumbInPlace(row);
+    });
+    document.getElementById('bulkPosYSlider').addEventListener('input', (e) => {
+      const row = bulkRows.find((r) => r.id === bulkAdjustRowId); if (!row) return;
+      row.photoPosY = parseInt(e.target.value, 10); updateRowThumbInPlace(row);
+    });
+
+    document.getElementById('bulkSingleRowPhotoInput').addEventListener('change', async (e) => {
+      const f = e.target.files && e.target.files[0], row = bulkRows.find((r) => r.id === bulkAdjustRowId);
+      if (f && row) {
+        const d = await resizeImageFileToDataUrl(f, 960);
+        if (d) { row.photoDataUrl = d; row.photoZoom = 1; row.photoPosX = 50; row.photoPosY = 32; renderBulkUI(); }
+      }
+      e.target.value = '';
+    });
+    document.getElementById('bulkRowCenterFaceBtn').addEventListener('click', () => {
+      const row = bulkRows.find((r) => r.id === bulkAdjustRowId); if (!row) return;
+      row.photoPosX = 50; row.photoPosY = 30; row.photoZoom = 1.1; updateRowThumbInPlace(row);
+    });
+    document.getElementById('bulkRowApplyFramingAllBtn').addEventListener('click', () => {
+      const src = bulkRows.find((r) => r.id === bulkAdjustRowId); if (!src) return;
+      bulkRows.forEach((r) => { r.photoZoom = src.photoZoom; r.photoPosX = src.photoPosX; r.photoPosY = src.photoPosY; });
+      renderBulkUI(); showToast('Applied this Zoom & Pan framing to all rows.');
+    });
+    document.getElementById('bulkRowResetPhotoBtn').addEventListener('click', () => {
+      const row = bulkRows.find((r) => r.id === bulkAdjustRowId); if (!row) return;
+      row.photoDataUrl = ''; row.photoSourceUrl = ''; row.photoZoom = 1; row.photoPosX = 50; row.photoPosY = 50; renderBulkUI();
+    });
+    document.getElementById('bulkAdjustPrevBtn').addEventListener('click', () => {
+      const idx = bulkRows.findIndex((r) => r.id === bulkAdjustRowId);
+      if (idx > 0) openBulkAdjustDrawer(bulkRows[idx - 1].id);
+    });
+    document.getElementById('bulkAdjustNextBtn').addEventListener('click', () => {
+      const idx = bulkRows.findIndex((r) => r.id === bulkAdjustRowId);
+      if (idx !== -1 && idx < bulkRows.length - 1) openBulkAdjustDrawer(bulkRows[idx + 1].id);
+    });
+    document.getElementById('bulkAdjustCloseBtn').addEventListener('click', () => { closeBulkAdjustDrawer(); renderBulkUI(); });
+
+    document.getElementById('bulkCancelExportBtn').addEventListener('click', () => { bulkCancelRequested = true; });
+    document.getElementById('bulkExportZipBtn').addEventListener('click', () => runBulkSequentialExport('zip'));
+    document.getElementById('bulkExportPrintSheetsBtn').addEventListener('click', () => runBulkSequentialExport('print-sheets'));
+    document.getElementById('bulkExportCsvLinksBtn').addEventListener('click', async () => {
+      if (!bulkRows.length) { showToast('No rows to export.'); return; }
+      const escCsv = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
+      const lines = ['Full Name,Headline,Company,Location,Phone,Email,Website,LinkedIn,Digital Card Link'];
+      for (const row of bulkRows) {
+        const st = buildRowCardState(row, cardState), built = await buildCompactShareUrlForState(st, true);
+        lines.push([st.fullName, st.headline, st.company, st.location, st.phone, st.email, st.websiteUrl, st.linkedinUrl, built.shareUrl].map(escCsv).join(','));
+      }
+      const blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.download = `${slugify(cardState.company || 'team')}-share-links.csv`; a.href = url; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`Exported ${bulkRows.length} View-Only digital card links!`);
     });
   }
 
@@ -1904,8 +2811,8 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     });
   }
 
-  async function renderFaceToExportCanvas(side, skipShapeClip) {
-    const spec = getShapeSpec(), SCALE = 4, srcEl = document.getElementById(side === 'front' ? 'cardFront' : 'cardBack');
+  async function renderFaceToExportCanvas(side, skipShapeClip, scaleOverride) {
+    const spec = getShapeSpec(), SCALE = scaleOverride || 4, srcEl = document.getElementById(side === 'front' ? 'cardFront' : 'cardBack');
     const srcAv = srcEl.querySelector('.card-avatar');
     const avW = srcAv ? (srcAv.offsetWidth || 100) : 100;
     const avH = srcAv ? (srcAv.offsetHeight || 100) : 100;
@@ -1926,7 +2833,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     const av = clone.querySelector('.card-avatar');
     if (av) {
       const isHeroCover = av.classList.contains('hero-cover-img');
-      const clipped = await bakeHighResAvatarPng(isHeroCover ? 'square' : cardState.avatarFrame, !isHeroCover, avW, avH);
+      const clipped = await bakeHighResAvatarPng(isHeroCover ? 'square' : cardState.avatarFrame, !isHeroCover, avW, avH, cardState);
       av.src = clipped || generateMonogramAvatarPng(cardState.fullName, cardState.frontPrimary, cardState.frontSecondary);
       av.style.transform = 'none'; av.style.objectFit = 'fill';
     }
@@ -1944,17 +2851,22 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     } finally { wrap.remove(); }
   }
 
-  function setupHeaderActions() {
+  function setupHeaderAndRecipientActions() {
+    document.getElementById('recipientSaveVcardBtn').addEventListener('click', downloadVcardForCurrent);
+    document.getElementById('recipientWalletPassBtn').addEventListener('click', downloadWalletPassPng);
+    document.getElementById('recipientOpenStudioBtn').addEventListener('click', () => {
+      window.location.href = `${window.location.origin}${window.location.pathname}`;
+    });
+
     document.getElementById('copyLinkBtn').addEventListener('click', async () => {
       if (!window.LZString) { showToast('Compression library unavailable.'); return; }
       const btn = document.getElementById('copyLinkBtn'), orig = btn.textContent;
       btn.disabled = true; btn.textContent = 'Preparing...';
       try {
-        const { shareUrl, compressed, omittedPhoto } = await buildCompactShareUrl();
-        window.history.replaceState(null, '', `#card=${compressed}`);
+        const { shareUrl, omittedPhoto } = await buildCompactShareUrlForState(cardState, true);
         if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(shareUrl);
         else { const t = document.createElement('textarea'); t.value = shareUrl; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
-        showToast(omittedPhoto ? 'Link copied (photo omitted to keep URL compact).' : 'Shareable link copied to clipboard!');
+        showToast(omittedPhoto ? 'Read-Only Share Link copied (photo omitted to keep URL compact).' : 'Read-Only Digital Card Link copied!');
       } catch (err) { showToast('Unable to generate shareable link.'); } finally { btn.disabled = false; btn.textContent = orig; }
     });
 
@@ -1963,9 +2875,8 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       const btn = document.getElementById(side === 'front' ? 'exportFrontBtn' : 'exportBackBtn'), orig = btn.innerHTML;
       btn.disabled = true; btn.textContent = 'Exporting...';
       try {
-        const out = await renderFaceToExportCanvas(side, false);
-        const slug = (cardState.fullName || 'executive-card').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-        const a = document.createElement('a'); a.download = `${slug}-${side}.png`; a.href = out.toDataURL('image/png'); a.click();
+        const out = await renderFaceToExportCanvas(side, false, 4);
+        const a = document.createElement('a'); a.download = `${slugify(cardState.fullName)}-${side}.png`; a.href = out.toDataURL('image/png'); a.click();
         showToast(`Exported ${side} PNG (${out.width}x${out.height}px).`);
       } catch (err) { showToast('PNG export encountered an error.'); } finally { btn.disabled = false; btn.innerHTML = orig; }
     }
@@ -1977,14 +2888,13 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       const btn = document.getElementById('exportSheetBtn'), orig = btn.textContent;
       btn.disabled = true; btn.textContent = 'Exporting...';
       try {
-        const [fc, bc] = await Promise.all([renderFaceToExportCanvas('front', false), renderFaceToExportCanvas('back', false)]);
+        const [fc, bc] = await Promise.all([renderFaceToExportCanvas('front', false, 4), renderFaceToExportCanvas('back', false, 4)]);
         const pad = 120, gap = 100, sheet = document.createElement('canvas');
         sheet.width = fc.width + bc.width + pad * 2 + gap; sheet.height = Math.max(fc.height, bc.height) + pad * 2;
         const ctx = sheet.getContext('2d'); ctx.fillStyle = '#EEF2F6'; ctx.fillRect(0, 0, sheet.width, sheet.height);
         ctx.shadowColor = 'rgba(15,23,42,.22)'; ctx.shadowBlur = 44; ctx.shadowOffsetY = 20;
         ctx.drawImage(fc, pad, pad); ctx.drawImage(bc, pad + fc.width + gap, pad);
-        const slug = (cardState.fullName || 'executive-card').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-        const a = document.createElement('a'); a.download = `${slug}-presentation-sheet.png`; a.href = sheet.toDataURL('image/png'); a.click();
+        const a = document.createElement('a'); a.download = `${slugify(cardState.fullName)}-presentation-sheet.png`; a.href = sheet.toDataURL('image/png'); a.click();
         showToast('Exported Front + Back presentation sheet.');
       } catch (err) { showToast('Sheet export encountered an error.'); } finally { btn.disabled = false; btn.textContent = orig; }
     });
@@ -1994,7 +2904,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       const btn = document.getElementById('exportPrintBtn'), orig = btn.textContent;
       btn.disabled = true; btn.textContent = 'Preparing Print...';
       try {
-        const [fc, bc] = await Promise.all([renderFaceToExportCanvas('front', true), renderFaceToExportCanvas('back', true)]);
+        const [fc, bc] = await Promise.all([renderFaceToExportCanvas('front', true, 4), renderFaceToExportCanvas('back', true, 4)]);
         const padX = 160, padY = 170, gap = 140, sheet = document.createElement('canvas');
         sheet.width = fc.width + bc.width + padX * 2 + gap; sheet.height = Math.max(fc.height, bc.height) + padY * 2;
         const ctx = sheet.getContext('2d');
@@ -2008,26 +2918,26 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
         ctx.fillText('BACK SIDE (300 DPI PRINT)', x2 + bc.width / 2, y + bc.height + 92);
         ctx.font = '500 20px IBM Plex Mono, monospace';
         ctx.fillText(`${cardState.fullName || 'Executive'} — Trim along outer crop marks`, sheet.width / 2, 74);
-        const slug = (cardState.fullName || 'executive-card').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-        const a = document.createElement('a'); a.download = `${slug}-print-sheet-crop-marks.png`; a.href = sheet.toDataURL('image/png'); a.click();
+        const a = document.createElement('a'); a.download = `${slugify(cardState.fullName)}-print-sheet-crop-marks.png`; a.href = sheet.toDataURL('image/png'); a.click();
         showToast('Exported Print-Ready Sheet with crop marks!');
       } catch (err) { showToast('Print sheet export failed.'); } finally { btn.disabled = false; btn.textContent = orig; }
     });
 
     document.getElementById('resetDefaultBtn').addEventListener('click', () => {
       cardState = createDefaultState(); activeColorSide = 'front'; selectedBadgeId = 'leadership';
-      rotX = 0; rotY = 0; applyCardRotation(true);
+      loadedFromSharedHash = false; rotX = 0; rotY = 0; applyCardRotation(true);
       localStorage.removeItem(STORAGE_KEY);
-      if (window.location.hash) window.history.replaceState(null, '', window.location.pathname);
+      if (window.location.hash || window.location.search) window.history.replaceState(null, '', window.location.pathname);
       document.getElementById('fetchStatusBanner').className = 'status-banner';
-      syncControlsFromState(); renderAll(); showToast('Card settings restored to defaults.');
+      syncControlsFromState(); renderAll(true); showToast('Card settings restored to defaults.');
     });
   }
 
   function init() {
-    setupStudioTheme(); loadInitialState(); buildStaticOptionGrids();
+    setupStudioTheme(); loadInitialState(); applyRecipientModeUI(); buildStaticOptionGrids();
     setupSignaturePad(); bindControlEvents(); setup3DInteractions();
-    setupWalletModal(); setupHeaderActions(); syncControlsFromState(); renderAll();
+    setupWalletModal(); setupBulkStudio(); setupHeaderAndRecipientActions();
+    syncControlsFromState(); renderAll(false);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
@@ -2036,5 +2946,3 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
 </script>
 </body>
 </html>
-
-
