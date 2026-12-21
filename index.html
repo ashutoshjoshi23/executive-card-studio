@@ -1168,7 +1168,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     });
   }
 
-  async function compressDataUrlForShare(dataUrl, maxDim, mime, quality) {
+async function compressDataUrlForShare(dataUrl, maxDim, mime, quality, fallbackMime) {
     if (!dataUrl || !dataUrl.startsWith('data:image/')) return dataUrl || '';
     return new Promise((resolve) => {
       const img = new Image();
@@ -1177,8 +1177,16 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
           const s = Math.min(maxDim / img.width, maxDim / img.height, 1), c = document.createElement('canvas');
           c.width = Math.max(1, Math.round(img.width * s)); c.height = Math.max(1, Math.round(img.height * s));
           const ctx = c.getContext('2d');
+          ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
           if (mime === 'image/jpeg') { ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, c.width, c.height); }
-          ctx.drawImage(img, 0, 0, c.width, c.height); resolve(c.toDataURL(mime, quality));
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          let out = c.toDataURL(mime, quality);
+          if (mime === 'image/webp' && !out.startsWith('data:image/webp')) {
+            const fb = fallbackMime || 'image/jpeg';
+            if (fb === 'image/jpeg') { ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height); }
+            out = c.toDataURL(fb, quality);
+          }
+          resolve(out);
         } catch (e) { resolve(''); }
       };
       img.onerror = () => resolve(''); img.src = dataUrl;
@@ -2078,20 +2086,54 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
 
   async function buildCompactShareUrlForState(stObj, readOnlyView) {
     const clone = JSON.parse(JSON.stringify(stObj || cardState));
-    if (clone.photoDataUrl && clone.photoDataUrl.startsWith('data:image/')) clone.photoDataUrl = await compressDataUrlForShare(clone.photoDataUrl, 220, 'image/jpeg', 0.7);
-    if (clone.companyLogoDataUrl && clone.companyLogoDataUrl.startsWith('data:image/')) clone.companyLogoDataUrl = await compressDataUrlForShare(clone.companyLogoDataUrl, 160, 'image/png', 0.85);
+    const rawPhoto = clone.photoDataUrl || '';
+    const rawLogo = clone.companyLogoDataUrl || '';
     const query = readOnlyView ? '?view=1' : '';
-    let compressed = LZString.compressToEncodedURIComponent(JSON.stringify(clone));
-    let shareUrl = `${window.location.origin}${window.location.pathname}${query}#card=${compressed}`;
+    const MAX_URL_LEN = 32000;
+
+    if (Array.isArray(clone.badges)) clone.badges = clone.badges.filter((b) => b.enabled);
+    if (rawPhoto.startsWith('data:image/')) clone.photoSourceUrl = '';
+
+    if (rawLogo.startsWith('data:image/')) {
+      clone.companyLogoDataUrl = await compressDataUrlForShare(rawLogo, 128, 'image/webp', 0.72, 'image/png');
+    }
+
+    const buildUrl = () => {
+      const comp = LZString.compressToEncodedURIComponent(JSON.stringify(clone));
+      return { compressed: comp, shareUrl: `${window.location.origin}${window.location.pathname}${query}#card=${comp}` };
+    };
+
+    let res = { compressed: '', shareUrl: '' };
+    if (rawPhoto.startsWith('data:image/')) {
+      const steps = [
+        [200, 0.68],
+        [160, 0.58],
+        [128, 0.50],
+        [96, 0.44],
+        [72, 0.38]
+      ];
+      for (const [dim, q] of steps) {
+        clone.photoDataUrl = await compressDataUrlForShare(rawPhoto, dim, 'image/webp', q, 'image/jpeg');
+        res = buildUrl();
+        if (res.shareUrl.length <= 16000) break;
+      }
+      if (res.shareUrl.length > MAX_URL_LEN && rawLogo.startsWith('data:image/')) {
+        clone.companyLogoDataUrl = await compressDataUrlForShare(rawLogo, 80, 'image/webp', 0.55, 'image/jpeg');
+        res = buildUrl();
+      }
+    } else {
+      res = buildUrl();
+    }
+
     let omittedPhoto = false;
-    if (shareUrl.length > 16000 && clone.photoDataUrl) {
+    if (res.shareUrl.length > MAX_URL_LEN && clone.photoDataUrl) {
       clone.photoDataUrl = '';
-      compressed = LZString.compressToEncodedURIComponent(JSON.stringify(clone));
-      shareUrl = `${window.location.origin}${window.location.pathname}${query}#card=${compressed}`;
+      res = buildUrl();
       omittedPhoto = true;
     }
-    return { shareUrl, compressed, omittedPhoto };
+    return { shareUrl: res.shareUrl, compressed: res.compressed, omittedPhoto };
   }
+
 
   async function buildVcardStringForState(stObj) {
     const st = stObj || cardState, name = (st.fullName || 'Executive').trim(), parts = name.split(/\s+/);
