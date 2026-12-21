@@ -1,3 +1,4 @@
+
 # Executive Card Studio
 
 A zero-build, single-file web application for designing, previewing, bulk-generating, and exporting executive digital and print-ready business cards directly in the browser. Built with vanilla HTML, CSS, and JavaScript, it combines an interactive 3D card stage with multi-mode QR generation, vCard contact export, Google Wallet pass creation, Web NFC writing, a read-only recipient view with 1-tap contact actions, and a Mass Team Card Studio for Excel, CSV, and PDF imports.
@@ -112,3 +113,35 @@ Because the project has no build step or package dependencies, you can run it di
 ```bash
 git clone https://github.com/ashutoshjoshi23/executive-card-studio.git
 cd executive-card-studio
+```
+
+Open `index.html` in a modern browser, or serve it via a local static server (recommended so Share Links use `http://localhost` instead of `file://`):
+
+```bash
+npx serve .
+# or
+python3 -m http.server 8080
+```
+
+### Deploy to GitHub Pages
+1. Push `index.html` to the root of your GitHub repository.
+2. Navigate to **Settings > Pages** in your repository.
+3. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
+4. Select your default branch (`main`) and folder (`/(root)`), then click **Save**.
+5. Your studio will be live at `https://<your-username>.github.io/<repo-name>/`.
+
+---
+
+## Browser Notes & Known Limitations
+
+* **Web NFC Support:** Writing to physical NFC tags requires Chrome on Android served over HTTPS (supported automatically on GitHub Pages) with NFC enabled on the device. Standard NTAG213/215/216 tags hold `144–888 bytes` (best suited for writing your active LinkedIn or Website URL); full inline `#card=` hash URLs require a hosted short URL.
+* **Shareable Link Hosting:** Share links rely on `window.location.origin`. Running via `https://` (GitHub Pages/Netlify/Vercel) or `http://localhost` ensures recipients can open shared links on any device.
+* **LinkedIn Public Fetching:** LinkedIn restricts automated requests behind login walls on certain profiles. When blocked, the studio falls back to parsing the profile name from the URL slug and allows full manual entry and photo upload.
+* **PDF Bulk Import:** Client-side PDF parsing extracts selectable text directories and tables. Scanned/image-only PDFs are not OCR-parsed in the browser — convert those to Excel/CSV first for 100% accuracy.
+* **Google Wallet Pass:** Live signed Google Wallet links (`pay.google.com/gp/v/save/<JWT>`) require server-side RSA signing with a Google Cloud Issuer private key. As a client-side tool, this studio generates a Google Wallet Pass PNG for manual photo-pass import alongside a ready-to-use `GenericObject` JSON schema for backend integration.
+
+---
+
+## License
+
+This project is open source and available under the [MIT License](LICENSE).
