@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -1318,14 +1319,8 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
         const j = LZString.decompressFromEncodedURIComponent(parts[0]);
         if (j) {
           const expanded = decodeShareState(JSON.parse(j));
-          if (parts[1]) {
-            const pUrl = compactTokenToDataUrl(parts[1]);
-            if (pUrl) expanded.photoDataUrl = pUrl;
-          }
-          if (parts[2]) {
-            const lUrl = compactTokenToDataUrl(parts[2]);
-            if (lUrl) expanded.companyLogoDataUrl = lUrl;
-          }
+          if (parts[1]) { const pUrl = compactTokenToDataUrl(parts[1]); if (pUrl) expanded.photoDataUrl = pUrl; }
+          if (parts[2]) { const lUrl = compactTokenToDataUrl(parts[2]); if (lUrl) expanded.companyLogoDataUrl = lUrl; }
           if (!expanded.photoDataUrl && expanded.photoSourceUrl) expanded.photoDataUrl = expanded.photoSourceUrl;
           cardState = deepMergeState(createDefaultState(), expanded);
           loadedFromSharedHash = true; isRecipientMode = params.get('view') === '1';
@@ -1354,44 +1349,22 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     document.body.classList.toggle('is-recipient-mode', isRecipientMode);
     if (!isRecipientMode) return;
     document.getElementById('previewHint').textContent = 'Drag card for 360\u00B0 view \u2022 Tap card to flip for QR & signature';
-    const liBtn = document.getElementById('recipientLinkedInLink');
-    const webBtn = document.getElementById('recipientWebsiteLink');
-    const waBtn = document.getElementById('recipientWhatsappLink');
-    const callBtn = document.getElementById('recipientCallLink');
-    const mailBtn = document.getElementById('recipientEmailLink');
+    const liBtn = document.getElementById('recipientLinkedInLink'), webBtn = document.getElementById('recipientWebsiteLink');
+    const waBtn = document.getElementById('recipientWhatsappLink'), callBtn = document.getElementById('recipientCallLink'), mailBtn = document.getElementById('recipientEmailLink');
     const isNameOnly = cardState.frontMode === 'name-only';
-
-    const rawPhone = (cardState.phone || '').trim();
-    const showPhone = Boolean(rawPhone && (isNameOnly || cardState.showPhone));
+    const rawPhone = (cardState.phone || '').trim(), showPhone = Boolean(rawPhone && (isNameOnly || cardState.showPhone));
     if (showPhone) {
-      const telClean = rawPhone.replace(/[^\d+]/g, '');
-      callBtn.href = `tel:${telClean}`;
-      callBtn.style.display = 'inline-flex';
+      callBtn.href = `tel:${rawPhone.replace(/[^\d+]/g, '')}`; callBtn.style.display = 'inline-flex';
       let waDigits = rawPhone.replace(/\D/g, '');
-      if (!rawPhone.startsWith('+')) {
-        if (waDigits.length === 10) waDigits = '91' + waDigits;
-        else if (waDigits.length === 11 && waDigits.startsWith('0')) waDigits = '91' + waDigits.slice(1);
-      }
-      if (waDigits.length >= 10) {
-        const msg = encodeURIComponent(`Hi ${cardState.fullName || 'there'}, I received your digital business card!`);
-        waBtn.href = `https://wa.me/${waDigits}?text=${msg}`;
-        waBtn.style.display = 'inline-flex';
-      } else waBtn.style.display = 'none';
-    } else {
-      callBtn.style.display = 'none';
-      waBtn.style.display = 'none';
-    }
-
+      if (!rawPhone.startsWith('+')) { if (waDigits.length === 10) waDigits = '91' + waDigits; else if (waDigits.length === 11 && waDigits.startsWith('0')) waDigits = '91' + waDigits.slice(1); }
+      if (waDigits.length >= 10) { waBtn.href = `https://wa.me/${waDigits}?text=${encodeURIComponent(`Hi ${cardState.fullName || 'there'}, I received your digital business card!`)}`; waBtn.style.display = 'inline-flex'; }
+      else waBtn.style.display = 'none';
+    } else { callBtn.style.display = 'none'; waBtn.style.display = 'none'; }
     const rawEmail = (cardState.email || '').trim();
-    if (rawEmail && (isNameOnly || cardState.showEmail)) {
-      mailBtn.href = `mailto:${encodeURIComponent(rawEmail)}?subject=${encodeURIComponent('Connecting via your Digital Business Card')}`;
-      mailBtn.style.display = 'inline-flex';
-    } else mailBtn.style.display = 'none';
-
-    if (cardState.linkedinUrl && cardState.linkedinUrl.trim()) { liBtn.href = normalizeUrl(cardState.linkedinUrl); liBtn.style.display = 'inline-flex'; }
-    else liBtn.style.display = 'none';
-    if (cardState.websiteUrl && cardState.websiteUrl.trim()) { webBtn.href = normalizeUrl(cardState.websiteUrl); webBtn.style.display = 'inline-flex'; }
-    else webBtn.style.display = 'none';
+    if (rawEmail && (isNameOnly || cardState.showEmail)) { mailBtn.href = `mailto:${encodeURIComponent(rawEmail)}?subject=${encodeURIComponent('Connecting via your Digital Business Card')}`; mailBtn.style.display = 'inline-flex'; }
+    else mailBtn.style.display = 'none';
+    if (cardState.linkedinUrl && cardState.linkedinUrl.trim()) { liBtn.href = normalizeUrl(cardState.linkedinUrl); liBtn.style.display = 'inline-flex'; } else liBtn.style.display = 'none';
+    if (cardState.websiteUrl && cardState.websiteUrl.trim()) { webBtn.href = normalizeUrl(cardState.websiteUrl); webBtn.style.display = 'inline-flex'; } else webBtn.style.display = 'none';
   }
 
   function setupStudioTheme() {
@@ -1464,10 +1437,8 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
             if (frame === 'circle') { ctx.beginPath(); ctx.arc(cw / 2, ch / 2, Math.min(cw, ch) / 2, 0, Math.PI * 2); ctx.closePath(); ctx.clip(); }
             else if (frame === 'rounded' || frame === 'bordered') { drawRoundedRectPath(ctx, 0, 0, cw, ch, Math.round(Math.min(cw, ch) * 0.18)); ctx.clip(); }
           }
-          const iw = img.naturalWidth || cw, ih = img.naturalHeight || ch;
-          const z = st.photoDataUrl ? (Number(st.photoZoom) || 1) : 1;
-          const px = st.photoDataUrl ? ((Number(st.photoPosX) || 50) / 100) : 0.5;
-          const py = st.photoDataUrl ? ((Number(st.photoPosY) || 50) / 100) : 0.5;
+          const iw = img.naturalWidth || cw, ih = img.naturalHeight || ch, z = st.photoDataUrl ? (Number(st.photoZoom) || 1) : 1;
+          const px = st.photoDataUrl ? ((Number(st.photoPosX) || 50) / 100) : 0.5, py = st.photoDataUrl ? ((Number(st.photoPosY) || 50) / 100) : 0.5;
           const fs = Math.max(cw / iw, ch / ih) * z, dw = iw * fs, dh = ih * fs;
           ctx.drawImage(img, (cw - dw) * px, (ch - dh) * py, dw, dh);
           if (applyFrameClip) ctx.restore();
@@ -1486,8 +1457,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
         try {
           const s = Math.min(maxDim / img.width, maxDim / img.height, 1), c = document.createElement('canvas');
           c.width = Math.max(1, Math.round(img.width * s)); c.height = Math.max(1, Math.round(img.height * s));
-          const ctx = c.getContext('2d');
-          ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+          const ctx = c.getContext('2d'); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
           if (mime === 'image/jpeg') { ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, c.width, c.height); }
           ctx.drawImage(img, 0, 0, c.width, c.height);
           let out = c.toDataURL(mime, quality);
@@ -1581,14 +1551,11 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     if (st.headline) lines.push(`TITLE:${st.headline.trim().slice(0, 72)}`);
     if (st.phone) lines.push(`TEL;TYPE=CELL:${st.phone.trim()}`);
     if (st.email) lines.push(`EMAIL:${st.email.trim()}`);
-    if (st.websiteUrl) lines.push(`URL:${normalizeUrl(st.websiteUrl)}`);
-    else if (st.linkedinUrl) lines.push(`URL:${normalizeUrl(st.linkedinUrl)}`);
+    if (st.websiteUrl) lines.push(`URL:${normalizeUrl(st.websiteUrl)}`); else if (st.linkedinUrl) lines.push(`URL:${normalizeUrl(st.linkedinUrl)}`);
     if (st.location) lines.push(`ADR;TYPE=WORK:;;${st.location.trim()};;;;`);
     if (st.linkedinUrl && st.websiteUrl) lines.push(`NOTE:LinkedIn: ${normalizeUrl(st.linkedinUrl)}`);
-    lines.push('END:VCARD');
-    return lines.join('\n');
+    lines.push('END:VCARD'); return lines.join('\n');
   }
-
   function getActiveQrMeta(stObj) {
     const st = stObj || cardState;
     if (st.qrMode === 'vcard') return { payload: buildCompactVcardForQr(st), backLabel: 'Scan to Save Contact', subLabel: st.phone || st.email || formatDisplayUrl(st.linkedinUrl), level: window.QRCode ? window.QRCode.CorrectLevel.L : 1 };
@@ -1596,7 +1563,6 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     const li = normalizeUrl(st.linkedinUrl);
     return { payload: li, backLabel: 'Connect on LinkedIn', subLabel: formatDisplayUrl(li), level: window.QRCode ? window.QRCode.CorrectLevel.M : 0 };
   }
-
   function generateQrDataUrl() {
     const staging = document.getElementById('qrStaging'); staging.innerHTML = '';
     if (typeof window.QRCode !== 'function') return '';
@@ -1607,7 +1573,6 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       const img = staging.querySelector('img'); return img ? img.src : '';
     } catch (err) { return ''; }
   }
-
   function resolveSignatureInkForCard(strokeColor, backBgHex) {
     const base = strokeColor || '#FFFFFF';
     if (!cardState.signature.autoContrast || getContrastRatio(base, backBgHex) >= 2.6) return base;
@@ -1670,9 +1635,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
   function fitHeroInfoColumn(contentLayer, spec) {
     const infoCol = contentLayer.querySelector('.hero-info-col');
     if (!infoCol) return;
-    const nameEl = infoCol.querySelector('.card-name');
-    const brandEl = infoCol.querySelector('.hero-info-top .card-brand-pill');
-
+    const nameEl = infoCol.querySelector('.card-name'), brandEl = infoCol.querySelector('.hero-info-top .card-brand-pill');
     const metaTexts = Array.from(infoCol.querySelectorAll('.card-meta-text'));
     let nameSz = spec.format === 'portrait' ? 19.5 : (spec.format === 'square' ? 15.5 : 15);
     let headSz = spec.format === 'portrait' ? 11.4 : (spec.format === 'square' ? 9.8 : 9.6);
@@ -1687,21 +1650,16 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     while (metaSz > 7.2 && metaTexts.some((el) => el.scrollWidth > el.clientWidth + 1)) {
       metaSz = Math.max(7.2, Math.round((metaSz - 0.3) * 10) / 10); applySizes();
     }
-    metaTexts.forEach((el) => {
-      if (el.scrollWidth > el.clientWidth + 1) { el.style.whiteSpace = 'normal'; el.style.wordBreak = 'break-word'; el.style.overflowWrap = 'anywhere'; el.style.textOverflow = 'clip'; }
-    });
+    metaTexts.forEach((el) => { if (el.scrollWidth > el.clientWidth + 1) { el.style.whiteSpace = 'normal'; el.style.wordBreak = 'break-word'; el.style.overflowWrap = 'anywhere'; el.style.textOverflow = 'clip'; } });
     if (brandEl && brandEl.scrollWidth > brandEl.clientWidth + 1) { brandEl.style.whiteSpace = 'normal'; brandEl.style.lineHeight = '1.2'; brandEl.style.textOverflow = 'clip'; }
-    if (nameEl) {
-      while (nameSz > 11 && nameEl.scrollWidth > nameEl.clientWidth + 1) { nameSz = Math.max(11, Math.round((nameSz - 0.5) * 10) / 10); applySizes(); }
-    }
+    if (nameEl) { while (nameSz > 11 && nameEl.scrollWidth > nameEl.clientWidth + 1) { nameSz = Math.max(11, Math.round((nameSz - 0.5) * 10) / 10); applySizes(); } }
     let guard = 0;
     while (infoCol.scrollHeight > infoCol.clientHeight + 1 && guard < 28) {
       guard++; let ch = false;
       if (nameSz > 11.5) { nameSz = Math.max(11.5, Math.round((nameSz - 0.6) * 10) / 10); ch = true; }
       if (headSz > 8.0) { headSz = Math.max(8.0, Math.round((headSz - 0.35) * 10) / 10); ch = true; }
       if (metaSz > 7.0) { metaSz = Math.max(7.0, Math.round((metaSz - 0.25) * 10) / 10); ch = true; }
-      if (!ch) break;
-      applySizes();
+      if (!ch) break; applySizes();
     }
   }
 
@@ -1725,12 +1683,8 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     while (metaSz > 7.2 && metaTexts.some((el) => el.scrollWidth > el.clientWidth + 1)) {
       metaSz = Math.max(7.2, Math.round((metaSz - 0.3) * 10) / 10); applySizes();
     }
-    metaTexts.forEach((el) => {
-      if (el.scrollWidth > el.clientWidth + 1) { el.style.whiteSpace = 'normal'; el.style.wordBreak = 'break-word'; el.style.overflowWrap = 'anywhere'; el.style.textOverflow = 'clip'; }
-    });
-    if (nameEl) {
-      while (nameSz > 11 && nameEl.scrollWidth > nameEl.clientWidth + 1) { nameSz = Math.max(11, Math.round((nameSz - 0.5) * 10) / 10); applySizes(); }
-    }
+    metaTexts.forEach((el) => { if (el.scrollWidth > el.clientWidth + 1) { el.style.whiteSpace = 'normal'; el.style.wordBreak = 'break-word'; el.style.overflowWrap = 'anywhere'; el.style.textOverflow = 'clip'; } });
+    if (nameEl) { while (nameSz > 11 && nameEl.scrollWidth > nameEl.clientWidth + 1) { nameSz = Math.max(11, Math.round((nameSz - 0.5) * 10) / 10); applySizes(); } }
     let guard = 0;
     while (body.scrollHeight > body.clientHeight + 1 && guard < 30) {
       guard++; let ch = false;
@@ -1738,8 +1692,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       if (headSz > 7.8) { headSz = Math.max(7.8, Math.round((headSz - 0.35) * 10) / 10); ch = true; }
       if (metaSz > 7.0) { metaSz = Math.max(7.0, Math.round((metaSz - 0.25) * 10) / 10); ch = true; }
       if (qrSz > 34) { qrSz = Math.max(34, qrSz - 2); ch = true; }
-      if (!ch) break;
-      applySizes();
+      if (!ch) break; applySizes();
     }
     if (body.scrollHeight > body.clientHeight + 1) { body.style.paddingTop = '5px'; body.style.paddingBottom = '6px'; body.style.gap = '2px'; if (qrBox) qrBox.style.padding = '3px'; }
   }
@@ -2302,7 +2255,6 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('is-active', p.id === `tab-${t}`));
       if (t === 'accents' && typeof window.__refreshSignaturePad === 'function') setTimeout(window.__refreshSignaturePad, 20);
     }));
-
     document.getElementById('fetchProfileBtn').addEventListener('click', handleLinkedInFetch);
     document.getElementById('clearProfileFieldsBtn').addEventListener('click', () => {
       cardState.linkedinUrl = ''; cardState.lastSyncedSlug = ''; cardState.fullName = ''; cardState.headline = '';
@@ -2312,25 +2264,21 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       document.getElementById('fetchStatusBanner').className = 'status-banner';
       syncControlsFromState(); renderAll(true); document.getElementById('linkedinUrlInput').focus(); showToast('Cleared fields for a new profile.');
     });
-
     document.querySelectorAll('#qrModeGroup [data-qr-mode]').forEach((b) => b.addEventListener('click', () => {
       cardState.qrMode = b.dataset.qrMode; syncControlsFromState(); renderAll(true);
       showToast({ linkedin: 'QR now opens LinkedIn profile.', vcard: 'QR now triggers Instant Phone Contact save!', custom: 'QR now opens Website / Custom URL.' }[cardState.qrMode]);
     }));
-
     document.getElementById('resetDataOnRefreshToggle').addEventListener('change', (e) => {
       cardState.resetDataOnRefresh = e.target.checked; persistState(true);
       showToast(cardState.resetDataOnRefresh ? 'Data will reset on page refresh.' : 'Auto-save enabled across page refresh.');
     });
     document.getElementById('linkedinUrlInput').addEventListener('input', (e) => { cardState.linkedinUrl = e.target.value; scheduleDebouncedRender(true); });
-
     document.getElementById('photoFileInput').addEventListener('change', async (e) => {
       const file = e.target.files && e.target.files[0]; if (!file) return;
       const dataUrl = await resizeImageFileToDataUrl(file, 1080);
       if (dataUrl) { cardState.photoDataUrl = dataUrl; cardState.photoSourceUrl = ''; cardState.photoZoom = 1; cardState.photoPosX = 50; cardState.photoPosY = 50; syncControlsFromState(); onCropChanged(); showToast('HD profile photo uploaded.'); }
       e.target.value = '';
     });
-
     document.getElementById('companyLogoInput').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0]; if (!file) return;
       const reader = new FileReader();
@@ -2352,7 +2300,6 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       if (document.getElementById('walletModalBackdrop').classList.contains('is-open')) renderWalletPassPreview();
       persistState(true);
     });
-
     const applyDirectPhotoUrl = async () => {
       const val = document.getElementById('photoUrlInput').value.trim(), btn = document.getElementById('applyPhotoUrlBtn'), bt = document.getElementById('applyPhotoBtnText');
       if (!val) { showToast('Enter an image URL first.'); return; }
@@ -2374,21 +2321,16 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     document.getElementById('photoSizeSlider').addEventListener('input', (e) => { cardState.photoSize = parseInt(e.target.value, 10); document.getElementById('photoSizeVal').textContent = `${cardState.photoSize}px`; refreshCardAndWallet(); });
     document.querySelectorAll('#photoPlacementGroup [data-place]').forEach((b) => b.addEventListener('click', () => { cardState.photoPlacement = b.dataset.place; syncControlsFromState(); refreshCardAndWallet(); }));
     document.querySelectorAll('#avatarFrameGroup [data-frame]').forEach((b) => b.addEventListener('click', () => { cardState.avatarFrame = b.dataset.frame; syncControlsFromState(); refreshCardAndWallet(); }));
-
     document.querySelectorAll('#cardShapePresetsGrid [data-shape-preset]').forEach((b) => b.addEventListener('click', () => { cardState.shapePreset = b.dataset.shapePreset; syncControlsFromState(); renderFrontCard(); renderBackCard(); persistState(true); }));
     document.querySelectorAll('#frontModeGroup [data-front-mode]').forEach((b) => b.addEventListener('click', () => { cardState.frontMode = b.dataset.frontMode; syncControlsFromState(); renderFrontCard(); persistState(true); }));
     document.querySelectorAll('#nameAngleGroup [data-name-angle]').forEach((b) => b.addEventListener('click', () => { cardState.nameAngle = parseInt(b.dataset.nameAngle, 10); syncControlsFromState(); renderFrontCard(); persistState(true); }));
     document.querySelectorAll('#nameScaleGroup [data-name-scale]').forEach((b) => b.addEventListener('click', () => { cardState.nameScale = b.dataset.nameScale; syncControlsFromState(); renderFrontCard(); persistState(true); }));
 
-    document.getElementById('showHeroBadgeToggle').addEventListener('change', (e) => {
-      cardState.showHeroBadge = e.target.checked; syncHeroBadgeControlsUI(); focusFlatFrontSide(); renderFrontCard(); persistState(true);
-    });
+    document.getElementById('showHeroBadgeToggle').addEventListener('change', (e) => { cardState.showHeroBadge = e.target.checked; syncHeroBadgeControlsUI(); focusFlatFrontSide(); renderFrontCard(); persistState(true); });
     document.querySelectorAll('#heroBadgeCornerPresets [data-hero-corner]').forEach((b) => b.addEventListener('click', () => {
       const c = b.dataset.heroCorner;
-      if (c === 'tl') { cardState.heroBadgeX = 0; cardState.heroBadgeY = 0; }
-      else if (c === 'tr') { cardState.heroBadgeX = 100; cardState.heroBadgeY = 0; }
-      else if (c === 'bl') { cardState.heroBadgeX = 0; cardState.heroBadgeY = 100; }
-      else if (c === 'br') { cardState.heroBadgeX = 100; cardState.heroBadgeY = 100; }
+      if (c === 'tl') { cardState.heroBadgeX = 0; cardState.heroBadgeY = 0; } else if (c === 'tr') { cardState.heroBadgeX = 100; cardState.heroBadgeY = 0; }
+      else if (c === 'bl') { cardState.heroBadgeX = 0; cardState.heroBadgeY = 100; } else if (c === 'br') { cardState.heroBadgeX = 100; cardState.heroBadgeY = 100; }
       cardState.showHeroBadge = true; syncHeroBadgeControlsUI(); focusFlatFrontSide(); renderFrontCard(); persistState(true);
     }));
     document.getElementById('heroBadgeXSlider').addEventListener('input', (e) => {
@@ -2426,16 +2368,10 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     document.querySelectorAll('#colorSideSelector [data-color-side]').forEach((b) => b.addEventListener('click', () => {
       activeColorSide = b.dataset.colorSide; if (activeColorSide === 'back') focusFlatBackSide(); else focusFlatFrontSide(); syncColorControlsUI(false);
     }));
-
     function applyPickedColor(which, hexVal, isLiveInput) {
       const val = String(hexVal || '#0A66C2').toUpperCase(); cardState.paletteId = 'custom';
-      if (which === 'primary') {
-        if (!cardState.independentColors) { cardState.frontPrimary = val; cardState.backPrimary = val; }
-        else if (activeColorSide === 'front') cardState.frontPrimary = val; else cardState.backPrimary = val;
-      } else {
-        if (!cardState.independentColors) { cardState.frontSecondary = val; cardState.backSecondary = val; }
-        else if (activeColorSide === 'front') cardState.frontSecondary = val; else cardState.backSecondary = val;
-      }
+      if (which === 'primary') { if (!cardState.independentColors) { cardState.frontPrimary = val; cardState.backPrimary = val; } else if (activeColorSide === 'front') cardState.frontPrimary = val; else cardState.backPrimary = val; }
+      else { if (!cardState.independentColors) { cardState.frontSecondary = val; cardState.backSecondary = val; } else if (activeColorSide === 'front') cardState.frontSecondary = val; else cardState.backSecondary = val; }
       syncColorControlsUI(isLiveInput); renderFrontCard(); renderBackCard(); updatePhotoThumbnail();
       if (document.getElementById('walletModalBackdrop').classList.contains('is-open')) renderWalletPassPreview();
       persistState(true);
@@ -2443,10 +2379,8 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     const pPicker = document.getElementById('primaryColorPicker'), sPicker = document.getElementById('secondaryColorPicker');
     pPicker.addEventListener('input', (e) => applyPickedColor('primary', e.target.value, true)); pPicker.addEventListener('change', (e) => applyPickedColor('primary', e.target.value, false));
     sPicker.addEventListener('input', (e) => applyPickedColor('secondary', e.target.value, true)); sPicker.addEventListener('change', (e) => applyPickedColor('secondary', e.target.value, false));
-
     document.getElementById('patternOpacitySlider').addEventListener('input', (e) => { cardState.patternOpacity = parseInt(e.target.value, 10); document.getElementById('patternOpacityVal').textContent = `${cardState.patternOpacity}%`; renderFrontCard(); renderBackCard(); persistState(true); });
     document.getElementById('autoSignatureContrastToggle').addEventListener('change', (e) => { cardState.signature.autoContrast = e.target.checked; renderBackCard(); persistState(true); });
-
     document.querySelectorAll('#badgeStyleGroup [data-badge-style]').forEach((b) => b.addEventListener('click', () => { cardState.badgeStyle = b.dataset.badgeStyle; syncControlsFromState(); renderBackCard(); persistState(true); }));
     document.getElementById('showBackForBadgesBtn').addEventListener('click', focusFlatBackSide);
     document.querySelectorAll('[data-arrange-preset]').forEach((b) => b.addEventListener('click', () => { focusFlatBackSide(); applyBadgeArrangePreset(b.dataset.arrangePreset); }));
@@ -2505,16 +2439,30 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     if (SHORTENER_API_URL) {
       try {
         const apiBase = SHORTENER_API_URL.replace(/\/+$/, ''), hdClone = JSON.parse(JSON.stringify(stObj || cardState)), apiPayload = { s: encodeShareState(hdClone, 1, 100) };
-        if (hdClone.photoDataUrl && hdClone.photoDataUrl.startsWith('data:image/')) apiPayload.p = await compressDataUrlForShare(hdClone.photoDataUrl, 360, 'image/webp', 0.78, 'image/jpeg');
-        if (hdClone.companyLogoDataUrl && hdClone.companyLogoDataUrl.startsWith('data:image/') && hdClone.showCompanyLogo !== false) apiPayload.l = await compressDataUrlForShare(hdClone.companyLogoDataUrl, 240, 'image/webp', 0.82, 'image/png');
-        const ctrl = new AbortController(), tid = setTimeout(() => ctrl.abort(), 5000);
-        const resp = await fetch(`${apiBase}/s`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(apiPayload), signal: ctrl.signal });
-        clearTimeout(tid);
+        if (hdClone.photoDataUrl && hdClone.photoDataUrl.startsWith('data:image/')) {
+          for (const [dim, q] of [[840, 0.88], [680, 0.85], [540, 0.82], [440, 0.78]]) {
+            const pOut = await compressDataUrlForShare(hdClone.photoDataUrl, dim, 'image/webp', q, 'image/jpeg');
+            if (pOut && (pOut.length <= 145000 || dim === 440)) { apiPayload.p = pOut; break; }
+          }
+        }
+        if (hdClone.companyLogoDataUrl && hdClone.companyLogoDataUrl.startsWith('data:image/') && hdClone.showCompanyLogo !== false) {
+          apiPayload.l = await compressDataUrlForShare(hdClone.companyLogoDataUrl, 480, 'image/webp', 0.92, 'image/png');
+        }
+        const postShort = async (payloadObj) => {
+          const ctrl = new AbortController(), tid = setTimeout(() => ctrl.abort(), 9000);
+          try { return await fetch(`${apiBase}/s`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payloadObj), signal: ctrl.signal }); }
+          finally { clearTimeout(tid); }
+        };
+        let resp = await postShort(apiPayload);
+        if (!resp.ok && apiPayload.p && apiPayload.p.length > 70000) {
+          apiPayload.p = await compressDataUrlForShare(hdClone.photoDataUrl, 420, 'image/webp', 0.78, 'image/jpeg');
+          resp = await postShort(apiPayload);
+        }
         if (resp.ok) {
           const data = await resp.json();
           if (data && data.id) {
             const cleanPath = window.location.pathname.replace(/\/index\.html$/i, '/');
-            const isHostedHttp = window.location.protocol.startsWith('http') && !/localhost|127\.0\.0\.1/i.test(window.location.hostname);
+            const isHostedHttp = window.location.protocol.startsWith('http') && !/localhost|127\.0\.0\.1|appassets\.androidplatform\.net/i.test(window.location.hostname);
             return { shareUrl: isHostedHttp ? `${window.location.origin}${cleanPath}?v=${data.id}` : (data.shortUrl || `${apiBase}/${data.id}`), compressed: data.id, omittedPhoto: false, isShort: true };
           }
         }
@@ -2522,7 +2470,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     }
     const clone = JSON.parse(JSON.stringify(stObj || cardState)), rawPhoto = clone.photoDataUrl || '', rawPhotoSource = clone.photoSourceUrl || '', rawLogo = clone.companyLogoDataUrl || '';
     const query = readOnlyView ? '?view=1' : '', baseOriginPath = (window.location.origin && window.location.origin !== 'null') ? `${window.location.origin}${window.location.pathname}` : window.location.href.split('#')[0].split('?')[0];
-    const basePrefix = `${baseOriginPath}${query}#card=`, MAX_URL_LEN = 1950;
+    const basePrefix = `${baseOriginPath}${query}#card=`, MAX_URL_LEN = 3600;
     if (rawPhoto.startsWith('data:image/')) clone.photoSourceUrl = '';
     const makeUrl = (mComp, pTok, lTok) => `${basePrefix}${mComp}${pTok || lTok ? `~${pTok || ''}` : ''}${lTok ? `~${lTok}` : ''}`;
     let metaComp = LZString.compressToEncodedURIComponent(JSON.stringify(encodeShareState(clone, 1, 100)));
@@ -2532,13 +2480,13 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     }
     let bestLogoTok = '';
     if (rawLogo.startsWith('data:image/') && clone.showCompanyLogo !== false) {
-      const reserve = rawPhoto.startsWith('data:image/') ? 750 : 0;
-      for (const [dim, q] of [[96, 0.65], [64, 0.50], [48, 0.40]]) { const lTok = dataUrlToCompactToken(await compressDataUrlForShare(rawLogo, dim, 'image/webp', q, 'image/jpeg')); if (lTok && makeUrl(metaComp, '', lTok).length <= MAX_URL_LEN - reserve) { bestLogoTok = lTok; break; } }
+      const reserve = rawPhoto.startsWith('data:image/') ? 1400 : 0;
+      for (const [dim, q] of [[180, 0.80], [128, 0.72], [96, 0.65], [64, 0.50]]) { const lTok = dataUrlToCompactToken(await compressDataUrlForShare(rawLogo, dim, 'image/webp', q, 'image/jpeg')); if (lTok && makeUrl(metaComp, '', lTok).length <= MAX_URL_LEN - reserve) { bestLogoTok = lTok; break; } }
     }
     let bestPhotoTok = '', omittedPhoto = false;
     if (rawPhoto.startsWith('data:image/')) {
-      for (const [dim, q] of [[144, 0.54], [120, 0.48], [96, 0.42], [80, 0.36], [64, 0.32], [52, 0.28], [44, 0.26]]) { const pTok = dataUrlToCompactToken(await compressDataUrlForShare(rawPhoto, dim, 'image/webp', q, 'image/jpeg')); if (pTok && makeUrl(metaComp, pTok, bestLogoTok).length <= MAX_URL_LEN) { bestPhotoTok = pTok; break; } }
-      if (!bestPhotoTok && bestLogoTok) { bestLogoTok = ''; for (const [dim, q] of [[80, 0.36], [64, 0.32], [52, 0.28], [44, 0.26]]) { const pTok = dataUrlToCompactToken(await compressDataUrlForShare(rawPhoto, dim, 'image/webp', q, 'image/jpeg')); if (pTok && makeUrl(metaComp, pTok, '').length <= MAX_URL_LEN) { bestPhotoTok = pTok; break; } } }
+      for (const [dim, q] of [[360, 0.80], [280, 0.74], [220, 0.68], [180, 0.62], [144, 0.56], [110, 0.48], [84, 0.40]]) { const pTok = dataUrlToCompactToken(await compressDataUrlForShare(rawPhoto, dim, 'image/webp', q, 'image/jpeg')); if (pTok && makeUrl(metaComp, pTok, bestLogoTok).length <= MAX_URL_LEN) { bestPhotoTok = pTok; break; } }
+      if (!bestPhotoTok && bestLogoTok) { bestLogoTok = ''; for (const [dim, q] of [[200, 0.66], [160, 0.58], [120, 0.50], [84, 0.40]]) { const pTok = dataUrlToCompactToken(await compressDataUrlForShare(rawPhoto, dim, 'image/webp', q, 'image/jpeg')); if (pTok && makeUrl(metaComp, pTok, '').length <= MAX_URL_LEN) { bestPhotoTok = pTok; break; } } }
       if (!bestPhotoTok && /^https?:\/\//i.test(rawPhotoSource)) { clone.photoSourceUrl = rawPhotoSource; const altComp = LZString.compressToEncodedURIComponent(JSON.stringify(encodeShareState(clone, 1, 100))); if (makeUrl(altComp, '', bestLogoTok).length <= MAX_URL_LEN) metaComp = altComp; else omittedPhoto = true; }
       else if (!bestPhotoTok) omittedPhoto = true;
     }
@@ -2556,12 +2504,10 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     if (p && p.startsWith('data:image/')) { const b64 = p.split(',')[1]; if (b64) lines.push(`PHOTO;ENCODING=b;TYPE=${p.includes('png') ? 'PNG' : 'JPEG'}:${b64}`); }
     lines.push('END:VCARD'); return lines.join('\r\n');
   }
-
   async function downloadVcardForCurrent() {
     const vcf = await buildVcardStringForState(cardState), blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a');
     a.download = `${slugify(cardState.fullName)}.vcf`; a.href = url; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); showToast('Saved digital contact (.vcf) card.');
   }
-
   async function downloadWalletPassPng() {
     if (typeof window.html2canvas !== 'function') { showToast('Export library unavailable.'); return; }
     renderWalletPassPreview();
@@ -2958,7 +2904,15 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     const m = bg.match(/url\("(.+)"\)/); if (!m) return '';
     return new Promise((resolve) => {
       const t = new Image();
-      t.onload = () => { const c = document.createElement('canvas'); c.width = w * sf; c.height = h * sf; const ctx = c.getContext('2d'); ctx.scale(sf, sf); const tw = t.naturalWidth || 24, th = t.naturalHeight || 24; for (let x = 0; x < w; x += tw) for (let y = 0; y < h; y += th) ctx.drawImage(t, x, y, tw, th); resolve(c.toDataURL('image/png')); };
+      t.onload = () => {
+        try {
+          const c = document.createElement('canvas'); c.width = w * sf; c.height = h * sf;
+          const ctx = c.getContext('2d'); ctx.scale(sf, sf);
+          const tw = t.naturalWidth || 24, th = t.naturalHeight || 24;
+          for (let x = 0; x < w; x += tw) for (let y = 0; y < h; y += th) ctx.drawImage(t, x, y, tw, th);
+          resolve(c.toDataURL('image/png'));
+        } catch (e) { resolve(''); }
+      };
       t.onerror = () => resolve(''); t.src = m[1];
     });
   }
@@ -3074,7 +3028,56 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
+<script>
+(function () {
+  if (!window.AndroidAppBridge) return;
+  var blobMap = new Map(), origCreate = URL.createObjectURL, origRevoke = URL.revokeObjectURL;
+  URL.createObjectURL = function (obj) { var u = origCreate.call(URL, obj); if (obj instanceof Blob) blobMap.set(u, obj); return u; };
+  URL.revokeObjectURL = function (u) { setTimeout(function () { blobMap.delete(u); origRevoke.call(URL, u); }, 8000); };
+  function sendB64(name, mime, b64) {
+    var m = String(mime || 'application/octet-stream').split(';')[0].trim() || 'application/octet-stream', n = String(name || 'executive-card-file'), CH = 524288;
+    if (b64.length > CH && typeof window.AndroidAppBridge.beginChunkedSave === 'function') {
+      var id = window.AndroidAppBridge.beginChunkedSave(n, m); if (!id) return;
+      for (var i = 0; i < b64.length; i += CH) window.AndroidAppBridge.appendChunk(id, b64.slice(i, i + CH));
+      window.AndroidAppBridge.finishChunkedSave(id);
+    } else window.AndroidAppBridge.saveFile(n, m, b64);
+  }
+  function handleDl(a) {
+    if (!a) return false;
+    var hasDl = a.hasAttribute && (a.hasAttribute('download') || Boolean(a.download)), href = a.getAttribute ? (a.getAttribute('href') || a.href || '') : (a.href || '');
+    if (!hasDl && !href.startsWith('data:') && !href.startsWith('blob:')) return false;
+    var name = a.download || ('executive-card-' + Date.now());
+    if (href.startsWith('data:')) {
+      var idx = href.indexOf(','); if (idx === -1) return true;
+      var meta = href.slice(5, idx), mime = (meta.split(';')[0] || '').trim() || 'application/octet-stream', payload = href.slice(idx + 1);
+      if (meta.indexOf(';base64') !== -1) sendB64(name, mime, payload);
+      else { var bytes = new TextEncoder().encode(decodeURIComponent(payload)), bin = ''; for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]); sendB64(name, mime, btoa(bin)); }
+      return true;
+    }
+    if (href.startsWith('blob:')) {
+      var b0 = blobMap.get(href), readB = function (b) { var r = new FileReader(); r.onloadend = function () { var s = String(r.result || ''), j = s.indexOf(','); if (j !== -1) sendB64(name, (s.slice(5, j).split(';')[0] || '').trim() || b.type, s.slice(j + 1)); }; r.readAsDataURL(b); };
+      if (b0) readB(b0); else fetch(href).then(function (r) { return r.blob(); }).then(readB).catch(function () {});
+      return true;
+    }
+    return false;
+  }
+  var origClick = HTMLAnchorElement.prototype.click, origDispatch = EventTarget.prototype.dispatchEvent;
+  HTMLAnchorElement.prototype.click = function () { if (handleDl(this)) return; return origClick.apply(this, arguments); };
+  EventTarget.prototype.dispatchEvent = function (evt) { if (this instanceof HTMLAnchorElement && evt && evt.type === 'click' && handleDl(this)) return true; return origDispatch.apply(this, arguments); };
+  if (window.AndroidAppBridge.isNfcSupported() && !('NDEFReader' in window)) {
+    window.NDEFReader = function () {};
+    window.NDEFReader.prototype.write = function (msg) {
+      return new Promise(function (resolve, reject) {
+        var url = msg && msg.records && msg.records[0] ? msg.records[0].data : '';
+        if (!window.AndroidAppBridge.isNfcEnabled()) { reject(new Error('Please turn ON NFC in Android Settings.')); return; }
+        window.__onAndroidNfcResult = function (ok, errMsg) { window.__onAndroidNfcResult = null; if (ok) resolve(); else reject(new Error(errMsg || 'NFC write failed')); };
+        window.AndroidAppBridge.startNfcWrite(String(url || ''));
+      });
+    };
+  }
+})();
+</script>
 </body>
 </html>
 
-    
+
