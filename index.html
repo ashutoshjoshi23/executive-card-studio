@@ -278,18 +278,21 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
 .layout-duo .duo-bottom{background-color:var(--card-secondary);color:var(--card-sec-text);padding:11px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
 .layout-duo .duo-bottom .card-meta-item{color:var(--card-sec-muted)}
 
-.hero-split-wrap{display:grid;grid-template-columns:46% 54%;width:100%;height:100%;min-height:0;overflow:hidden}
+.layout-hero-left .front-inner,.layout-hero-right .front-inner,.layout-hero-banner .front-inner,.layout-spotlight-poster .front-inner{height:100%;min-height:0;overflow:hidden}
+.hero-split-wrap{display:grid;grid-template-columns:46% 54%;grid-template-rows:minmax(0,1fr);width:100%;height:100%;min-height:0;overflow:hidden}
 .hero-split-wrap.is-right{grid-template-columns:54% 46%}
-.hero-photo-col{position:relative;width:100%;height:100%;overflow:hidden;background:var(--card-secondary)}
-.hero-split-wrap.is-left .hero-photo-col{border-right:3px solid var(--card-secondary)}
-.hero-split-wrap.is-right .hero-photo-col{border-left:3px solid var(--card-secondary)}
-.hero-cover-img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-photo-col{position:relative;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;background:var(--card-secondary);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 10px;gap:8px}
+.hero-split-wrap.is-left .hero-photo-col{border-right:3px solid var(--card-divider)}
+.hero-split-wrap.is-right .hero-photo-col{border-left:3px solid var(--card-divider)}
+.hero-square-frame{position:relative;width:var(--hero-sq-size,124px);height:var(--hero-sq-size,124px);flex-shrink:0;overflow:hidden;border-radius:var(--hero-sq-radius,6px);border:2.5px solid rgba(255,255,255,.42);box-shadow:0 10px 24px rgba(2,6,23,.26);background:rgba(255,255,255,.12)}
+.hero-square-img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .hero-float-badge{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;background:rgba(15,23,42,.68);color:#fff;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;backdrop-filter:blur(4px);white-space:nowrap;touch-action:none;user-select:none}
 .hero-float-badge.is-draggable{cursor:grab}
 .hero-float-badge.is-dragging{cursor:grabbing;box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 0 2px #388bfd}
 .hero-info-col{padding:15px 13px 13px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;min-height:0;overflow:hidden}
-.hero-info-top{display:flex;flex-direction:column;gap:5px;min-width:0}
-.hero-info-bottom{display:flex;flex-direction:column;gap:7px;min-width:0;padding-top:7px;border-top:1px solid var(--card-divider)}
+.hero-info-top{display:flex;flex-direction:column;gap:5px;min-width:0;min-height:0}
+.hero-info-bottom{display:flex;flex-direction:column;gap:7px;min-width:0;padding-top:7px;border-top:1px solid var(--card-divider);flex-shrink:0}
 .hero-qr-row{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;min-width:0}
 .hero-info-col .card-name{font-size:var(--hero-name-size,19.5px);line-height:1.14}
 .hero-info-col .card-headline{font-size:var(--hero-head-size,11.4px);line-height:1.28;display:block;-webkit-line-clamp:unset;overflow:visible}
@@ -298,10 +301,16 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
 .hero-info-col .card-meta-text{text-overflow:clip}
 .hero-info-col .hero-info-top .card-brand-pill{font-size:var(--hero-meta-size,9.5px)}
 
-.hero-banner-wrap{display:flex;flex-direction:column;width:100%;height:100%;min-height:0;overflow:hidden}
-.hero-banner-media{position:relative;flex:0 0 47%;width:100%;overflow:hidden;background:var(--card-secondary);border-bottom:3px solid var(--card-secondary)}
-.hero-banner-fade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.18) 0%,transparent 35%,rgba(0,0,0,.35) 100%);pointer-events:none}
-.hero-banner-body{flex:1;padding:12px 18px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:0;overflow:hidden}
+.hero-banner-wrap{display:grid;grid-template-rows:45% 55%;width:100%;height:100%;min-height:0;overflow:hidden}
+.hero-banner-media{position:relative;width:100%;height:100%;min-height:0;overflow:hidden;background:var(--card-secondary);border-bottom:3px solid var(--card-secondary)}
+.hero-banner-fade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.18) 0%,transparent 35%,rgba(0,0,0,.35) 100%);pointer-events:none;z-index:1}
+.hero-banner-body{width:100%;height:100%;padding:11px 16px 13px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-width:0;min-height:0;overflow:hidden}
+.hero-banner-body .dyn-text-col{flex:0 1 auto;min-height:0}
+.hero-banner-body .card-name{font-size:var(--banner-name-size,19.5px);line-height:1.13}
+.hero-banner-body .card-headline{font-size:var(--banner-head-size,11.4px);line-height:1.25;display:block;-webkit-line-clamp:unset;overflow:visible}
+.hero-banner-body .card-meta-item{font-size:var(--banner-meta-size,9.8px);line-height:1.2;align-items:flex-start}
+.hero-banner-body .card-meta-item svg{margin-top:1.5px}
+.hero-banner-body .card-meta-text{text-overflow:clip}
 
 .spotlight-wrap{height:100%;display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .spotlight-band{height:108px;background:linear-gradient(135deg,var(--card-secondary),var(--card-primary));padding:13px 18px;display:flex;justify-content:space-between;align-items:flex-start;flex-shrink:0;color:var(--card-sec-text)}
@@ -315,11 +324,12 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
 .format-square:not(.shape-circle).layout-architectural .front-inner{padding:9px}
 .format-square:not(.shape-circle).layout-architectural .arch-frame{padding:10px 12px;gap:5px}
 .format-square:not(.shape-circle) .card-headline{font-size:10.2px;line-height:1.22;-webkit-line-clamp:2}
-.format-square:not(.shape-circle) .hero-info-col .card-headline{font-size:var(--hero-head-size,9.8px);-webkit-line-clamp:unset}
+.format-square:not(.shape-circle) .hero-info-col .card-headline,.format-square:not(.shape-circle) .hero-banner-body .card-headline{font-size:var(--hero-head-size,var(--banner-head-size,9.8px));-webkit-line-clamp:unset}
 .format-square:not(.shape-circle) .card-meta-list{gap:2px}
 .format-square:not(.shape-circle) .card-meta-list.meta-wide{column-gap:6px;row-gap:2px}
 .format-square:not(.shape-circle) .card-meta-item{font-size:9.1px;line-height:1.16}
 .format-square:not(.shape-circle) .hero-info-col .card-meta-item{font-size:var(--hero-meta-size,9px)}
+.format-square:not(.shape-circle) .hero-banner-body .card-meta-item{font-size:var(--banner-meta-size,9px)}
 .format-square:not(.shape-circle) .front-footer{padding-top:6px;gap:7px}
 .format-square:not(.shape-circle) .split-header-band{height:46px;padding:8px 14px}
 .format-square:not(.shape-circle) .lm-banner{height:42px;padding:8px 14px}
@@ -330,10 +340,10 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
 .format-square:not(.shape-circle).layout-duo .front-inner{grid-template-rows:1fr minmax(70px,auto)}
 .format-square:not(.shape-circle) .card-qr-box{padding:3.5px;border-radius:8px}
 .format-square:not(.shape-circle) .card-qr-img{width:42px;height:42px}
-.format-square:not(.shape-circle) .hero-info-col{padding:11px 11px 10px;gap:4px}
+.format-square:not(.shape-circle) .hero-info-col{padding:10px 11px 9px;gap:4px}
 .format-square:not(.shape-circle) .hero-info-bottom{gap:5px;padding-top:5px}
-.format-square:not(.shape-circle) .hero-banner-media{flex:0 0 43%}
-.format-square:not(.shape-circle) .hero-banner-body{padding:8px 14px 10px;gap:4px}
+.format-square:not(.shape-circle) .hero-banner-wrap{grid-template-rows:40% 60%}
+.format-square:not(.shape-circle) .hero-banner-body{padding:7px 13px 9px;gap:4px}
 .format-square:not(.shape-circle) .spotlight-band{height:64px;padding:9px 14px}
 .format-square:not(.shape-circle) .spotlight-body{padding:0 14px 10px;gap:4px}
 .format-square:not(.shape-circle) .spotlight-avatar-wrap{margin-top:-42px}
@@ -374,18 +384,20 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
 .wide-left-col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:5px}
 .wide-right-col{display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;flex-shrink:0}
 .format-landscape .card-headline{font-size:10px;line-height:1.2;-webkit-line-clamp:2}
-.format-landscape .hero-info-col .card-headline{font-size:var(--hero-head-size,9.6px);-webkit-line-clamp:unset}
+.format-landscape .hero-info-col .card-headline,.format-landscape .hero-banner-body .card-headline{font-size:var(--hero-head-size,var(--banner-head-size,9.6px));-webkit-line-clamp:unset}
 .format-landscape .card-meta-item{font-size:9.2px;line-height:1.18}
 .format-landscape .hero-info-col .card-meta-item{font-size:var(--hero-meta-size,8.8px)}
+.format-landscape .hero-banner-body .card-meta-item{font-size:var(--banner-meta-size,8.8px)}
 .format-landscape .card-qr-box{padding:4px;border-radius:8px}
 .format-landscape .card-qr-img{width:46px;height:46px}
 .format-landscape .hero-split-wrap{grid-template-columns:42% 58%}
 .format-landscape .hero-split-wrap.is-right{grid-template-columns:58% 42%}
-.format-landscape .hero-info-col{padding:11px 14px;gap:4px}
+.format-landscape .hero-info-col{padding:10px 13px;gap:4px}
 .format-landscape .hero-info-bottom{padding-top:5px;gap:4px}
 .format-landscape .hero-qr-row{align-items:flex-end}
-.format-landscape .hero-banner-media{flex:0 0 42%}
-.format-landscape .hero-banner-body{padding:7px 14px 9px;gap:3px}
+.format-landscape .hero-banner-wrap{grid-template-rows:38% 62%}
+.format-landscape .hero-banner-body{padding:6px 14px 8px;gap:3px}
+.format-landscape .hero-banner-body .front-footer{padding-top:5px;gap:6px}
 .format-landscape .spotlight-band{height:48px;padding:8px 16px}
 .format-landscape .spotlight-body{padding:0 16px 9px;gap:3px}
 .format-landscape .spotlight-avatar-wrap{margin-top:-32px}
@@ -803,7 +815,6 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
   </aside>
 </main>
 
-<!-- Mass Card Studio Modal -->
 <div class="modal-backdrop" id="bulkModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="bulkModalTitle">
   <div class="modal-dialog bulk-dialog">
     <div class="modal-header">
@@ -951,7 +962,6 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
   </div>
 </div>
 
-<!-- Wallet & NFC Modal -->
 <div class="modal-backdrop" id="walletModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="walletModalTitle">
   <div class="modal-dialog">
     <div class="modal-header">
@@ -1662,12 +1672,11 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     if (!infoCol) return;
     const nameEl = infoCol.querySelector('.card-name');
     const brandEl = infoCol.querySelector('.hero-info-top .card-brand-pill');
-    const metaTexts = Array.from(infoCol.querySelectorAll('.card-meta-text'));
 
+    const metaTexts = Array.from(infoCol.querySelectorAll('.card-meta-text'));
     let nameSz = spec.format === 'portrait' ? 19.5 : (spec.format === 'square' ? 15.5 : 15);
     let headSz = spec.format === 'portrait' ? 11.4 : (spec.format === 'square' ? 9.8 : 9.6);
     let metaSz = spec.format === 'portrait' ? 10 : (spec.format === 'square' ? 9.0 : 8.8);
-
     const applySizes = () => {
       infoCol.style.setProperty('--hero-name-size', `${nameSz.toFixed(1)}px`);
       infoCol.style.setProperty('--hero-head-size', `${headSz.toFixed(1)}px`);
@@ -1675,103 +1684,109 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     };
     applySizes();
     if (infoCol.clientHeight <= 0 || infoCol.clientWidth <= 0) return;
-
     while (metaSz > 7.2 && metaTexts.some((el) => el.scrollWidth > el.clientWidth + 1)) {
-      metaSz = Math.max(7.2, Math.round((metaSz - 0.3) * 10) / 10);
-      applySizes();
+      metaSz = Math.max(7.2, Math.round((metaSz - 0.3) * 10) / 10); applySizes();
     }
     metaTexts.forEach((el) => {
-      if (el.scrollWidth > el.clientWidth + 1) {
-        el.style.whiteSpace = 'normal';
-        el.style.wordBreak = 'break-word';
-        el.style.overflowWrap = 'anywhere';
-        el.style.textOverflow = 'clip';
-      }
+      if (el.scrollWidth > el.clientWidth + 1) { el.style.whiteSpace = 'normal'; el.style.wordBreak = 'break-word'; el.style.overflowWrap = 'anywhere'; el.style.textOverflow = 'clip'; }
     });
-    if (brandEl && brandEl.scrollWidth > brandEl.clientWidth + 1) {
-      brandEl.style.whiteSpace = 'normal';
-      brandEl.style.lineHeight = '1.2';
-      brandEl.style.textOverflow = 'clip';
-    }
+    if (brandEl && brandEl.scrollWidth > brandEl.clientWidth + 1) { brandEl.style.whiteSpace = 'normal'; brandEl.style.lineHeight = '1.2'; brandEl.style.textOverflow = 'clip'; }
     if (nameEl) {
-      while (nameSz > 11 && nameEl.scrollWidth > nameEl.clientWidth + 1) {
-        nameSz = Math.max(11, Math.round((nameSz - 0.5) * 10) / 10);
-        applySizes();
-      }
+      while (nameSz > 11 && nameEl.scrollWidth > nameEl.clientWidth + 1) { nameSz = Math.max(11, Math.round((nameSz - 0.5) * 10) / 10); applySizes(); }
     }
     let guard = 0;
     while (infoCol.scrollHeight > infoCol.clientHeight + 1 && guard < 28) {
-      guard++;
-      let changed = false;
-      if (nameSz > 11.5) { nameSz = Math.max(11.5, Math.round((nameSz - 0.6) * 10) / 10); changed = true; }
-      if (headSz > 8.0) { headSz = Math.max(8.0, Math.round((headSz - 0.35) * 10) / 10); changed = true; }
-      if (metaSz > 7.0) { metaSz = Math.max(7.0, Math.round((metaSz - 0.25) * 10) / 10); changed = true; }
-      if (!changed) break;
+      guard++; let ch = false;
+      if (nameSz > 11.5) { nameSz = Math.max(11.5, Math.round((nameSz - 0.6) * 10) / 10); ch = true; }
+      if (headSz > 8.0) { headSz = Math.max(8.0, Math.round((headSz - 0.35) * 10) / 10); ch = true; }
+      if (metaSz > 7.0) { metaSz = Math.max(7.0, Math.round((metaSz - 0.25) * 10) / 10); ch = true; }
+      if (!ch) break;
       applySizes();
     }
+  }
+
+  function fitHeroBannerBody(contentLayer, spec) {
+    const body = contentLayer.querySelector('.hero-banner-body');
+    if (!body) return;
+    const nameEl = body.querySelector('.card-name'), metaTexts = Array.from(body.querySelectorAll('.card-meta-text'));
+    const qrImg = body.querySelector('.card-qr-img'), qrBox = body.querySelector('.card-qr-box');
+    let nameSz = spec.format === 'portrait' ? 20 : (spec.format === 'square' ? 16.5 : 15.8);
+    let headSz = spec.format === 'portrait' ? 11.4 : (spec.format === 'square' ? 10 : 9.6);
+    let metaSz = spec.format === 'portrait' ? 10 : (spec.format === 'square' ? 9.0 : 8.8);
+    let qrSz = spec.format === 'portrait' ? 60 : (spec.format === 'square' ? 42 : 44);
+    const applySizes = () => {
+      body.style.setProperty('--banner-name-size', `${nameSz.toFixed(1)}px`);
+      body.style.setProperty('--banner-head-size', `${headSz.toFixed(1)}px`);
+      body.style.setProperty('--banner-meta-size', `${metaSz.toFixed(1)}px`);
+      if (qrImg) { qrImg.style.width = `${qrSz}px`; qrImg.style.height = `${qrSz}px`; }
+    };
+    applySizes();
+    if (body.clientHeight <= 0 || body.clientWidth <= 0) return;
+    while (metaSz > 7.2 && metaTexts.some((el) => el.scrollWidth > el.clientWidth + 1)) {
+      metaSz = Math.max(7.2, Math.round((metaSz - 0.3) * 10) / 10); applySizes();
+    }
+    metaTexts.forEach((el) => {
+      if (el.scrollWidth > el.clientWidth + 1) { el.style.whiteSpace = 'normal'; el.style.wordBreak = 'break-word'; el.style.overflowWrap = 'anywhere'; el.style.textOverflow = 'clip'; }
+    });
+    if (nameEl) {
+      while (nameSz > 11 && nameEl.scrollWidth > nameEl.clientWidth + 1) { nameSz = Math.max(11, Math.round((nameSz - 0.5) * 10) / 10); applySizes(); }
+    }
+    let guard = 0;
+    while (body.scrollHeight > body.clientHeight + 1 && guard < 30) {
+      guard++; let ch = false;
+      if (nameSz > 11.5) { nameSz = Math.max(11.5, Math.round((nameSz - 0.6) * 10) / 10); ch = true; }
+      if (headSz > 7.8) { headSz = Math.max(7.8, Math.round((headSz - 0.35) * 10) / 10); ch = true; }
+      if (metaSz > 7.0) { metaSz = Math.max(7.0, Math.round((metaSz - 0.25) * 10) / 10); ch = true; }
+      if (qrSz > 34) { qrSz = Math.max(34, qrSz - 2); ch = true; }
+      if (!ch) break;
+      applySizes();
+    }
+    if (body.scrollHeight > body.clientHeight + 1) { body.style.paddingTop = '5px'; body.style.paddingBottom = '6px'; body.style.gap = '2px'; if (qrBox) qrBox.style.padding = '3px'; }
   }
 
   function syncHeroBadgeControlsUI() {
     const spec = getShapeSpec(), isNO = cardState.frontMode === 'name-only';
-    const isHero = ['hero-left', 'hero-right', 'hero-banner'].includes(cardState.layout);
-    const box = document.getElementById('heroBadgeControlsBox');
+    const isHero = ['hero-left', 'hero-right', 'hero-banner'].includes(cardState.layout), box = document.getElementById('heroBadgeControlsBox');
     if (!box) return;
     box.style.display = (!isNO && !spec.isCircle && isHero) ? 'flex' : 'none';
-    const chk = document.getElementById('showHeroBadgeToggle');
-    const slidersWrap = document.getElementById('heroBadgeSlidersWrap');
-    const cornersWrap = document.getElementById('heroBadgeCornerPresets');
-    const xs = document.getElementById('heroBadgeXSlider'), ys = document.getElementById('heroBadgeYSlider');
-    const xv = document.getElementById('heroBadgeXVal'), yv = document.getElementById('heroBadgeYVal');
+    const chk = document.getElementById('showHeroBadgeToggle'), sw = document.getElementById('heroBadgeSlidersWrap'), cw = document.getElementById('heroBadgeCornerPresets');
+    const xs = document.getElementById('heroBadgeXSlider'), ys = document.getElementById('heroBadgeYSlider'), xv = document.getElementById('heroBadgeXVal'), yv = document.getElementById('heroBadgeYVal');
     if (chk) chk.checked = Boolean(cardState.showHeroBadge);
-    if (slidersWrap) { slidersWrap.style.opacity = cardState.showHeroBadge ? '1' : '.45'; slidersWrap.style.pointerEvents = cardState.showHeroBadge ? 'auto' : 'none'; }
-    if (cornersWrap) { cornersWrap.style.opacity = cardState.showHeroBadge ? '1' : '.45'; cornersWrap.style.pointerEvents = cardState.showHeroBadge ? 'auto' : 'none'; }
+    if (sw) { sw.style.opacity = cardState.showHeroBadge ? '1' : '.45'; sw.style.pointerEvents = cardState.showHeroBadge ? 'auto' : 'none'; }
+    if (cw) { cw.style.opacity = cardState.showHeroBadge ? '1' : '.45'; cw.style.pointerEvents = cardState.showHeroBadge ? 'auto' : 'none'; }
     const bx = clamp(Number(cardState.heroBadgeX !== undefined ? cardState.heroBadgeX : 0) || 0, 0, 100);
     const by = clamp(Number(cardState.heroBadgeY !== undefined ? cardState.heroBadgeY : 0) || 0, 0, 100);
-    if (xs) xs.value = bx;
-    if (ys) ys.value = by;
-    if (xv) xv.textContent = `${Math.round(bx)}%`;
-    if (yv) yv.textContent = `${Math.round(by)}%`;
+    if (xs) xs.value = bx; if (ys) ys.value = by; if (xv) xv.textContent = `${Math.round(bx)}%`; if (yv) yv.textContent = `${Math.round(by)}%`;
   }
 
   function attachHeroBadgeDrag(badgeEl, containerEl) {
     if (!badgeEl || !containerEl || isRecipientMode) return;
-    badgeEl.classList.add('is-draggable');
-    badgeEl.title = 'Drag to adjust LinkedIn badge position';
+    badgeEl.classList.add('is-draggable'); badgeEl.title = 'Drag to adjust LinkedIn badge position';
     let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0, rect = null;
     badgeEl.addEventListener('click', (e) => e.stopPropagation());
     badgeEl.addEventListener('pointerdown', (e) => {
-      e.stopPropagation(); e.preventDefault();
-      dragging = true; isDraggingBadge = true;
-      badgeEl.classList.add('is-dragging');
-      badgeEl.setPointerCapture(e.pointerId);
-      rect = containerEl.getBoundingClientRect();
-      sx = e.clientX; sy = e.clientY;
+      e.stopPropagation(); e.preventDefault(); dragging = true; isDraggingBadge = true;
+      badgeEl.classList.add('is-dragging'); badgeEl.setPointerCapture(e.pointerId);
+      rect = containerEl.getBoundingClientRect(); sx = e.clientX; sy = e.clientY;
       ox = clamp(Number(cardState.heroBadgeX !== undefined ? cardState.heroBadgeX : 0) || 0, 0, 100);
       oy = clamp(Number(cardState.heroBadgeY !== undefined ? cardState.heroBadgeY : 0) || 0, 0, 100);
     });
     badgeEl.addEventListener('pointermove', (e) => {
       if (!dragging || !rect || !badgeEl.hasPointerCapture(e.pointerId)) return;
-      const dxPct = ((e.clientX - sx) / Math.max(40, rect.width * 0.92)) * 100;
-      const dyPct = ((e.clientY - sy) / Math.max(40, rect.height * 0.92)) * 100;
-      cardState.heroBadgeX = clamp(Math.round(ox + dxPct), 0, 100);
-      cardState.heroBadgeY = clamp(Math.round(oy + dyPct), 0, 100);
-      badgeEl.style.cssText = getHeroBadgePosStyle();
-      syncHeroBadgeControlsUI();
+      cardState.heroBadgeX = clamp(Math.round(ox + ((e.clientX - sx) / Math.max(40, rect.width * 0.92)) * 100), 0, 100);
+      cardState.heroBadgeY = clamp(Math.round(oy + ((e.clientY - sy) / Math.max(40, rect.height * 0.92)) * 100), 0, 100);
+      badgeEl.style.cssText = getHeroBadgePosStyle(); syncHeroBadgeControlsUI();
     });
     const end = (e) => {
-      if (!dragging) return;
-      dragging = false; isDraggingBadge = false;
-      badgeEl.classList.remove('is-dragging');
+      if (!dragging) return; dragging = false; isDraggingBadge = false; badgeEl.classList.remove('is-dragging');
       if (badgeEl.hasPointerCapture(e.pointerId)) badgeEl.releasePointerCapture(e.pointerId);
       persistState(true);
     };
-    badgeEl.addEventListener('pointerup', end);
-    badgeEl.addEventListener('pointercancel', end);
+    badgeEl.addEventListener('pointerup', end); badgeEl.addEventListener('pointercancel', end);
   }
 
   function getDynamicMetrics(spec) {
-    const raw = clamp(Number(cardState.photoSize) || 84, 48, 164);
-    let effAvatar = Math.round(raw * spec.scale);
+    const raw = clamp(Number(cardState.photoSize) || 84, 48, 164); let effAvatar = Math.round(raw * spec.scale);
     const isInline = cardState.photoPlacement === 'inline-left' || cardState.photoPlacement === 'inline-right';
     const isStacked = cardState.photoPlacement === 'left' || cardState.photoPlacement === 'center' || cardState.photoPlacement === 'right';
     if (spec.isCircle) effAvatar = isInline ? Math.min(effAvatar, 68) : Math.min(effAvatar, 76);
@@ -1841,7 +1856,10 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       html = `<div class="circle-front-inner">${logoHtml || `<span class="card-brand-pill">${LINKEDIN_MONO_SVG}<span>LinkedIn</span></span>`}${bodyBlock}<div style="display:flex;flex-direction:column;align-items:center;gap:4px;">${rows.length ? `<div class="circle-meta-stack">${rows.join('')}</div>` : ''}${qrHtml}</div></div>`;
     } else if (cardState.layout === 'hero-left' || cardState.layout === 'hero-right') {
       const isRight = cardState.layout === 'hero-right';
-      const photoCol = `<div class="hero-photo-col">${heroCoverHtml}${getHeroBadgeHtml('Profile')}</div>`;
+      const sqPx = spec.format === 'portrait' ? clamp(Math.round(cardState.photoSize * 1.42), 78, 134) : (spec.format === 'square' ? clamp(Math.round(cardState.photoSize * 1.32), 74, 136) : clamp(Math.round(cardState.photoSize * 1.38), 76, 152));
+      const sqRadius = (cardState.avatarFrame === 'square' || spec.radius === '0px') ? '0px' : '8px';
+      const heroSquareHtml = `<div class="hero-square-frame" style="--hero-sq-size:${sqPx}px;--hero-sq-radius:${sqRadius};border-color:${secTokens.ring};"><img class="card-avatar hero-square-img" src="${avatarSrc}" style="${avatarImgStyle}" alt="${name}" referrerpolicy="no-referrer" /></div>`;
+      const photoCol = `<div class="hero-photo-col">${heroSquareHtml}${getHeroBadgeHtml('Profile')}</div>`;
       const infoBottom = spec.format === 'landscape'
         ? `<div class="hero-info-bottom"><div class="hero-qr-row">${compactMetaHtml}${qrHtml}</div></div>`
         : `<div class="hero-info-bottom">${compactMetaHtml}<div class="hero-qr-row">${logoHtml || '<span class="card-brand-pill" style="opacity:.75;">Scan QR</span>'}${qrHtml}</div></div>`;
@@ -1894,6 +1912,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     }
     contentLayer.innerHTML = html;
     fitHeroInfoColumn(contentLayer, spec);
+    fitHeroBannerBody(contentLayer, spec);
     const heroBadgeEl = contentLayer.querySelector('.hero-float-badge');
     if (heroBadgeEl) attachHeroBadgeDrag(heroBadgeEl, heroBadgeEl.parentElement);
     const avatarEl = contentLayer.querySelector('.card-avatar');
@@ -1904,25 +1923,14 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     if (!backNameEl) return;
     const textLen = String(rawName || '').trim().length;
     let size = spec.format === 'landscape' ? 16 : (spec.isCircle || spec.format === 'square' ? 15.5 : 17);
-    const minSize = spec.format === 'landscape' ? 9.5 : 11;
-    const maxH = spec.format === 'landscape' ? 74 : (spec.isCircle ? 58 : 76);
-
-    if (spec.format === 'landscape') {
-      if (textLen > 34) size = 12;
-      else if (textLen > 24) size = 13.5;
-      else if (textLen > 15) size = 14.5;
-    } else if (textLen > 36) {
-      size = Math.max(minSize, size - 2.5);
-    }
-
+    const minSize = spec.format === 'landscape' ? 9.5 : 11, maxH = spec.format === 'landscape' ? 74 : (spec.isCircle ? 58 : 76);
+    if (spec.format === 'landscape') { if (textLen > 34) size = 12; else if (textLen > 24) size = 13.5; else if (textLen > 15) size = 14.5; }
+    else if (textLen > 36) size = Math.max(minSize, size - 2.5);
     backNameEl.style.fontSize = `${size}px`;
     if (backNameEl.clientWidth <= 0) return;
-
-    backNameEl.style.overflowWrap = 'normal';
-    backNameEl.style.wordBreak = 'normal';
+    backNameEl.style.overflowWrap = 'normal'; backNameEl.style.wordBreak = 'normal';
     while (size > minSize && (backNameEl.scrollWidth > backNameEl.clientWidth + 1 || backNameEl.offsetHeight > maxH)) {
-      size = Math.max(minSize, Math.round((size - 0.5) * 10) / 10);
-      backNameEl.style.fontSize = `${size}px`;
+      size = Math.max(minSize, Math.round((size - 0.5) * 10) / 10); backNameEl.style.fontSize = `${size}px`;
     }
     backNameEl.style.overflowWrap = 'break-word';
   }
@@ -1957,8 +1965,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     cardState.badges.forEach((bState) => {
       if (!bState.enabled) return;
       const def = VECTOR_BADGES.find((b) => b.id === bState.id); if (!def) return;
-      const clamped = clampBadgeCoords(bState.x, bState.y);
-      const el = document.createElement('div'), isPill = cardState.badgeStyle === 'pill';
+      const clamped = clampBadgeCoords(bState.x, bState.y), el = document.createElement('div'), isPill = cardState.badgeStyle === 'pill';
       el.className = `card-badge-item${isPill ? ' is-pill' : ''}${selectedBadgeId === def.id && !isRecipientMode ? ' is-selected' : ''}`;
       el.dataset.badgeId = def.id; el.title = isRecipientMode ? def.name : `${def.name} (Drag to reposition)`;
       el.style.left = `${clamped.x}%`; el.style.top = `${clamped.y}%`;
@@ -1969,8 +1976,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
   }
 
   function renderAll(fromUserEdit) {
-    currentQrDataUrl = generateQrDataUrl();
-    renderFrontCard(); renderBackCard(); updatePhotoThumbnail(); updateLogoThumbnail();
+    currentQrDataUrl = generateQrDataUrl(); renderFrontCard(); renderBackCard(); updatePhotoThumbnail(); updateLogoThumbnail();
     if (document.getElementById('walletModalBackdrop').classList.contains('is-open')) renderWalletPassPreview();
     if (!isBulkRendering) persistState(Boolean(fromUserEdit));
   }
@@ -1995,8 +2001,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     el.addEventListener('pointerdown', (e) => {
       e.stopPropagation(); e.preventDefault(); isDraggingBadge = true; selectedBadgeId = bState.id;
       el.classList.add('is-dragging'); el.setPointerCapture(e.pointerId);
-      rect = document.getElementById('cardBack').getBoundingClientRect();
-      sx = e.clientX; sy = e.clientY; ox = bState.x; oy = bState.y; syncBadgeArrangeInspector();
+      rect = document.getElementById('cardBack').getBoundingClientRect(); sx = e.clientX; sy = e.clientY; ox = bState.x; oy = bState.y; syncBadgeArrangeInspector();
     });
     el.addEventListener('pointermove', (e) => {
       if (!isDraggingBadge || !rect || !el.hasPointerCapture(e.pointerId)) return;
@@ -2183,8 +2188,8 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     const lg = document.getElementById('layoutGrid');
     const wf = {
       'linkedin-mobile': '<div class="layout-wireframe" style="flex-direction:column;padding:0;"><div class="wf-block accent" style="width:100%;height:12px;border-radius:0;"></div><div style="padding:3px 6px;"><div class="wf-block" style="width:14px;height:14px;border-radius:50%;margin-top:-8px;"></div></div></div>',
-      'hero-left': '<div class="layout-wireframe" style="padding:0;"><div class="wf-block accent" style="width:44%;height:100%;border-radius:0;"></div><div style="flex:1;padding:6px;display:flex;flex-direction:column;justify-content:space-between;"><div class="wf-block" style="width:80%;height:6px;"></div><div class="wf-block" style="width:45%;height:10px;align-self:flex-end;"></div></div></div>',
-      'hero-right': '<div class="layout-wireframe" style="padding:0;"><div style="flex:1;padding:6px;display:flex;flex-direction:column;justify-content:space-between;"><div class="wf-block" style="width:80%;height:6px;"></div><div class="wf-block" style="width:45%;height:10px;"></div></div><div class="wf-block accent" style="width:44%;height:100%;border-radius:0;"></div></div>',
+      'hero-left': '<div class="layout-wireframe" style="padding:0;"><div class="wf-block accent" style="width:44%;height:100%;border-radius:0;display:flex;align-items:center;justify-content:center;"><div style="width:14px;height:14px;background:rgba(255,255,255,.75);border-radius:2px;"></div></div><div style="flex:1;padding:6px;display:flex;flex-direction:column;justify-content:space-between;"><div class="wf-block" style="width:80%;height:6px;"></div><div class="wf-block" style="width:45%;height:10px;align-self:flex-end;"></div></div></div>',
+      'hero-right': '<div class="layout-wireframe" style="padding:0;"><div style="flex:1;padding:6px;display:flex;flex-direction:column;justify-content:space-between;"><div class="wf-block" style="width:80%;height:6px;"></div><div class="wf-block" style="width:45%;height:10px;"></div></div><div class="wf-block accent" style="width:44%;height:100%;border-radius:0;display:flex;align-items:center;justify-content:center;"><div style="width:14px;height:14px;background:rgba(255,255,255,.75);border-radius:2px;"></div></div></div>',
       'hero-banner': '<div class="layout-wireframe" style="flex-direction:column;padding:0;"><div class="wf-block accent" style="width:100%;height:20px;border-radius:0;"></div><div style="padding:5px 6px;"><div class="wf-block" style="width:65%;height:5px;"></div></div></div>',
       'spotlight-poster': '<div class="layout-wireframe" style="flex-direction:column;padding:0;align-items:center;"><div class="wf-block accent" style="width:100%;height:14px;border-radius:0;"></div><div class="wf-block" style="width:18px;height:18px;border-radius:50%;margin-top:-9px;border:2px solid #fff;"></div></div>',
       classic: '<div class="layout-wireframe" style="flex-direction:column;align-items:center;justify-content:center;gap:4px;"><div class="wf-block accent" style="width:14px;height:14px;border-radius:50%;"></div><div class="wf-block" style="width:60%;height:5px;"></div></div>',
@@ -2236,8 +2241,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     const backEd = cardState.independentColors && activeColorSide === 'back';
     const pH = backEd ? cardState.backPrimary : cardState.frontPrimary, sH = backEd ? cardState.backSecondary : cardState.frontSecondary;
     if (!skipPickerValues) { document.getElementById('primaryColorPicker').value = pH; document.getElementById('secondaryColorPicker').value = sH; }
-    document.getElementById('primaryHexLabel').textContent = pH.toUpperCase();
-    document.getElementById('secondaryHexLabel').textContent = sH.toUpperCase();
+    document.getElementById('primaryHexLabel').textContent = pH.toUpperCase(); document.getElementById('secondaryHexLabel').textContent = sH.toUpperCase();
     document.querySelectorAll('#paletteGrid [data-palette]').forEach((b) => b.classList.toggle('is-active', b.dataset.palette === cardState.paletteId));
   }
 
@@ -2248,26 +2252,16 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     document.getElementById('fullNameInput').value = cardState.fullName;
     document.getElementById('headlineInput').value = cardState.headline;
     document.getElementById('headlineCounter').textContent = `${cardState.headline.length} / 120`;
-    document.getElementById('companyInput').value = cardState.company;
-    document.getElementById('locationInput').value = cardState.location;
-    document.getElementById('phoneInput').value = cardState.phone;
-    document.getElementById('emailInput').value = cardState.email;
-    document.getElementById('websiteInput').value = cardState.websiteUrl;
-    document.getElementById('showCompanyToggle').checked = cardState.showCompany;
-    document.getElementById('showLocationToggle').checked = cardState.showLocation;
-    document.getElementById('showPhoneToggle').checked = cardState.showPhone;
-    document.getElementById('showEmailToggle').checked = cardState.showEmail;
-    document.getElementById('showWebsiteToggle').checked = cardState.showWebsite;
-    document.getElementById('showCompanyLogoToggle').checked = cardState.showCompanyLogo;
+    document.getElementById('companyInput').value = cardState.company; document.getElementById('locationInput').value = cardState.location;
+    document.getElementById('phoneInput').value = cardState.phone; document.getElementById('emailInput').value = cardState.email; document.getElementById('websiteInput').value = cardState.websiteUrl;
+    document.getElementById('showCompanyToggle').checked = cardState.showCompany; document.getElementById('showLocationToggle').checked = cardState.showLocation;
+    document.getElementById('showPhoneToggle').checked = cardState.showPhone; document.getElementById('showEmailToggle').checked = cardState.showEmail;
+    document.getElementById('showWebsiteToggle').checked = cardState.showWebsite; document.getElementById('showCompanyLogoToggle').checked = cardState.showCompanyLogo;
     document.getElementById('photoUrlInput').value = cardState.photoSourceUrl || (cardState.photoDataUrl.startsWith('http') ? cardState.photoDataUrl : '');
-    document.getElementById('photoZoomSlider').value = cardState.photoZoom;
-    document.getElementById('photoZoomVal').textContent = `${Number(cardState.photoZoom).toFixed(2)}x`;
-    document.getElementById('photoPosXSlider').value = cardState.photoPosX;
-    document.getElementById('photoPosXVal').textContent = `${cardState.photoPosX}%`;
-    document.getElementById('photoPosYSlider').value = cardState.photoPosY;
-    document.getElementById('photoPosYVal').textContent = `${cardState.photoPosY}%`;
-    document.getElementById('photoSizeSlider').value = cardState.photoSize;
-    document.getElementById('photoSizeVal').textContent = `${cardState.photoSize}px`;
+    document.getElementById('photoZoomSlider').value = cardState.photoZoom; document.getElementById('photoZoomVal').textContent = `${Number(cardState.photoZoom).toFixed(2)}x`;
+    document.getElementById('photoPosXSlider').value = cardState.photoPosX; document.getElementById('photoPosXVal').textContent = `${cardState.photoPosX}%`;
+    document.getElementById('photoPosYSlider').value = cardState.photoPosY; document.getElementById('photoPosYVal').textContent = `${cardState.photoPosY}%`;
+    document.getElementById('photoSizeSlider').value = cardState.photoSize; document.getElementById('photoSizeVal').textContent = `${cardState.photoSize}px`;
     document.querySelectorAll('#photoPlacementGroup [data-place]').forEach((b) => b.classList.toggle('is-active', b.dataset.place === cardState.photoPlacement));
     document.querySelectorAll('#avatarFrameGroup [data-frame]').forEach((b) => b.classList.toggle('is-active', b.dataset.frame === cardState.avatarFrame));
 
@@ -2280,12 +2274,9 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     document.querySelectorAll('#nameScaleGroup [data-name-scale]').forEach((b) => b.classList.toggle('is-active', b.dataset.nameScale === cardState.nameScale));
     document.querySelectorAll('#layoutGrid [data-layout]').forEach((b) => b.classList.toggle('is-active', b.dataset.layout === cardState.layout));
     document.querySelectorAll('#fontGrid [data-font]').forEach((b) => b.classList.toggle('is-active', b.dataset.font === cardState.font));
-    syncHeroBadgeControlsUI();
-
-    syncColorControlsUI(false);
+    syncHeroBadgeControlsUI(); syncColorControlsUI(false);
     document.querySelectorAll('#patternGrid [data-pattern]').forEach((b) => b.classList.toggle('is-active', b.dataset.pattern === cardState.pattern));
-    document.getElementById('patternOpacitySlider').value = cardState.patternOpacity;
-    document.getElementById('patternOpacityVal').textContent = `${cardState.patternOpacity}%`;
+    document.getElementById('patternOpacitySlider').value = cardState.patternOpacity; document.getElementById('patternOpacityVal').textContent = `${cardState.patternOpacity}%`;
     document.querySelectorAll('#badgeStyleGroup [data-badge-style]').forEach((b) => b.classList.toggle('is-active', b.dataset.badgeStyle === cardState.badgeStyle));
     document.querySelectorAll('#badgesGrid [data-badge-toggle]').forEach((b) => { const f = cardState.badges.find((x) => x.id === b.dataset.badgeToggle); b.classList.toggle('is-active', Boolean(f && f.enabled)); });
     syncBadgeArrangeInspector(); updateLogoThumbnail();
@@ -2319,14 +2310,12 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       cardState.photoDataUrl = ''; cardState.photoSourceUrl = ''; cardState.companyLogoDataUrl = '';
       cardState.photoZoom = 1; cardState.photoPosX = 50; cardState.photoPosY = 50;
       document.getElementById('fetchStatusBanner').className = 'status-banner';
-      syncControlsFromState(); renderAll(true); document.getElementById('linkedinUrlInput').focus();
-      showToast('Cleared fields for a new profile.');
+      syncControlsFromState(); renderAll(true); document.getElementById('linkedinUrlInput').focus(); showToast('Cleared fields for a new profile.');
     });
 
     document.querySelectorAll('#qrModeGroup [data-qr-mode]').forEach((b) => b.addEventListener('click', () => {
       cardState.qrMode = b.dataset.qrMode; syncControlsFromState(); renderAll(true);
-      const labels = { linkedin: 'QR now opens LinkedIn profile.', vcard: 'QR now triggers Instant Phone Contact save!', custom: 'QR now opens Website / Custom URL.' };
-      showToast(labels[cardState.qrMode]);
+      showToast({ linkedin: 'QR now opens LinkedIn profile.', vcard: 'QR now triggers Instant Phone Contact save!', custom: 'QR now opens Website / Custom URL.' }[cardState.qrMode]);
     }));
 
     document.getElementById('resetDataOnRefreshToggle').addEventListener('change', (e) => {
@@ -2338,11 +2327,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     document.getElementById('photoFileInput').addEventListener('change', async (e) => {
       const file = e.target.files && e.target.files[0]; if (!file) return;
       const dataUrl = await resizeImageFileToDataUrl(file, 1080);
-      if (dataUrl) {
-        cardState.photoDataUrl = dataUrl; cardState.photoSourceUrl = '';
-        cardState.photoZoom = 1; cardState.photoPosX = 50; cardState.photoPosY = 50;
-        syncControlsFromState(); onCropChanged(); showToast('HD profile photo uploaded.');
-      }
+      if (dataUrl) { cardState.photoDataUrl = dataUrl; cardState.photoSourceUrl = ''; cardState.photoZoom = 1; cardState.photoPosX = 50; cardState.photoPosY = 50; syncControlsFromState(); onCropChanged(); showToast('HD profile photo uploaded.'); }
       e.target.value = '';
     });
 
@@ -2354,10 +2339,8 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
         img.onload = () => {
           const s = Math.min(360 / img.width, 360 / img.height, 1), c = document.createElement('canvas');
           c.width = Math.max(1, Math.round(img.width * s)); c.height = Math.max(1, Math.round(img.height * s));
-          const ctx = c.getContext('2d'); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-          ctx.drawImage(img, 0, 0, c.width, c.height);
-          cardState.companyLogoDataUrl = c.toDataURL('image/png'); cardState.showCompanyLogo = true;
-          syncControlsFromState(); renderAll(true); showToast('Company logo added to card.');
+          const ctx = c.getContext('2d'); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(img, 0, 0, c.width, c.height);
+          cardState.companyLogoDataUrl = c.toDataURL('image/png'); cardState.showCompanyLogo = true; syncControlsFromState(); renderAll(true); showToast('Company logo added to card.');
         };
         img.src = ev.target.result;
       };
@@ -2398,8 +2381,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     document.querySelectorAll('#nameScaleGroup [data-name-scale]').forEach((b) => b.addEventListener('click', () => { cardState.nameScale = b.dataset.nameScale; syncControlsFromState(); renderFrontCard(); persistState(true); }));
 
     document.getElementById('showHeroBadgeToggle').addEventListener('change', (e) => {
-      cardState.showHeroBadge = e.target.checked;
-      syncHeroBadgeControlsUI(); focusFlatFrontSide(); renderFrontCard(); persistState(true);
+      cardState.showHeroBadge = e.target.checked; syncHeroBadgeControlsUI(); focusFlatFrontSide(); renderFrontCard(); persistState(true);
     });
     document.querySelectorAll('#heroBadgeCornerPresets [data-hero-corner]').forEach((b) => b.addEventListener('click', () => {
       const c = b.dataset.heroCorner;
@@ -2407,22 +2389,15 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       else if (c === 'tr') { cardState.heroBadgeX = 100; cardState.heroBadgeY = 0; }
       else if (c === 'bl') { cardState.heroBadgeX = 0; cardState.heroBadgeY = 100; }
       else if (c === 'br') { cardState.heroBadgeX = 100; cardState.heroBadgeY = 100; }
-      cardState.showHeroBadge = true;
-      syncHeroBadgeControlsUI(); focusFlatFrontSide(); renderFrontCard(); persistState(true);
+      cardState.showHeroBadge = true; syncHeroBadgeControlsUI(); focusFlatFrontSide(); renderFrontCard(); persistState(true);
     }));
     document.getElementById('heroBadgeXSlider').addEventListener('input', (e) => {
-      cardState.heroBadgeX = clamp(parseInt(e.target.value, 10), 0, 100);
-      document.getElementById('heroBadgeXVal').textContent = `${cardState.heroBadgeX}%`;
-      const el = document.querySelector('#frontContentLayer .hero-float-badge');
-      if (el) el.style.cssText = getHeroBadgePosStyle(); else renderFrontCard();
-      persistState(true);
+      cardState.heroBadgeX = clamp(parseInt(e.target.value, 10), 0, 100); document.getElementById('heroBadgeXVal').textContent = `${cardState.heroBadgeX}%`;
+      const el = document.querySelector('#frontContentLayer .hero-float-badge'); if (el) el.style.cssText = getHeroBadgePosStyle(); else renderFrontCard(); persistState(true);
     });
     document.getElementById('heroBadgeYSlider').addEventListener('input', (e) => {
-      cardState.heroBadgeY = clamp(parseInt(e.target.value, 10), 0, 100);
-      document.getElementById('heroBadgeYVal').textContent = `${cardState.heroBadgeY}%`;
-      const el = document.querySelector('#frontContentLayer .hero-float-badge');
-      if (el) el.style.cssText = getHeroBadgePosStyle(); else renderFrontCard();
-      persistState(true);
+      cardState.heroBadgeY = clamp(parseInt(e.target.value, 10), 0, 100); document.getElementById('heroBadgeYVal').textContent = `${cardState.heroBadgeY}%`;
+      const el = document.querySelector('#frontContentLayer .hero-float-badge'); if (el) el.style.cssText = getHeroBadgePosStyle(); else renderFrontCard(); persistState(true);
     });
 
     document.getElementById('fullNameInput').addEventListener('input', (e) => {
@@ -2449,33 +2424,25 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       syncColorControlsUI(false); renderAll(true);
     });
     document.querySelectorAll('#colorSideSelector [data-color-side]').forEach((b) => b.addEventListener('click', () => {
-      activeColorSide = b.dataset.colorSide;
-      if (activeColorSide === 'back') focusFlatBackSide(); else focusFlatFrontSide();
-      syncColorControlsUI(false);
+      activeColorSide = b.dataset.colorSide; if (activeColorSide === 'back') focusFlatBackSide(); else focusFlatFrontSide(); syncColorControlsUI(false);
     }));
 
     function applyPickedColor(which, hexVal, isLiveInput) {
-      const val = String(hexVal || '#0A66C2').toUpperCase();
-      cardState.paletteId = 'custom';
+      const val = String(hexVal || '#0A66C2').toUpperCase(); cardState.paletteId = 'custom';
       if (which === 'primary') {
         if (!cardState.independentColors) { cardState.frontPrimary = val; cardState.backPrimary = val; }
-        else if (activeColorSide === 'front') cardState.frontPrimary = val;
-        else cardState.backPrimary = val;
+        else if (activeColorSide === 'front') cardState.frontPrimary = val; else cardState.backPrimary = val;
       } else {
         if (!cardState.independentColors) { cardState.frontSecondary = val; cardState.backSecondary = val; }
-        else if (activeColorSide === 'front') cardState.frontSecondary = val;
-        else cardState.backSecondary = val;
+        else if (activeColorSide === 'front') cardState.frontSecondary = val; else cardState.backSecondary = val;
       }
-      syncColorControlsUI(isLiveInput);
-      renderFrontCard(); renderBackCard(); updatePhotoThumbnail();
+      syncColorControlsUI(isLiveInput); renderFrontCard(); renderBackCard(); updatePhotoThumbnail();
       if (document.getElementById('walletModalBackdrop').classList.contains('is-open')) renderWalletPassPreview();
       persistState(true);
     }
     const pPicker = document.getElementById('primaryColorPicker'), sPicker = document.getElementById('secondaryColorPicker');
-    pPicker.addEventListener('input', (e) => applyPickedColor('primary', e.target.value, true));
-    pPicker.addEventListener('change', (e) => applyPickedColor('primary', e.target.value, false));
-    sPicker.addEventListener('input', (e) => applyPickedColor('secondary', e.target.value, true));
-    sPicker.addEventListener('change', (e) => applyPickedColor('secondary', e.target.value, false));
+    pPicker.addEventListener('input', (e) => applyPickedColor('primary', e.target.value, true)); pPicker.addEventListener('change', (e) => applyPickedColor('primary', e.target.value, false));
+    sPicker.addEventListener('input', (e) => applyPickedColor('secondary', e.target.value, true)); sPicker.addEventListener('change', (e) => applyPickedColor('secondary', e.target.value, false));
 
     document.getElementById('patternOpacitySlider').addEventListener('input', (e) => { cardState.patternOpacity = parseInt(e.target.value, 10); document.getElementById('patternOpacityVal').textContent = `${cardState.patternOpacity}%`; renderFrontCard(); renderBackCard(); persistState(true); });
     document.getElementById('autoSignatureContrastToggle').addEventListener('change', (e) => { cardState.signature.autoContrast = e.target.checked; renderBackCard(); persistState(true); });
@@ -2487,14 +2454,12 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     document.getElementById('badgePosXSlider').addEventListener('input', (e) => {
       const b = cardState.badges.find((x) => x.id === selectedBadgeId && x.enabled); if (!b) return;
       const c = clampBadgeCoords(parseInt(e.target.value, 10), b.y); b.x = c.x; b.y = c.y;
-      document.getElementById('badgePosXVal').textContent = `${b.x}%`; document.getElementById('badgePosYVal').textContent = `${b.y}%`;
-      renderBackCard(); persistState(true);
+      document.getElementById('badgePosXVal').textContent = `${b.x}%`; document.getElementById('badgePosYVal').textContent = `${b.y}%`; renderBackCard(); persistState(true);
     });
     document.getElementById('badgePosYSlider').addEventListener('input', (e) => {
       const b = cardState.badges.find((x) => x.id === selectedBadgeId && x.enabled); if (!b) return;
       const c = clampBadgeCoords(b.x, parseInt(e.target.value, 10)); b.x = c.x; b.y = c.y;
-      document.getElementById('badgePosXVal').textContent = `${b.x}%`; document.getElementById('badgePosYVal').textContent = `${b.y}%`;
-      renderBackCard(); persistState(true);
+      document.getElementById('badgePosXVal').textContent = `${b.x}%`; document.getElementById('badgePosYVal').textContent = `${b.y}%`; renderBackCard(); persistState(true);
     });
     window.addEventListener('resize', updateStageScale);
   }
@@ -2530,8 +2495,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     else if (place === 'center') personFlex = 'flex-direction:column;align-items:center;text-align:center;';
     else if (place === 'right') personFlex = 'flex-direction:column;align-items:flex-end;text-align:right;';
 
-    const logoHtml = getCompanyLogoHtml();
-    const metaHtml = metaCells.length ? `<div class="wallet-pass-meta">${metaCells.map((c) => `<div class="wallet-meta-cell"><div class="wallet-meta-label">${c.label}</div><div class="wallet-meta-val">${escapeHtml(c.value)}</div></div>`).join('')}</div>` : '';
+    const logoHtml = getCompanyLogoHtml(), metaHtml = metaCells.length ? `<div class="wallet-pass-meta">${metaCells.map((c) => `<div class="wallet-meta-cell"><div class="wallet-meta-label">${c.label}</div><div class="wallet-meta-val">${escapeHtml(c.value)}</div></div>`).join('')}</div>` : '';
     container.style.backgroundColor = primary; container.style.color = tokens.text;
     container.style.setProperty('--card-secondary', secondary); container.style.setProperty('--card-text', tokens.text); container.style.setProperty('--card-accent-ring', tokens.ring);
     container.innerHTML = `<div class="wallet-pass-head" style="border-bottom-color:${tokens.divider};background:linear-gradient(135deg,${secondary},${primary});"><div class="wallet-pass-brand"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg><span>Google Wallet Pass</span></div>${logoHtml || '<span style="font-size:10px;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.06em;">Business Card</span>'}</div><div class="wallet-pass-body"><div class="wallet-pass-person" style="${personFlex}"><div class="wallet-pass-avatar-frame avatar-${cardState.avatarFrame}" style="width:${walletAvSize}px;height:${walletAvSize}px;"><img class="wallet-pass-avatar" src="${avatarSrc}" style="${avatarImgStyle}" alt="${name}" referrerpolicy="no-referrer" /></div><div style="flex:1;min-width:0;"><div style="font-size:${nameSize};font-weight:700;line-height:1.2;">${name}</div><div style="font-size:11px;color:${tokens.muted};line-height:1.35;margin-top:3px;">${headline}</div></div></div>${metaHtml}<div class="wallet-pass-qr-wrap"><img src="${currentQrDataUrl}" alt="Scannable QR" /><span class="wallet-qr-caption">${handle}</span></div></div>`;
@@ -2540,127 +2504,62 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
   async function buildCompactShareUrlForState(stObj, readOnlyView) {
     if (SHORTENER_API_URL) {
       try {
-        const apiBase = SHORTENER_API_URL.replace(/\/+$/, '');
-        const hdClone = JSON.parse(JSON.stringify(stObj || cardState));
-        const apiPayload = { s: encodeShareState(hdClone, 1, 100) };
-        if (hdClone.photoDataUrl && hdClone.photoDataUrl.startsWith('data:image/')) {
-          apiPayload.p = await compressDataUrlForShare(hdClone.photoDataUrl, 360, 'image/webp', 0.78, 'image/jpeg');
-        }
-        if (hdClone.companyLogoDataUrl && hdClone.companyLogoDataUrl.startsWith('data:image/') && hdClone.showCompanyLogo !== false) {
-          apiPayload.l = await compressDataUrlForShare(hdClone.companyLogoDataUrl, 240, 'image/webp', 0.82, 'image/png');
-        }
+        const apiBase = SHORTENER_API_URL.replace(/\/+$/, ''), hdClone = JSON.parse(JSON.stringify(stObj || cardState)), apiPayload = { s: encodeShareState(hdClone, 1, 100) };
+        if (hdClone.photoDataUrl && hdClone.photoDataUrl.startsWith('data:image/')) apiPayload.p = await compressDataUrlForShare(hdClone.photoDataUrl, 360, 'image/webp', 0.78, 'image/jpeg');
+        if (hdClone.companyLogoDataUrl && hdClone.companyLogoDataUrl.startsWith('data:image/') && hdClone.showCompanyLogo !== false) apiPayload.l = await compressDataUrlForShare(hdClone.companyLogoDataUrl, 240, 'image/webp', 0.82, 'image/png');
         const ctrl = new AbortController(), tid = setTimeout(() => ctrl.abort(), 5000);
-        const resp = await fetch(`${apiBase}/s`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(apiPayload),
-          signal: ctrl.signal
-        });
+        const resp = await fetch(`${apiBase}/s`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(apiPayload), signal: ctrl.signal });
         clearTimeout(tid);
         if (resp.ok) {
           const data = await resp.json();
           if (data && data.id) {
             const cleanPath = window.location.pathname.replace(/\/index\.html$/i, '/');
             const isHostedHttp = window.location.protocol.startsWith('http') && !/localhost|127\.0\.0\.1/i.test(window.location.hostname);
-            const finalShortUrl = isHostedHttp
-              ? `${window.location.origin}${cleanPath}?v=${data.id}`
-              : (data.shortUrl || `${apiBase}/${data.id}`);
-            return { shareUrl: finalShortUrl, compressed: data.id, omittedPhoto: false, isShort: true };
+            return { shareUrl: isHostedHttp ? `${window.location.origin}${cleanPath}?v=${data.id}` : (data.shortUrl || `${apiBase}/${data.id}`), compressed: data.id, omittedPhoto: false, isShort: true };
           }
         }
       } catch (e) {}
     }
-
-    const clone = JSON.parse(JSON.stringify(stObj || cardState));
-    const rawPhoto = clone.photoDataUrl || '';
-    const rawPhotoSource = clone.photoSourceUrl || '';
-    const rawLogo = clone.companyLogoDataUrl || '';
-    const query = readOnlyView ? '?view=1' : '';
-    const baseOriginPath = (window.location.origin && window.location.origin !== 'null')
-      ? `${window.location.origin}${window.location.pathname}`
-      : window.location.href.split('#')[0].split('?')[0];
-    const basePrefix = `${baseOriginPath}${query}#card=`;
-    const MAX_URL_LEN = 1950;
-
+    const clone = JSON.parse(JSON.stringify(stObj || cardState)), rawPhoto = clone.photoDataUrl || '', rawPhotoSource = clone.photoSourceUrl || '', rawLogo = clone.companyLogoDataUrl || '';
+    const query = readOnlyView ? '?view=1' : '', baseOriginPath = (window.location.origin && window.location.origin !== 'null') ? `${window.location.origin}${window.location.pathname}` : window.location.href.split('#')[0].split('?')[0];
+    const basePrefix = `${baseOriginPath}${query}#card=`, MAX_URL_LEN = 1950;
     if (rawPhoto.startsWith('data:image/')) clone.photoSourceUrl = '';
-    const makeUrl = (mComp, pTok, lTok) => {
-      let tail = mComp;
-      if (pTok || lTok) tail += `~${pTok || ''}`;
-      if (lTok) tail += `~${lTok}`;
-      return `${basePrefix}${tail}`;
-    };
-
+    const makeUrl = (mComp, pTok, lTok) => `${basePrefix}${mComp}${pTok || lTok ? `~${pTok || ''}` : ''}${lTok ? `~${lTok}` : ''}`;
     let metaComp = LZString.compressToEncodedURIComponent(JSON.stringify(encodeShareState(clone, 1, 100)));
     if (makeUrl(metaComp, '', '').length > MAX_URL_LEN) {
-      for (const [step, prec] of [[2, 100], [4, 50], [7, 50]]) {
-        metaComp = LZString.compressToEncodedURIComponent(JSON.stringify(encodeShareState(clone, step, prec)));
-        if (makeUrl(metaComp, '', '').length <= MAX_URL_LEN) break;
-      }
-      if (makeUrl(metaComp, '', '').length > MAX_URL_LEN && clone.signature) {
-        clone.signature.strokes = [];
-        metaComp = LZString.compressToEncodedURIComponent(JSON.stringify(encodeShareState(clone, 1, 100)));
-      }
+      for (const [step, prec] of [[2, 100], [4, 50], [7, 50]]) { metaComp = LZString.compressToEncodedURIComponent(JSON.stringify(encodeShareState(clone, step, prec))); if (makeUrl(metaComp, '', '').length <= MAX_URL_LEN) break; }
+      if (makeUrl(metaComp, '', '').length > MAX_URL_LEN && clone.signature) { clone.signature.strokes = []; metaComp = LZString.compressToEncodedURIComponent(JSON.stringify(encodeShareState(clone, 1, 100))); }
     }
-
     let bestLogoTok = '';
     if (rawLogo.startsWith('data:image/') && clone.showCompanyLogo !== false) {
-      const reserveForPhoto = rawPhoto.startsWith('data:image/') ? 750 : 0;
-      for (const [dim, q] of [[96, 0.65], [64, 0.50], [48, 0.40]]) {
-        const lData = await compressDataUrlForShare(rawLogo, dim, 'image/webp', q, 'image/jpeg');
-        const lTok = dataUrlToCompactToken(lData);
-        if (lTok && makeUrl(metaComp, '', lTok).length <= MAX_URL_LEN - reserveForPhoto) { bestLogoTok = lTok; break; }
-      }
+      const reserve = rawPhoto.startsWith('data:image/') ? 750 : 0;
+      for (const [dim, q] of [[96, 0.65], [64, 0.50], [48, 0.40]]) { const lTok = dataUrlToCompactToken(await compressDataUrlForShare(rawLogo, dim, 'image/webp', q, 'image/jpeg')); if (lTok && makeUrl(metaComp, '', lTok).length <= MAX_URL_LEN - reserve) { bestLogoTok = lTok; break; } }
     }
-
     let bestPhotoTok = '', omittedPhoto = false;
     if (rawPhoto.startsWith('data:image/')) {
-      for (const [dim, q] of [[144, 0.54], [120, 0.48], [96, 0.42], [80, 0.36], [64, 0.32], [52, 0.28], [44, 0.26]]) {
-        const pData = await compressDataUrlForShare(rawPhoto, dim, 'image/webp', q, 'image/jpeg');
-        const pTok = dataUrlToCompactToken(pData);
-        if (pTok && makeUrl(metaComp, pTok, bestLogoTok).length <= MAX_URL_LEN) { bestPhotoTok = pTok; break; }
-      }
-      if (!bestPhotoTok && bestLogoTok) {
-        bestLogoTok = '';
-        for (const [dim, q] of [[80, 0.36], [64, 0.32], [52, 0.28], [44, 0.26]]) {
-          const pData = await compressDataUrlForShare(rawPhoto, dim, 'image/webp', q, 'image/jpeg');
-          const pTok = dataUrlToCompactToken(pData);
-          if (pTok && makeUrl(metaComp, pTok, '').length <= MAX_URL_LEN) { bestPhotoTok = pTok; break; }
-        }
-      }
-      if (!bestPhotoTok && /^https?:\/\//i.test(rawPhotoSource)) {
-        clone.photoSourceUrl = rawPhotoSource;
-        const altComp = LZString.compressToEncodedURIComponent(JSON.stringify(encodeShareState(clone, 1, 100)));
-        if (makeUrl(altComp, '', bestLogoTok).length <= MAX_URL_LEN) metaComp = altComp;
-        else omittedPhoto = true;
-      } else if (!bestPhotoTok) {
-        omittedPhoto = true;
-      }
+      for (const [dim, q] of [[144, 0.54], [120, 0.48], [96, 0.42], [80, 0.36], [64, 0.32], [52, 0.28], [44, 0.26]]) { const pTok = dataUrlToCompactToken(await compressDataUrlForShare(rawPhoto, dim, 'image/webp', q, 'image/jpeg')); if (pTok && makeUrl(metaComp, pTok, bestLogoTok).length <= MAX_URL_LEN) { bestPhotoTok = pTok; break; } }
+      if (!bestPhotoTok && bestLogoTok) { bestLogoTok = ''; for (const [dim, q] of [[80, 0.36], [64, 0.32], [52, 0.28], [44, 0.26]]) { const pTok = dataUrlToCompactToken(await compressDataUrlForShare(rawPhoto, dim, 'image/webp', q, 'image/jpeg')); if (pTok && makeUrl(metaComp, pTok, '').length <= MAX_URL_LEN) { bestPhotoTok = pTok; break; } } }
+      if (!bestPhotoTok && /^https?:\/\//i.test(rawPhotoSource)) { clone.photoSourceUrl = rawPhotoSource; const altComp = LZString.compressToEncodedURIComponent(JSON.stringify(encodeShareState(clone, 1, 100))); if (makeUrl(altComp, '', bestLogoTok).length <= MAX_URL_LEN) metaComp = altComp; else omittedPhoto = true; }
+      else if (!bestPhotoTok) omittedPhoto = true;
     }
-
     return { shareUrl: makeUrl(metaComp, bestPhotoTok, bestLogoTok), compressed: metaComp, omittedPhoto, isShort: false };
   }
 
   async function buildVcardStringForState(stObj) {
     const st = stObj || cardState, name = (st.fullName || 'Executive').trim(), parts = name.split(/\s+/);
     const lines = ['BEGIN:VCARD', 'VERSION:3.0', `N:${parts.slice(1).join(' ')};${parts[0] || ''};;;`, `FN:${name}`];
-    if (st.company) lines.push(`ORG:${st.company.trim()}`);
-    if (st.headline) lines.push(`TITLE:${st.headline.trim()}`);
-    if (st.phone) lines.push(`TEL;TYPE=CELL,VOICE:${st.phone.trim()}`);
-    if (st.email) lines.push(`EMAIL;TYPE=PREF,INTERNET:${st.email.trim()}`);
-    if (st.location) lines.push(`ADR;TYPE=WORK:;;${st.location.trim()};;;;`);
-    if (st.websiteUrl) lines.push(`URL:${normalizeUrl(st.websiteUrl)}`);
+    if (st.company) lines.push(`ORG:${st.company.trim()}`); if (st.headline) lines.push(`TITLE:${st.headline.trim()}`);
+    if (st.phone) lines.push(`TEL;TYPE=CELL,VOICE:${st.phone.trim()}`); if (st.email) lines.push(`EMAIL;TYPE=PREF,INTERNET:${st.email.trim()}`);
+    if (st.location) lines.push(`ADR;TYPE=WORK:;;${st.location.trim()};;;;`); if (st.websiteUrl) lines.push(`URL:${normalizeUrl(st.websiteUrl)}`);
     if (st.linkedinUrl) lines.push(`URL;TYPE=LinkedIn:${normalizeUrl(st.linkedinUrl)}`);
     const p = st.photoDataUrl ? await bakeHighResAvatarPng('square', false, 1, 1, st) : getLiveAvatarSrcFor(st);
     if (p && p.startsWith('data:image/')) { const b64 = p.split(',')[1]; if (b64) lines.push(`PHOTO;ENCODING=b;TYPE=${p.includes('png') ? 'PNG' : 'JPEG'}:${b64}`); }
-    lines.push('END:VCARD');
-    return lines.join('\r\n');
+    lines.push('END:VCARD'); return lines.join('\r\n');
   }
 
   async function downloadVcardForCurrent() {
-    const vcf = await buildVcardStringForState(cardState);
-    const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a');
-    a.download = `${slugify(cardState.fullName)}.vcf`; a.href = url; a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000); showToast('Saved digital contact (.vcf) card.');
+    const vcf = await buildVcardStringForState(cardState), blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.download = `${slugify(cardState.fullName)}.vcf`; a.href = url; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); showToast('Saved digital contact (.vcf) card.');
   }
 
   async function downloadWalletPassPng() {
@@ -2669,52 +2568,39 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     const previewEl = document.getElementById('walletPassPreview'), clone = previewEl.cloneNode(true);
     clone.style.position = 'fixed'; clone.style.left = '-9999px'; clone.style.top = '0'; clone.style.width = '340px'; clone.style.borderRadius = '0px'; clone.style.boxShadow = 'none';
     const av = clone.querySelector('.wallet-pass-avatar');
-    if (av) {
-      const clipped = await bakeHighResAvatarPng(cardState.avatarFrame, true, 1, 1, cardState);
-      av.src = clipped || generateMonogramAvatarPng(cardState.fullName, cardState.frontPrimary, cardState.frontSecondary);
-      av.style.transform = 'none'; av.style.objectFit = 'fill';
-    }
+    if (av) { const clipped = await bakeHighResAvatarPng(cardState.avatarFrame, true, 1, 1, cardState); av.src = clipped || generateMonogramAvatarPng(cardState.fullName, cardState.frontPrimary, cardState.frontSecondary); av.style.transform = 'none'; av.style.objectFit = 'fill'; }
     document.body.appendChild(clone);
     try {
       await waitForImagesLoaded(clone);
       const canvas = await window.html2canvas(clone, { scale: 3, useCORS: true, allowTaint: false, backgroundColor: null, width: 340 });
       const out = document.createElement('canvas'); out.width = canvas.width; out.height = canvas.height;
       const ctx = out.getContext('2d'); drawRoundedRectPath(ctx, 0, 0, out.width, out.height, 60); ctx.clip(); ctx.drawImage(canvas, 0, 0);
-      const a = document.createElement('a'); a.download = `${slugify(cardState.fullName)}-google-wallet-pass.png`;
-      a.href = out.toDataURL('image/png'); a.click(); showToast('Downloaded HD Google Wallet Pass PNG.');
+      const a = document.createElement('a'); a.download = `${slugify(cardState.fullName)}-google-wallet-pass.png`; a.href = out.toDataURL('image/png'); a.click(); showToast('Downloaded HD Google Wallet Pass PNG.');
     } catch (e) { showToast('Unable to export Wallet Pass.'); } finally { clone.remove(); }
   }
 
   function setupWalletModal() {
     const backdrop = document.getElementById('walletModalBackdrop');
     document.getElementById('nfcSupportBadge').textContent = ('NDEFReader' in window) ? 'Web NFC Ready' : 'Chrome Android Only';
-
     document.getElementById('openWalletModalBtn').addEventListener('click', () => { renderWalletPassPreview(); backdrop.classList.add('is-open'); });
     document.getElementById('closeWalletModalBtn').addEventListener('click', () => backdrop.classList.remove('is-open'));
     backdrop.addEventListener('click', (e) => { if (e.target === backdrop) backdrop.classList.remove('is-open'); });
     document.getElementById('downloadWalletPassBtn').addEventListener('click', downloadWalletPassPng);
     document.getElementById('downloadVcardBtn').addEventListener('click', downloadVcardForCurrent);
-
     document.getElementById('writeNfcBtn').addEventListener('click', async () => {
       if (!('NDEFReader' in window)) { showToast('Web NFC requires Chrome on Android with NFC turned on.'); return; }
       const btn = document.getElementById('writeNfcBtn'), mode = document.getElementById('nfcTargetSelect').value;
       btn.disabled = true; btn.textContent = 'Hold NFC Card...';
       try {
-        let urlToWrite = '';
-        if (mode === 'share-card') { const built = await buildCompactShareUrlForState(cardState, true); urlToWrite = built.shareUrl; }
-        else urlToWrite = cardState.qrMode === 'custom' && cardState.websiteUrl ? normalizeUrl(cardState.websiteUrl) : normalizeUrl(cardState.linkedinUrl);
-        const ndef = new window.NDEFReader();
-        await ndef.write({ records: [{ recordType: 'url', data: urlToWrite }] });
+        let urlToWrite = mode === 'share-card' ? (await buildCompactShareUrlForState(cardState, true)).shareUrl : (cardState.qrMode === 'custom' && cardState.websiteUrl ? normalizeUrl(cardState.websiteUrl) : normalizeUrl(cardState.linkedinUrl));
+        await new window.NDEFReader().write({ records: [{ recordType: 'url', data: urlToWrite }] });
         showToast('NFC card written successfully!');
-      } catch (err) {
-        showToast(err && err.name === 'NotAllowedError' ? 'NFC permission denied.' : 'Tap cancelled or NFC tag unreachable.');
-      } finally { btn.disabled = false; btn.textContent = 'Write NFC Tag'; }
+      } catch (err) { showToast(err && err.name === 'NotAllowedError' ? 'NFC permission denied.' : 'Tap cancelled or NFC tag unreachable.'); }
+      finally { btn.disabled = false; btn.textContent = 'Write NFC Tag'; }
     });
-
     document.getElementById('copyWalletJsonBtn').addEventListener('click', async () => {
       const textModules = getWalletContactFields().map((c) => ({ id: c.id, header: c.label, body: c.value }));
-      textModules.push({ id: 'linkedin', header: 'Profile URL', body: normalizeUrl(cardState.linkedinUrl) });
-      textModules.push({ id: 'qrMode', header: 'QR Action', body: cardState.qrMode });
+      textModules.push({ id: 'linkedin', header: 'Profile URL', body: normalizeUrl(cardState.linkedinUrl) }, { id: 'qrMode', header: 'QR Action', body: cardState.qrMode });
       const obj = {
         id: `ISSUER_ID.${(cardState.lastSyncedSlug || 'card').replace(/[^a-z0-9_-]/gi, '_')}`,
         classId: 'ISSUER_ID.executive_business_card_v1', genericType: 'GENERIC_TYPE_UNSPECIFIED', hexBackgroundColor: cardState.frontPrimary,
@@ -2728,7 +2614,6 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     });
   }
 
-  /* ==================== MASS / BULK STUDIO ==================== */
   const BULK_MAP_FIELDS = [
     { key: 'fullName', el: 'mapColName', hints: ['full name', 'fullname', 'name', 'employee', 'member', 'person', 'staff'] },
     { key: 'headline', el: 'mapColHeadline', hints: ['headline', 'role', 'title', 'designation', 'position', 'job', 'department'] },
@@ -2740,119 +2625,56 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     { key: 'linkedinUrl', el: 'mapColLinkedin', hints: ['linkedin', 'profile url', 'li url'] },
     { key: 'photoSourceUrl', el: 'mapColPhoto', hints: ['photo', 'image', 'avatar', 'headshot', 'pic', 'picture'] }
   ];
-
   function createBulkRow(data) {
-    return Object.assign({
-      id: bulkNextId++,
-      fullName: '', headline: '', company: '', location: '', phone: '', email: '', websiteUrl: '', linkedinUrl: '',
-      photoDataUrl: '', photoSourceUrl: '', photoZoom: 1, photoPosX: 50, photoPosY: 35
-    }, data || {});
+    return Object.assign({ id: bulkNextId++, fullName: '', headline: '', company: '', location: '', phone: '', email: '', websiteUrl: '', linkedinUrl: '', photoDataUrl: '', photoSourceUrl: '', photoZoom: 1, photoPosX: 50, photoPosY: 35 }, data || {});
   }
-
   function buildRowCardState(row, masterSnapshot) {
-    const inheritCo = document.getElementById('bulkInheritCompanyChk').checked;
-    const base = JSON.parse(JSON.stringify(masterSnapshot || cardState));
-    base.fullName = (row.fullName || 'Executive').slice(0, 54);
-    base.headline = (row.headline || '').slice(0, 120);
-    base.company = (row.company || (inheritCo ? base.company : '')).slice(0, 60);
-    base.location = (row.location || '').slice(0, 60);
-    base.phone = (row.phone || '').slice(0, 32);
-    base.email = (row.email || '').slice(0, 72);
-    base.websiteUrl = (row.websiteUrl || '').slice(0, 90);
-    base.linkedinUrl = row.linkedinUrl ? normalizeUrl(row.linkedinUrl) : '';
-    base.lastSyncedSlug = extractSlugRaw(base.linkedinUrl) || slugify(base.fullName);
-    base.photoDataUrl = sanitizeImageSrc(row.photoDataUrl || '');
-    base.photoSourceUrl = sanitizeImageSrc(row.photoSourceUrl || '');
-    base.photoZoom = Number(row.photoZoom) || 1;
-    base.photoPosX = clamp(Number(row.photoPosX) || 50, 0, 100);
-    base.photoPosY = clamp(Number(row.photoPosY) || 50, 0, 100);
+    const inheritCo = document.getElementById('bulkInheritCompanyChk').checked, base = JSON.parse(JSON.stringify(masterSnapshot || cardState));
+    base.fullName = (row.fullName || 'Executive').slice(0, 54); base.headline = (row.headline || '').slice(0, 120);
+    base.company = (row.company || (inheritCo ? base.company : '')).slice(0, 60); base.location = (row.location || '').slice(0, 60);
+    base.phone = (row.phone || '').slice(0, 32); base.email = (row.email || '').slice(0, 72); base.websiteUrl = (row.websiteUrl || '').slice(0, 90);
+    base.linkedinUrl = row.linkedinUrl ? normalizeUrl(row.linkedinUrl) : ''; base.lastSyncedSlug = extractSlugRaw(base.linkedinUrl) || slugify(base.fullName);
+    base.photoDataUrl = sanitizeImageSrc(row.photoDataUrl || ''); base.photoSourceUrl = sanitizeImageSrc(row.photoSourceUrl || '');
+    base.photoZoom = Number(row.photoZoom) || 1; base.photoPosX = clamp(Number(row.photoPosX) || 50, 0, 100); base.photoPosY = clamp(Number(row.photoPosY) || 50, 0, 100);
     return base;
   }
-
   function normalizeMatchToken(s) { return String(s || '').toLowerCase().replace(/\.[a-z0-9]{2,5}$/i, '').replace(/[^a-z0-9]+/g, ''); }
 
   function renderBulkUI() {
     document.getElementById('bulkCountPill').textContent = `${bulkRows.length} ${bulkRows.length === 1 ? 'Person' : 'People'} Loaded`;
     const tbody = document.getElementById('bulkTableBody'), grid = document.getElementById('bulkPreviewGrid');
     const frameCls = cardState.avatarFrame === 'square' ? 'frame-square' : (cardState.avatarFrame === 'circle' ? '' : 'frame-rounded');
-
     if (!bulkRows.length) {
       tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;padding:24px;color:var(--ui-text-muted);">No records loaded yet. Upload an Excel/CSV/PDF file, download the Sample Excel template, or click <strong>+ Add Person</strong>.</td></tr>';
       grid.innerHTML = '<div style="font-size:12px;color:var(--ui-text-muted);padding:6px 0;">Cards preview will appear here as soon as you add or import people.</div>';
-      closeBulkAdjustDrawer();
-      return;
+      closeBulkAdjustDrawer(); return;
     }
-
     tbody.innerHTML = bulkRows.map((row, idx) => {
-      const avSrc = escapeHtml(getLiveAvatarSrcFor(row)), avStyle = getAvatarImgStyleFor(row);
-      const isActive = row.id === bulkAdjustRowId;
-      return `<tr data-row-id="${row.id}" class="${isActive ? 'is-active-row' : ''}">
-        <td style="font-weight:700;color:var(--ui-text-muted);padding-left:10px;">${idx + 1}</td>
-        <td>
-          <div class="bulk-photo-cell">
-            <div class="bulk-row-thumb ${frameCls}" data-act="adjust" title="Click to crop/adjust photo"><img src="${avSrc}" style="${avStyle}" alt="" referrerpolicy="no-referrer" /></div>
-            <button type="button" class="btn ${isActive ? 'btn-primary' : 'btn-secondary'} btn-xs" data-act="adjust">${row.photoDataUrl ? 'Adjust' : 'Photo'}</button>
-          </div>
-        </td>
-        <td><input class="bulk-cell-input" data-field="fullName" value="${escapeHtml(row.fullName)}" placeholder="Full Name" /></td>
-        <td><input class="bulk-cell-input" data-field="headline" value="${escapeHtml(row.headline)}" placeholder="Role / Headline" /></td>
-        <td><input class="bulk-cell-input" data-field="company" value="${escapeHtml(row.company)}" placeholder="Company" /></td>
-        <td><input class="bulk-cell-input" data-field="location" value="${escapeHtml(row.location)}" placeholder="City" /></td>
-        <td><input class="bulk-cell-input" data-field="phone" value="${escapeHtml(row.phone)}" placeholder="+91..." /></td>
-        <td><input class="bulk-cell-input" data-field="email" value="${escapeHtml(row.email)}" placeholder="Email" /></td>
-        <td><input class="bulk-cell-input" data-field="websiteUrl" value="${escapeHtml(row.websiteUrl)}" placeholder="Website" /></td>
-        <td><input class="bulk-cell-input" data-field="linkedinUrl" value="${escapeHtml(row.linkedinUrl)}" placeholder="LinkedIn" /></td>
-        <td>
-          <div class="bulk-row-actions">
-            <button type="button" class="btn btn-secondary btn-xs" data-act="studio" title="Load into main 3D preview">Studio</button>
-            <button type="button" class="btn btn-danger-ghost btn-xs" data-act="delete" title="Remove row">&times;</button>
-          </div>
-        </td>
-      </tr>`;
+      const avSrc = escapeHtml(getLiveAvatarSrcFor(row)), avStyle = getAvatarImgStyleFor(row), isActive = row.id === bulkAdjustRowId;
+      return `<tr data-row-id="${row.id}" class="${isActive ? 'is-active-row' : ''}"><td style="font-weight:700;color:var(--ui-text-muted);padding-left:10px;">${idx + 1}</td><td><div class="bulk-photo-cell"><div class="bulk-row-thumb ${frameCls}" data-act="adjust" title="Click to crop/adjust photo"><img src="${avSrc}" style="${avStyle}" alt="" referrerpolicy="no-referrer" /></div><button type="button" class="btn ${isActive ? 'btn-primary' : 'btn-secondary'} btn-xs" data-act="adjust">${row.photoDataUrl ? 'Adjust' : 'Photo'}</button></div></td><td><input class="bulk-cell-input" data-field="fullName" value="${escapeHtml(row.fullName)}" placeholder="Full Name" /></td><td><input class="bulk-cell-input" data-field="headline" value="${escapeHtml(row.headline)}" placeholder="Role / Headline" /></td><td><input class="bulk-cell-input" data-field="company" value="${escapeHtml(row.company)}" placeholder="Company" /></td><td><input class="bulk-cell-input" data-field="location" value="${escapeHtml(row.location)}" placeholder="City" /></td><td><input class="bulk-cell-input" data-field="phone" value="${escapeHtml(row.phone)}" placeholder="+91..." /></td><td><input class="bulk-cell-input" data-field="email" value="${escapeHtml(row.email)}" placeholder="Email" /></td><td><input class="bulk-cell-input" data-field="websiteUrl" value="${escapeHtml(row.websiteUrl)}" placeholder="Website" /></td><td><input class="bulk-cell-input" data-field="linkedinUrl" value="${escapeHtml(row.linkedinUrl)}" placeholder="LinkedIn" /></td><td><div class="bulk-row-actions"><button type="button" class="btn btn-secondary btn-xs" data-act="studio">Studio</button><button type="button" class="btn btn-danger-ghost btn-xs" data-act="delete">&times;</button></div></td></tr>`;
     }).join('');
-
     grid.innerHTML = bulkRows.map((row) => {
       const avSrc = escapeHtml(getLiveAvatarSrcFor(row)), avStyle = getAvatarImgStyleFor(row);
-      return `<div class="bulk-mini-card" style="border-left:4px solid ${cardState.frontPrimary};">
-        <div class="bulk-row-thumb ${frameCls}" onclick="window.__bulkAdjust(${row.id})" title="Adjust Photo"><img src="${avSrc}" style="${avStyle}" alt="" referrerpolicy="no-referrer" /></div>
-        <div class="bulk-mini-card-info">
-          <div class="bulk-mini-name">${escapeHtml(row.fullName || 'Unnamed')}</div>
-          <div class="bulk-mini-role">${escapeHtml(row.headline || row.company || row.email || 'Ready to generate')}</div>
-        </div>
-        <button type="button" class="btn btn-ghost btn-xs" onclick="window.__bulkLoadStudio(${row.id})">3D</button>
-      </div>`;
+      return `<div class="bulk-mini-card" style="border-left:4px solid ${cardState.frontPrimary};"><div class="bulk-row-thumb ${frameCls}" onclick="window.__bulkAdjust(${row.id})" title="Adjust Photo"><img src="${avSrc}" style="${avStyle}" alt="" referrerpolicy="no-referrer" /></div><div class="bulk-mini-card-info"><div class="bulk-mini-name">${escapeHtml(row.fullName || 'Unnamed')}</div><div class="bulk-mini-role">${escapeHtml(row.headline || row.company || row.email || 'Ready to generate')}</div></div><button type="button" class="btn btn-ghost btn-xs" onclick="window.__bulkLoadStudio(${row.id})">3D</button></div>`;
     }).join('');
-
-    if (bulkAdjustRowId && !bulkRows.some((r) => r.id === bulkAdjustRowId)) closeBulkAdjustDrawer();
-    else if (bulkAdjustRowId) refreshBulkAdjustDrawer();
+    if (bulkAdjustRowId && !bulkRows.some((r) => r.id === bulkAdjustRowId)) closeBulkAdjustDrawer(); else if (bulkAdjustRowId) refreshBulkAdjustDrawer();
   }
 
   function refreshBulkAdjustDrawer() {
-    const row = bulkRows.find((r) => r.id === bulkAdjustRowId);
-    if (!row) { closeBulkAdjustDrawer(); return; }
+    const row = bulkRows.find((r) => r.id === bulkAdjustRowId); if (!row) { closeBulkAdjustDrawer(); return; }
     const drawer = document.getElementById('bulkAdjustDrawer'), vp = document.getElementById('bulkCropViewport'), img = document.getElementById('bulkCropImg');
     drawer.classList.add('is-open');
     vp.className = `bulk-crop-viewport ${cardState.avatarFrame === 'square' ? 'is-square' : (cardState.avatarFrame === 'circle' ? 'is-circle' : 'is-rounded')}`;
     img.src = getLiveAvatarSrcFor(row); img.style.cssText = getAvatarImgStyleFor(row);
     const idx = bulkRows.findIndex((r) => r.id === row.id);
     document.getElementById('bulkAdjustPersonName').textContent = `#${idx + 1} ${row.fullName || 'Unnamed Person'} — Photo Crop & Framing`;
-    document.getElementById('bulkZoomSlider').value = row.photoZoom;
-    document.getElementById('bulkZoomVal').textContent = `${Number(row.photoZoom).toFixed(2)}x`;
-    document.getElementById('bulkPosXSlider').value = row.photoPosX;
-    document.getElementById('bulkPosXVal').textContent = `${Math.round(row.photoPosX)}%`;
-    document.getElementById('bulkPosYSlider').value = row.photoPosY;
-    document.getElementById('bulkPosYVal').textContent = `${Math.round(row.photoPosY)}%`;
-    document.getElementById('bulkAdjustPrevBtn').disabled = idx <= 0;
-    document.getElementById('bulkAdjustNextBtn').disabled = idx >= bulkRows.length - 1;
+    document.getElementById('bulkZoomSlider').value = row.photoZoom; document.getElementById('bulkZoomVal').textContent = `${Number(row.photoZoom).toFixed(2)}x`;
+    document.getElementById('bulkPosXSlider').value = row.photoPosX; document.getElementById('bulkPosXVal').textContent = `${Math.round(row.photoPosX)}%`;
+    document.getElementById('bulkPosYSlider').value = row.photoPosY; document.getElementById('bulkPosYVal').textContent = `${Math.round(row.photoPosY)}%`;
+    document.getElementById('bulkAdjustPrevBtn').disabled = idx <= 0; document.getElementById('bulkAdjustNextBtn').disabled = idx >= bulkRows.length - 1;
   }
-
-  function openBulkAdjustDrawer(rowId) {
-    bulkAdjustRowId = rowId;
-    renderBulkUI();
-    document.getElementById('bulkAdjustDrawer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
+  function openBulkAdjustDrawer(rowId) { bulkAdjustRowId = rowId; renderBulkUI(); document.getElementById('bulkAdjustDrawer').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
   function closeBulkAdjustDrawer() { bulkAdjustRowId = null; document.getElementById('bulkAdjustDrawer').classList.remove('is-open'); }
-
   function updateRowThumbInPlace(row) {
     const tr = document.querySelector(`#bulkTableBody tr[data-row-id="${row.id}"] .bulk-row-thumb img`);
     if (tr) { tr.src = getLiveAvatarSrcFor(row); tr.style.cssText = getAvatarImgStyleFor(row); }
@@ -2860,289 +2682,154 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
   }
 
   function populateColumnMappingBar(headers) {
-    const bar = document.getElementById('bulkMappingBar');
-    if (!headers.length) { bar.classList.remove('is-visible'); return; }
+    const bar = document.getElementById('bulkMappingBar'); if (!headers.length) { bar.classList.remove('is-visible'); return; }
     bar.classList.add('is-visible');
     const opts = '<option value="">-- Ignore --</option>' + headers.map((h) => `<option value="${escapeHtml(h)}">${escapeHtml(h)}</option>`).join('');
     BULK_MAP_FIELDS.forEach((f) => {
       const sel = document.getElementById(f.el); sel.innerHTML = opts;
-      const lowerHeaders = headers.map((h) => ({ raw: h, norm: h.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').trim() }));
-      let match = lowerHeaders.find((h) => f.hints.some((hint) => h.norm === hint));
-      if (!match) match = lowerHeaders.find((h) => f.hints.some((hint) => h.norm.includes(hint)));
+      const lh = headers.map((h) => ({ raw: h, norm: h.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').trim() }));
+      let match = lh.find((h) => f.hints.some((hint) => h.norm === hint)) || lh.find((h) => f.hints.some((hint) => h.norm.includes(hint)));
       if (match) sel.value = match.raw;
     });
   }
-
   function applyMappedRowsFromRawObjects() {
     if (!bulkRawObjects.length) return;
-    const map = {};
-    BULK_MAP_FIELDS.forEach((f) => { map[f.key] = document.getElementById(f.el).value; });
+    const map = {}; BULK_MAP_FIELDS.forEach((f) => { map[f.key] = document.getElementById(f.el).value; });
     const parsed = [];
     bulkRawObjects.forEach((obj) => {
       const row = createBulkRow({
-        fullName: map.fullName ? String(obj[map.fullName] || '').trim() : '',
-        headline: map.headline ? String(obj[map.headline] || '').trim() : '',
-        company: map.company ? String(obj[map.company] || '').trim() : '',
-        location: map.location ? String(obj[map.location] || '').trim() : '',
-        phone: map.phone ? String(obj[map.phone] || '').trim() : '',
-        email: map.email ? String(obj[map.email] || '').trim() : '',
-        websiteUrl: map.websiteUrl ? String(obj[map.websiteUrl] || '').trim() : '',
-        linkedinUrl: map.linkedinUrl ? String(obj[map.linkedinUrl] || '').trim() : '',
+        fullName: map.fullName ? String(obj[map.fullName] || '').trim() : '', headline: map.headline ? String(obj[map.headline] || '').trim() : '',
+        company: map.company ? String(obj[map.company] || '').trim() : '', location: map.location ? String(obj[map.location] || '').trim() : '',
+        phone: map.phone ? String(obj[map.phone] || '').trim() : '', email: map.email ? String(obj[map.email] || '').trim() : '',
+        websiteUrl: map.websiteUrl ? String(obj[map.websiteUrl] || '').trim() : '', linkedinUrl: map.linkedinUrl ? String(obj[map.linkedinUrl] || '').trim() : '',
         photoSourceUrl: map.photoSourceUrl ? sanitizeImageSrc(obj[map.photoSourceUrl] || '') : ''
       });
       if (row.photoSourceUrl && row.photoSourceUrl.startsWith('data:image/')) row.photoDataUrl = row.photoSourceUrl;
       if (row.fullName || row.email || row.phone || row.linkedinUrl) parsed.push(row);
     });
-    bulkRows = parsed;
-    renderBulkUI();
-    showBulkBanner('success', `Loaded ${bulkRows.length} people from spreadsheet. Review, upload/adjust photos, and export!`);
+    bulkRows = parsed; renderBulkUI(); showBulkBanner('success', `Loaded ${bulkRows.length} people from spreadsheet. Review, upload/adjust photos, and export!`);
   }
-
   async function parseExcelOrCsvFile(file) {
     if (typeof window.XLSX === 'undefined') { showBulkBanner('error', 'Excel library failed to load.'); return; }
-    const buf = await file.arrayBuffer();
-    const wb = window.XLSX.read(buf, { type: 'array' });
-    const firstSheet = wb.Sheets[wb.SheetNames[0]];
-    const jsonRows = window.XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+    const wb = window.XLSX.read(await file.arrayBuffer(), { type: 'array' }), jsonRows = window.XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
     if (!jsonRows.length) { showBulkBanner('error', 'No rows found in the uploaded sheet.'); return; }
-    bulkRawObjects = jsonRows;
-    bulkRawHeaders = Object.keys(jsonRows[0]);
-    populateColumnMappingBar(bulkRawHeaders);
-    applyMappedRowsFromRawObjects();
+    bulkRawObjects = jsonRows; bulkRawHeaders = Object.keys(jsonRows[0]); populateColumnMappingBar(bulkRawHeaders); applyMappedRowsFromRawObjects();
   }
-
   function extractFieldsFromTextLines(lines) {
-    const joined = lines.join(' | ');
-    const emailM = joined.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+    const joined = lines.join(' | '), emailM = joined.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
     const liM = joined.match(/(?:https?:\/\/)?(?:www\.)?linkedin\.com\/in\/[a-zA-Z0-9_%\-]+/i);
     const phoneM = joined.match(/(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{2,4}\)?[\s.-]?)?\d{3,5}[\s.-]?\d{4,5}/);
     let webM = null;
-    const urlMatches = joined.match(/(?:https?:\/\/)?(?:www\.)?[a-zA-Z0-9-]+\.[a-zA-Z]{2,}(?:\/[^\s|,;]*)?/gi) || [];
-    for (const u of urlMatches) {
+    for (const u of (joined.match(/(?:https?:\/\/)?(?:www\.)?[a-zA-Z0-9-]+\.[a-zA-Z]{2,}(?:\/[^\s|,;]*)?/gi) || [])) {
       if (!u.includes('@') && !/linkedin\.com/i.test(u) && /\.[a-z]{2,}/i.test(u)) { webM = u; break; }
     }
     const cleanPhone = phoneM && phoneM[0].replace(/\D/g, '').length >= 8 ? phoneM[0].trim() : '';
-    let leftovers = lines.map((l) => l
-      .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '')
-      .replace(/(?:https?:\/\/)?(?:www\.)?linkedin\.com\/in\/[a-zA-Z0-9_%\-]+/gi, '')
-      .replace(cleanPhone || '___NO_MATCH___', '')
-      .replace(webM || '___NO_MATCH___', '')
-      .replace(/^[\s\-|,•:]+|[\s\-|,•:]+$/g, '').trim()
-    ).filter((l) => l.length >= 2 && !/^(page\s+\d+|email|phone|mobile|name|role|linkedin)$/i.test(l));
-
+    const leftovers = lines.map((l) => l.replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '').replace(/(?:https?:\/\/)?(?:www\.)?linkedin\.com\/in\/[a-zA-Z0-9_%\-]+/gi, '').replace(cleanPhone || '___NO_MATCH___', '').replace(webM || '___NO_MATCH___', '').replace(/^[\s\-|,•:]+|[\s\-|,•:]+$/g, '').trim()).filter((l) => l.length >= 2 && !/^(page\s+\d+|email|phone|mobile|name|role|linkedin)$/i.test(l));
     let fullName = leftovers[0] || '';
     if (!fullName && liM) fullName = parseNameFromLinkedInSlug(liM[0]);
     if (!fullName && emailM) fullName = emailM[0].split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-    const headline = leftovers[1] || '';
-    const company = leftovers[2] || '';
-    const location = leftovers[3] || '';
     if (!fullName && !emailM && !cleanPhone && !liM) return null;
-    return createBulkRow({ fullName, headline, company, location, phone: cleanPhone, email: emailM ? emailM[0] : '', websiteUrl: webM || '', linkedinUrl: liM ? normalizeUrl(liM[0]) : '' });
+    return createBulkRow({ fullName, headline: leftovers[1] || '', company: leftovers[2] || '', location: leftovers[3] || '', phone: cleanPhone, email: emailM ? emailM[0] : '', websiteUrl: webM || '', linkedinUrl: liM ? normalizeUrl(liM[0]) : '' });
   }
-
   async function parsePdfFile(file) {
     if (!window.pdfjsLib) { showBulkBanner('error', 'PDF reader library failed to load.'); return; }
     showBulkBanner('info', 'Extracting text records from PDF...');
-    const buf = await file.arrayBuffer();
-    const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
-    const allLines = [];
+    const pdf = await window.pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise, allLines = [];
     for (let p = 1; p <= pdf.numPages; p++) {
-      const page = await pdf.getPage(p);
-      const tc = await page.getTextContent();
-      const buckets = [];
-      tc.items.forEach((it) => {
-        const txt = String(it.str || '').trim(); if (!txt) return;
-        const x = it.transform[4], y = it.transform[5];
-        let b = buckets.find((bk) => Math.abs(bk.y - y) < 4.5);
-        if (!b) { b = { y, items: [] }; buckets.push(b); }
-        b.items.push({ x, w: it.width || 0, txt });
-      });
+      const tc = await (await pdf.getPage(p)).getTextContent(), buckets = [];
+      tc.items.forEach((it) => { const txt = String(it.str || '').trim(); if (!txt) return; const x = it.transform[4], y = it.transform[5]; let b = buckets.find((bk) => Math.abs(bk.y - y) < 4.5); if (!b) { b = { y, items: [] }; buckets.push(b); } b.items.push({ x, w: it.width || 0, txt }); });
       buckets.sort((a, b) => b.y - a.y);
-      buckets.forEach((b) => {
-        b.items.sort((a, c) => a.x - c.x);
-        let lineStr = '';
-        for (let i = 0; i < b.items.length; i++) {
-          const cur = b.items[i], prev = b.items[i - 1];
-          if (prev) lineStr += (cur.x - (prev.x + prev.w) > 16) ? '\t' : ' ';
-          lineStr += cur.txt;
-        }
-        allLines.push(lineStr.trim());
-      });
+      buckets.forEach((b) => { b.items.sort((a, c) => a.x - c.x); let s = ''; for (let i = 0; i < b.items.length; i++) { const cur = b.items[i], prev = b.items[i - 1]; if (prev) s += (cur.x - (prev.x + prev.w) > 16) ? '\t' : ' '; s += cur.txt; } allLines.push(s.trim()); });
       allLines.push('');
     }
-
-    const tabLines = allLines.filter((l) => l.includes('\t'));
-    const parsed = [];
+    const tabLines = allLines.filter((l) => l.includes('\t')), parsed = [];
     if (tabLines.length >= 2) {
-      tabLines.forEach((tl, idx) => {
-        const cols = tl.split('\t').map((c) => c.trim()).filter(Boolean);
-        if (idx === 0 && /name|email|phone|title|role/i.test(cols.join(' ')) && !/@/.test(cols.join(' '))) return;
-        const r = extractFieldsFromTextLines(cols);
-        if (r) parsed.push(r);
-      });
+      tabLines.forEach((tl, idx) => { const cols = tl.split('\t').map((c) => c.trim()).filter(Boolean); if (idx === 0 && /name|email|phone|title|role/i.test(cols.join(' ')) && !/@/.test(cols.join(' '))) return; const r = extractFieldsFromTextLines(cols); if (r) parsed.push(r); });
     } else {
       let block = [], hasAnchor = false;
       const flush = () => { if (block.length) { const r = extractFieldsFromTextLines(block); if (r) parsed.push(r); block = []; hasAnchor = false; } };
-      allLines.forEach((line) => {
-        if (!line) { flush(); return; }
-        const lineHasAnchor = /@|linkedin\.com|\d{7,}/i.test(line);
-        if (hasAnchor && !lineHasAnchor && block.length >= 2) flush();
-        block.push(line);
-        if (lineHasAnchor) hasAnchor = true;
-      });
+      allLines.forEach((line) => { if (!line) { flush(); return; } const a = /@|linkedin\.com|\d{7,}/i.test(line); if (hasAnchor && !a && block.length >= 2) flush(); block.push(line); if (a) hasAnchor = true; });
       flush();
     }
-
     document.getElementById('bulkMappingBar').classList.remove('is-visible');
-    if (!parsed.length) {
-      showBulkBanner('error', 'Could not detect structured contact rows in this PDF (might be a scanned image PDF). Try CSV/Excel or add rows manually.');
-      return;
-    }
-    bulkRows = parsed;
-    renderBulkUI();
-    showBulkBanner('info', `Extracted ${bulkRows.length} contacts from PDF. Verify columns in the table below and adjust photos before exporting.`);
+    if (!parsed.length) { showBulkBanner('error', 'Could not detect structured contact rows in this PDF (might be a scanned image PDF). Try CSV/Excel or add rows manually.'); return; }
+    bulkRows = parsed; renderBulkUI(); showBulkBanner('info', `Extracted ${bulkRows.length} contacts from PDF. Verify columns below and adjust photos before exporting.`);
   }
-
   async function handleBulkDataFile(file) {
-    if (!file) return;
-    const ext = (file.name.split('.').pop() || '').toLowerCase();
-    try {
-      if (ext === 'pdf') await parsePdfFile(file);
-      else if (['xlsx', 'xls', 'csv'].includes(ext)) await parseExcelOrCsvFile(file);
-      else showBulkBanner('error', 'Unsupported file format. Upload .xlsx, .xls, .csv, or text .pdf');
-    } catch (err) {
-      showBulkBanner('error', 'Failed to read file. Ensure it is not password-protected or corrupted.');
-    }
+    if (!file) return; const ext = (file.name.split('.').pop() || '').toLowerCase();
+    try { if (ext === 'pdf') await parsePdfFile(file); else if (['xlsx', 'xls', 'csv'].includes(ext)) await parseExcelOrCsvFile(file); else showBulkBanner('error', 'Unsupported file format. Upload .xlsx, .xls, .csv, or text .pdf'); }
+    catch (err) { showBulkBanner('error', 'Failed to read file. Ensure it is not password-protected or corrupted.'); }
   }
 
   async function runBulkSequentialExport(mode) {
     if (!bulkRows.length) { showToast('Add or upload at least 1 person first.'); return; }
     if (mode === 'zip' && typeof window.JSZip === 'undefined') { showToast('ZIP library failed to load.'); return; }
     if (typeof window.html2canvas !== 'function') { showToast('Export library failed to load.'); return; }
-
-    bulkCancelRequested = false;
-    isBulkRendering = true;
-    const masterSnapshot = JSON.parse(JSON.stringify(cardState));
-    const exportScale = parseInt(document.getElementById('bulkExportScaleSelect').value, 10) || 3;
+    bulkCancelRequested = false; isBulkRendering = true;
+    const masterSnapshot = JSON.parse(JSON.stringify(cardState)), exportScale = parseInt(document.getElementById('bulkExportScaleSelect').value, 10) || 3;
     const pWrap = document.getElementById('bulkProgressWrap'), pFill = document.getElementById('bulkProgressFill'), pLabel = document.getElementById('bulkProgressLabel');
     const btns = [document.getElementById('bulkExportZipBtn'), document.getElementById('bulkExportPrintSheetsBtn'), document.getElementById('bulkExportCsvLinksBtn')];
-    btns.forEach((b) => { b.disabled = true; });
-    pWrap.classList.add('is-active');
-
-    const updateProg = (done, total, msg) => {
-      pFill.style.width = `${Math.round((done / Math.max(1, total)) * 100)}%`;
-      pLabel.textContent = `${done}/${total} ${msg || ''}`;
-    };
-
+    btns.forEach((b) => { b.disabled = true; }); pWrap.classList.add('is-active');
+    const updateProg = (done, total, msg) => { pFill.style.width = `${Math.round((done / Math.max(1, total)) * 100)}%`; pLabel.textContent = `${done}/${total} ${msg || ''}`; };
     try {
       if (mode === 'zip') {
-        const zip = new window.JSZip(), cardsDir = zip.folder('cards'), vcardDir = zip.folder('vcards');
-        const csvLines = ['Full Name,Headline,Company,Location,Phone,Email,Website,LinkedIn,Digital Card Link'];
-
+        const zip = new window.JSZip(), cardsDir = zip.folder('cards'), vcardDir = zip.folder('vcards'), csvLines = ['Full Name,Headline,Company,Location,Phone,Email,Website,LinkedIn,Digital Card Link'];
         for (let i = 0; i < bulkRows.length; i++) {
           if (bulkCancelRequested) break;
-          const row = bulkRows[i];
-          updateProg(i + 1, bulkRows.length, row.fullName || `#${i + 1}`);
-          if (row.photoSourceUrl && !row.photoDataUrl) {
-            row.photoDataUrl = sanitizeImageSrc(await importRemoteImageAsDataUrl(row.photoSourceUrl));
-          }
-          const st = buildRowCardState(row, masterSnapshot);
-          cardState = st;
-          currentQrDataUrl = generateQrDataUrl();
-          renderFrontCard(); renderBackCard();
+          const row = bulkRows[i]; updateProg(i + 1, bulkRows.length, row.fullName || `#${i + 1}`);
+          if (row.photoSourceUrl && !row.photoDataUrl) row.photoDataUrl = sanitizeImageSrc(await importRemoteImageAsDataUrl(row.photoSourceUrl));
+          const st = buildRowCardState(row, masterSnapshot); cardState = st; currentQrDataUrl = generateQrDataUrl(); renderFrontCard(); renderBackCard();
           await new Promise((r) => setTimeout(r, 25));
-
-          const [fc, bc, vcf, built] = await Promise.all([
-            renderFaceToExportCanvas('front', false, exportScale),
-            renderFaceToExportCanvas('back', false, exportScale),
-            buildVcardStringForState(st),
-            buildCompactShareUrlForState(st, true)
-          ]);
-          const fileSlug = `${String(i + 1).padStart(2, '0')}-${slugify(st.fullName)}`;
-          cardsDir.file(`${fileSlug}-front.png`, fc.toDataURL('image/png').split(',')[1], { base64: true });
-          cardsDir.file(`${fileSlug}-back.png`, bc.toDataURL('image/png').split(',')[1], { base64: true });
-          vcardDir.file(`${fileSlug}.vcf`, vcf);
+          const [fc, bc, vcf, built] = await Promise.all([renderFaceToExportCanvas('front', false, exportScale), renderFaceToExportCanvas('back', false, exportScale), buildVcardStringForState(st), buildCompactShareUrlForState(st, true)]);
+          const fs = `${String(i + 1).padStart(2, '0')}-${slugify(st.fullName)}`;
+          cardsDir.file(`${fs}-front.png`, fc.toDataURL('image/png').split(',')[1], { base64: true });
+          cardsDir.file(`${fs}-back.png`, bc.toDataURL('image/png').split(',')[1], { base64: true });
+          vcardDir.file(`${fs}.vcf`, vcf);
           const escCsv = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
           csvLines.push([st.fullName, st.headline, st.company, st.location, st.phone, st.email, st.websiteUrl, st.linkedinUrl, built.shareUrl].map(escCsv).join(','));
         }
         if (!bulkCancelRequested) {
-          zip.file('share-links.csv', csvLines.join('\r\n'));
-          updateProg(bulkRows.length, bulkRows.length, 'Zipping...');
-          const blob = await zip.generateAsync({ type: 'blob' });
-          const url = URL.createObjectURL(blob), a = document.createElement('a');
-          a.download = `${slugify(masterSnapshot.company || 'team')}-business-cards-bundle.zip`;
-          a.href = url; a.click(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+          zip.file('share-links.csv', csvLines.join('\r\n')); updateProg(bulkRows.length, bulkRows.length, 'Zipping...');
+          const url = URL.createObjectURL(await zip.generateAsync({ type: 'blob' })), a = document.createElement('a');
+          a.download = `${slugify(masterSnapshot.company || 'team')}-business-cards-bundle.zip`; a.href = url; a.click(); setTimeout(() => URL.revokeObjectURL(url), 2000);
           showToast(`Exported ${bulkRows.length} complete cards, vCards & links in ZIP!`);
         } else showToast('Bulk ZIP export cancelled.');
       } else if (mode === 'print-sheets') {
-        const zip = new window.JSZip();
-        const spec = getShapeSpec();
-        const cols = spec.format === 'landscape' ? 2 : (spec.format === 'portrait' ? 3 : 2);
-        const rowsPerSheet = 2, perPage = cols * rowsPerSheet;
-        const totalPages = Math.ceil(bulkRows.length / perPage);
-
+        const zip = new window.JSZip(), spec = getShapeSpec(), cols = spec.format === 'landscape' ? 2 : (spec.format === 'portrait' ? 3 : 2), rowsPerSheet = 2, perPage = cols * rowsPerSheet, totalPages = Math.ceil(bulkRows.length / perPage);
         for (let pg = 0; pg < totalPages; pg++) {
           if (bulkCancelRequested) break;
-          const slice = bulkRows.slice(pg * perPage, (pg + 1) * perPage);
-          const frontCanvases = [], backCanvases = [];
+          const slice = bulkRows.slice(pg * perPage, (pg + 1) * perPage), frontCanvases = [], backCanvases = [];
           for (let j = 0; j < slice.length; j++) {
             if (bulkCancelRequested) break;
-            const globalIdx = pg * perPage + j, row = slice[j];
-            updateProg(globalIdx + 1, bulkRows.length, row.fullName || '');
+            const row = slice[j]; updateProg(pg * perPage + j + 1, bulkRows.length, row.fullName || '');
             if (row.photoSourceUrl && !row.photoDataUrl) row.photoDataUrl = sanitizeImageSrc(await importRemoteImageAsDataUrl(row.photoSourceUrl));
-            cardState = buildRowCardState(row, masterSnapshot);
-            currentQrDataUrl = generateQrDataUrl();
-            renderFrontCard(); renderBackCard();
+            cardState = buildRowCardState(row, masterSnapshot); currentQrDataUrl = generateQrDataUrl(); renderFrontCard(); renderBackCard();
             await new Promise((r) => setTimeout(r, 25));
-            frontCanvases.push(await renderFaceToExportCanvas('front', true, exportScale));
-            backCanvases.push(await renderFaceToExportCanvas('back', true, exportScale));
+            frontCanvases.push(await renderFaceToExportCanvas('front', true, exportScale)); backCanvases.push(await renderFaceToExportCanvas('back', true, exportScale));
           }
           if (bulkCancelRequested) break;
-          const cw = frontCanvases[0].width, ch = frontCanvases[0].height, pad = 130, gap = 90;
-          const sw = cols * cw + (cols - 1) * gap + pad * 2, sh = rowsPerSheet * ch + (rowsPerSheet - 1) * gap + pad * 2;
-          const fSheet = document.createElement('canvas'); fSheet.width = sw; fSheet.height = sh;
-          const bSheet = document.createElement('canvas'); bSheet.width = sw; bSheet.height = sh;
-          const fCtx = fSheet.getContext('2d'), bCtx = bSheet.getContext('2d');
-          fCtx.fillStyle = '#FFFFFF'; fCtx.fillRect(0, 0, sw, sh);
-          bCtx.fillStyle = '#FFFFFF'; bCtx.fillRect(0, 0, sw, sh);
-
+          const cw = frontCanvases[0].width, ch = frontCanvases[0].height, pad = 130, gap = 90, sw = cols * cw + (cols - 1) * gap + pad * 2, sh = rowsPerSheet * ch + (rowsPerSheet - 1) * gap + pad * 2;
+          const fSheet = document.createElement('canvas'), bSheet = document.createElement('canvas'); fSheet.width = bSheet.width = sw; fSheet.height = bSheet.height = sh;
+          const fCtx = fSheet.getContext('2d'), bCtx = bSheet.getContext('2d'); fCtx.fillStyle = bCtx.fillStyle = '#FFFFFF'; fCtx.fillRect(0, 0, sw, sh); bCtx.fillRect(0, 0, sw, sh);
           for (let idx = 0; idx < frontCanvases.length; idx++) {
-            const r = Math.floor(idx / cols), c = idx % cols;
-            const fx = pad + c * (cw + gap), fy = pad + r * (ch + gap);
-            fCtx.drawImage(frontCanvases[idx], fx, fy);
-            drawCornerCropMarks(fCtx, fx, fy, cw, ch);
-
-            const mirroredCol = cols - 1 - c;
-            const bx = pad + mirroredCol * (cw + gap), by = fy;
-            bCtx.drawImage(backCanvases[idx], bx, by);
-            drawCornerCropMarks(bCtx, bx, by, cw, ch);
+            const r = Math.floor(idx / cols), c = idx % cols, fx = pad + c * (cw + gap), fy = pad + r * (ch + gap), bx = pad + (cols - 1 - c) * (cw + gap);
+            fCtx.drawImage(frontCanvases[idx], fx, fy); drawCornerCropMarks(fCtx, fx, fy, cw, ch);
+            bCtx.drawImage(backCanvases[idx], bx, fy); drawCornerCropMarks(bCtx, bx, fy, cw, ch);
           }
-          fCtx.fillStyle = '#475569'; fCtx.font = '600 22px Inter, sans-serif'; fCtx.textAlign = 'center';
+          fCtx.fillStyle = bCtx.fillStyle = '#475569'; fCtx.font = bCtx.font = '600 22px Inter, sans-serif'; fCtx.textAlign = bCtx.textAlign = 'center';
           fCtx.fillText(`PRINT SHEET ${pg + 1} — FRONTS (Trim along crop marks)`, sw / 2, 66);
-          bCtx.fillStyle = '#475569'; bCtx.font = '600 22px Inter, sans-serif'; bCtx.textAlign = 'center';
           bCtx.fillText(`PRINT SHEET ${pg + 1} — DUPLEX MIRRORED BACKS (Flip on long edge)`, sw / 2, 66);
-
           zip.file(`sheet-${pg + 1}-front.png`, fSheet.toDataURL('image/png').split(',')[1], { base64: true });
           zip.file(`sheet-${pg + 1}-back-duplex.png`, bSheet.toDataURL('image/png').split(',')[1], { base64: true });
         }
         if (!bulkCancelRequested) {
-          const blob = await zip.generateAsync({ type: 'blob' });
-          const url = URL.createObjectURL(blob), a = document.createElement('a');
-          a.download = `${slugify(masterSnapshot.company || 'team')}-print-press-sheets.zip`;
-          a.href = url; a.click(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+          const url = URL.createObjectURL(await zip.generateAsync({ type: 'blob' })), a = document.createElement('a');
+          a.download = `${slugify(masterSnapshot.company || 'team')}-print-press-sheets.zip`; a.href = url; a.click(); setTimeout(() => URL.revokeObjectURL(url), 2000);
           showToast(`Exported ${totalPages} Front + Duplex Back Print Sheet(s) with crop marks!`);
         } else showToast('Print sheet export cancelled.');
       }
-    } catch (err) {
-      showToast('Bulk export encountered an error.');
-    } finally {
-      cardState = masterSnapshot;
-      isBulkRendering = false;
-      pWrap.classList.remove('is-active');
-      btns.forEach((b) => { b.disabled = false; });
-      syncControlsFromState();
-      renderAll(false);
-    }
+    } catch (err) { showToast('Bulk export encountered an error.'); }
+    finally { cardState = masterSnapshot; isBulkRendering = false; pWrap.classList.remove('is-active'); btns.forEach((b) => { b.disabled = false; }); syncControlsFromState(); renderAll(false); }
   }
 
   function setupBulkStudio() {
@@ -3150,7 +2837,6 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     document.getElementById('openBulkModalBtn').addEventListener('click', () => { renderBulkUI(); backdrop.classList.add('is-open'); });
     document.getElementById('closeBulkModalBtn').addEventListener('click', () => { if (!isBulkRendering) backdrop.classList.remove('is-open'); });
     backdrop.addEventListener('click', (e) => { if (e.target === backdrop && !isBulkRendering) backdrop.classList.remove('is-open'); });
-
     document.getElementById('downloadSampleExcelBtn').addEventListener('click', () => {
       if (typeof window.XLSX === 'undefined') { showToast('Excel library unavailable.'); return; }
       const sample = [
@@ -3159,239 +2845,127 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
         { 'Full Name': 'Ananya Kapoor', 'Headline': 'Product Design Lead', 'Company': cardState.company || 'Meridian Cloud', 'Location': 'New Delhi, India', 'Phone': '+91 98112 77889', 'Email': 'ananya.kapoor@meridiancloud.io', 'Website': 'https://meridiancloud.io', 'LinkedIn URL': 'https://www.linkedin.com/in/ananya-kapoor', 'Photo URL': '' }
       ];
       const ws = window.XLSX.utils.json_to_sheet(sample), wb = window.XLSX.utils.book_new();
-      window.XLSX.utils.book_append_sheet(wb, ws, 'Team');
-      window.XLSX.writeFile(wb, 'team-business-cards-sample.xlsx');
-      showToast('Downloaded Sample Excel template!');
+      window.XLSX.utils.book_append_sheet(wb, ws, 'Team'); window.XLSX.writeFile(wb, 'team-business-cards-sample.xlsx'); showToast('Downloaded Sample Excel template!');
     });
-
     const fileInput = document.getElementById('bulkDataFileInput'), dz = document.getElementById('bulkDropzone');
     fileInput.addEventListener('change', (e) => { if (e.target.files[0]) handleBulkDataFile(e.target.files[0]); e.target.value = ''; });
     dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('is-dragover'); });
     dz.addEventListener('dragleave', () => dz.classList.remove('is-dragover'));
     dz.addEventListener('drop', (e) => { e.preventDefault(); dz.classList.remove('is-dragover'); if (e.dataTransfer.files[0]) handleBulkDataFile(e.dataTransfer.files[0]); });
-
     document.getElementById('applyBulkMappingBtn').addEventListener('click', applyMappedRowsFromRawObjects);
-    document.getElementById('addBulkRowBtn').addEventListener('click', () => {
-      const nr = createBulkRow({ company: cardState.company || '' });
-      bulkRows.push(nr); renderBulkUI(); openBulkAdjustDrawer(nr.id);
-    });
+    document.getElementById('addBulkRowBtn').addEventListener('click', () => { const nr = createBulkRow({ company: cardState.company || '' }); bulkRows.push(nr); renderBulkUI(); openBulkAdjustDrawer(nr.id); });
     document.getElementById('clearBulkRowsBtn').addEventListener('click', () => {
       bulkRows = []; bulkRawObjects = []; bulkRawHeaders = [];
-      document.getElementById('bulkMappingBar').classList.remove('is-visible');
-      document.getElementById('bulkStatusBanner').className = 'status-banner';
-      renderBulkUI();
+      document.getElementById('bulkMappingBar').classList.remove('is-visible'); document.getElementById('bulkStatusBanner').className = 'status-banner'; renderBulkUI();
     });
-
     document.getElementById('bulkMultiPhotoInput').addEventListener('change', async (e) => {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
+      const files = Array.from(e.target.files || []); if (!files.length) return;
       if (!bulkRows.length) {
-        for (const f of files) {
-          const d = await resizeImageFileToDataUrl(f, 960);
-          const cleanName = f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-          bulkRows.push(createBulkRow({ fullName: cleanName, photoDataUrl: d, photoPosY: 32 }));
-        }
+        for (const f of files) { const d = await resizeImageFileToDataUrl(f, 960); bulkRows.push(createBulkRow({ fullName: f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()), photoDataUrl: d, photoPosY: 32 })); }
         renderBulkUI(); showBulkBanner('success', `Created ${files.length} rows from uploaded photos.`); e.target.value = ''; return;
       }
-      let matched = 0, unmatchedFiles = [];
+      let matched = 0, unmatched = [];
       for (const f of files) {
         const token = normalizeMatchToken(f.name);
-        let target = bulkRows.find((r) => {
-          const nTok = normalizeMatchToken(r.fullName);
-          const eTok = normalizeMatchToken((r.email || '').split('@')[0]);
-          const lTok = normalizeMatchToken(extractSlugRaw(r.linkedinUrl));
-          const pTok = (r.phone || '').replace(/\D/g, '');
-          return (nTok && (token.includes(nTok) || nTok.includes(token))) || (eTok && token.includes(eTok)) || (lTok && token.includes(lTok)) || (pTok.length >= 6 && token.includes(pTok.slice(-6)));
+        const target = bulkRows.find((r) => {
+          const n = normalizeMatchToken(r.fullName), em = normalizeMatchToken((r.email || '').split('@')[0]), li = normalizeMatchToken(extractSlugRaw(r.linkedinUrl)), ph = (r.phone || '').replace(/\D/g, '');
+          return (n && (token.includes(n) || n.includes(token))) || (em && token.includes(em)) || (li && token.includes(li)) || (ph.length >= 6 && token.includes(ph.slice(-6)));
         });
         const d = await resizeImageFileToDataUrl(f, 960);
-        if (target && d) { target.photoDataUrl = d; target.photoZoom = 1; target.photoPosX = 50; target.photoPosY = 32; matched++; }
-        else if (d) unmatchedFiles.push({ name: f.name, dataUrl: d });
+        if (target && d) { target.photoDataUrl = d; target.photoZoom = 1; target.photoPosX = 50; target.photoPosY = 32; matched++; } else if (d) unmatched.push(d);
       }
-      if (unmatchedFiles.length) {
-        const emptyRows = bulkRows.filter((r) => !r.photoDataUrl);
-        unmatchedFiles.forEach((uf, idx) => {
-          if (emptyRows[idx]) { emptyRows[idx].photoDataUrl = uf.dataUrl; emptyRows[idx].photoPosY = 32; matched++; }
-        });
-      }
-      renderBulkUI();
-      showBulkBanner('success', `Matched & assigned ${matched} of ${files.length} photos! Click "Adjust" on any person to fine-tune crop/zoom.`);
-      e.target.value = '';
+      if (unmatched.length) { const empty = bulkRows.filter((r) => !r.photoDataUrl); unmatched.forEach((d, idx) => { if (empty[idx]) { empty[idx].photoDataUrl = d; empty[idx].photoPosY = 32; matched++; } }); }
+      renderBulkUI(); showBulkBanner('success', `Matched & assigned ${matched} of ${files.length} photos!`); e.target.value = '';
     });
-
     document.getElementById('bulkFetchRemotePhotosBtn').addEventListener('click', async () => {
-      const targets = bulkRows.filter((r) => r.photoSourceUrl && !r.photoDataUrl);
-      if (!targets.length) { showToast('No pending Photo URLs to fetch.'); return; }
-      showBulkBanner('info', `Fetching ${targets.length} remote photo URL(s)...`);
-      let ok = 0;
-      for (const r of targets) {
-        const d = await importRemoteImageAsDataUrl(r.photoSourceUrl);
-        if (d) { r.photoDataUrl = sanitizeImageSrc(d); r.photoPosY = 32; ok++; }
-      }
-      renderBulkUI();
-      showBulkBanner(ok ? 'success' : 'error', `Imported ${ok} / ${targets.length} remote photos.`);
+      const targets = bulkRows.filter((r) => r.photoSourceUrl && !r.photoDataUrl); if (!targets.length) { showToast('No pending Photo URLs to fetch.'); return; }
+      showBulkBanner('info', `Fetching ${targets.length} remote photo URL(s)...`); let ok = 0;
+      for (const r of targets) { const d = await importRemoteImageAsDataUrl(r.photoSourceUrl); if (d) { r.photoDataUrl = sanitizeImageSrc(d); r.photoPosY = 32; ok++; } }
+      renderBulkUI(); showBulkBanner(ok ? 'success' : 'error', `Imported ${ok} / ${targets.length} remote photos.`);
     });
-
     document.getElementById('bulkSmartPortraitFrameBtn').addEventListener('click', () => {
-      if (!bulkRows.length) return;
-      bulkRows.forEach((r) => { r.photoPosX = 50; r.photoPosY = 30; r.photoZoom = Math.max(Number(r.photoZoom) || 1, 1.05); });
+      if (!bulkRows.length) return; bulkRows.forEach((r) => { r.photoPosX = 50; r.photoPosY = 30; r.photoZoom = Math.max(Number(r.photoZoom) || 1, 1.05); });
       renderBulkUI(); showToast('Applied Smart Headshot Framing across all rows.');
     });
-
     document.getElementById('bulkTableBody').addEventListener('input', (e) => {
       const inp = e.target.closest('.bulk-cell-input'); if (!inp) return;
-      const tr = inp.closest('tr'), row = bulkRows.find((r) => r.id === Number(tr.dataset.rowId));
-      if (!row) return;
+      const row = bulkRows.find((r) => r.id === Number(inp.closest('tr').dataset.rowId)); if (!row) return;
       row[inp.dataset.field] = inp.value;
       const cardEl = document.querySelectorAll('#bulkPreviewGrid .bulk-mini-card')[bulkRows.indexOf(row)];
-      if (cardEl) {
-        cardEl.querySelector('.bulk-mini-name').textContent = row.fullName || 'Unnamed';
-        cardEl.querySelector('.bulk-mini-role').textContent = row.headline || row.company || row.email || 'Ready';
-      }
+      if (cardEl) { cardEl.querySelector('.bulk-mini-name').textContent = row.fullName || 'Unnamed'; cardEl.querySelector('.bulk-mini-role').textContent = row.headline || row.company || row.email || 'Ready'; }
       if (!row.photoDataUrl && inp.dataset.field === 'fullName') updateRowThumbInPlace(row);
     });
-
     document.getElementById('bulkTableBody').addEventListener('click', (e) => {
       const actEl = e.target.closest('[data-act]'); if (!actEl) return;
-      const tr = actEl.closest('tr'), id = Number(tr.dataset.rowId), act = actEl.dataset.act;
-      if (act === 'adjust') openBulkAdjustDrawer(id);
-      else if (act === 'delete') { bulkRows = bulkRows.filter((r) => r.id !== id); renderBulkUI(); }
-      else if (act === 'studio') window.__bulkLoadStudio(id);
+      const id = Number(actEl.closest('tr').dataset.rowId), act = actEl.dataset.act;
+      if (act === 'adjust') openBulkAdjustDrawer(id); else if (act === 'delete') { bulkRows = bulkRows.filter((r) => r.id !== id); renderBulkUI(); } else if (act === 'studio') window.__bulkLoadStudio(id);
     });
-
     window.__bulkAdjust = openBulkAdjustDrawer;
     window.__bulkLoadStudio = (id) => {
       const row = bulkRows.find((r) => r.id === id); if (!row) return;
-      cardState = buildRowCardState(row, cardState);
-      syncControlsFromState(); renderAll(true);
-      backdrop.classList.remove('is-open');
-      showToast(`Loaded "${cardState.fullName}" into 3D Studio.`);
+      cardState = buildRowCardState(row, cardState); syncControlsFromState(); renderAll(true); backdrop.classList.remove('is-open'); showToast(`Loaded "${cardState.fullName}" into 3D Studio.`);
     };
-
-    const vp = document.getElementById('bulkCropViewport');
-    let dragCrop = false, csx = 0, csy = 0, cox = 50, coy = 50;
-    vp.addEventListener('pointerdown', (e) => {
-      const row = bulkRows.find((r) => r.id === bulkAdjustRowId); if (!row) return;
-      dragCrop = true; csx = e.clientX; csy = e.clientY; cox = row.photoPosX; coy = row.photoPosY;
-      vp.setPointerCapture(e.pointerId);
-    });
-    vp.addEventListener('pointermove', (e) => {
-      if (!dragCrop) return;
-      const row = bulkRows.find((r) => r.id === bulkAdjustRowId); if (!row) return;
-      row.photoPosX = clamp(Math.round(cox - (e.clientX - csx) * 0.45), 0, 100);
-      row.photoPosY = clamp(Math.round(coy - (e.clientY - csy) * 0.45), 0, 100);
-      updateRowThumbInPlace(row);
-    });
+    const vp = document.getElementById('bulkCropViewport'); let dragCrop = false, csx = 0, csy = 0, cox = 50, coy = 50;
+    vp.addEventListener('pointerdown', (e) => { const row = bulkRows.find((r) => r.id === bulkAdjustRowId); if (!row) return; dragCrop = true; csx = e.clientX; csy = e.clientY; cox = row.photoPosX; coy = row.photoPosY; vp.setPointerCapture(e.pointerId); });
+    vp.addEventListener('pointermove', (e) => { if (!dragCrop) return; const row = bulkRows.find((r) => r.id === bulkAdjustRowId); if (!row) return; row.photoPosX = clamp(Math.round(cox - (e.clientX - csx) * 0.45), 0, 100); row.photoPosY = clamp(Math.round(coy - (e.clientY - csy) * 0.45), 0, 100); updateRowThumbInPlace(row); });
     const endCrop = (e) => { if (dragCrop) { dragCrop = false; if (vp.hasPointerCapture(e.pointerId)) vp.releasePointerCapture(e.pointerId); } };
     vp.addEventListener('pointerup', endCrop); vp.addEventListener('pointercancel', endCrop);
-
-    document.getElementById('bulkZoomSlider').addEventListener('input', (e) => {
-      const row = bulkRows.find((r) => r.id === bulkAdjustRowId); if (!row) return;
-      row.photoZoom = parseFloat(e.target.value); updateRowThumbInPlace(row);
-    });
-    document.getElementById('bulkPosXSlider').addEventListener('input', (e) => {
-      const row = bulkRows.find((r) => r.id === bulkAdjustRowId); if (!row) return;
-      row.photoPosX = parseInt(e.target.value, 10); updateRowThumbInPlace(row);
-    });
-    document.getElementById('bulkPosYSlider').addEventListener('input', (e) => {
-      const row = bulkRows.find((r) => r.id === bulkAdjustRowId); if (!row) return;
-      row.photoPosY = parseInt(e.target.value, 10); updateRowThumbInPlace(row);
-    });
-
+    document.getElementById('bulkZoomSlider').addEventListener('input', (e) => { const row = bulkRows.find((r) => r.id === bulkAdjustRowId); if (row) { row.photoZoom = parseFloat(e.target.value); updateRowThumbInPlace(row); } });
+    document.getElementById('bulkPosXSlider').addEventListener('input', (e) => { const row = bulkRows.find((r) => r.id === bulkAdjustRowId); if (row) { row.photoPosX = parseInt(e.target.value, 10); updateRowThumbInPlace(row); } });
+    document.getElementById('bulkPosYSlider').addEventListener('input', (e) => { const row = bulkRows.find((r) => r.id === bulkAdjustRowId); if (row) { row.photoPosY = parseInt(e.target.value, 10); updateRowThumbInPlace(row); } });
     document.getElementById('bulkSingleRowPhotoInput').addEventListener('change', async (e) => {
       const f = e.target.files && e.target.files[0], row = bulkRows.find((r) => r.id === bulkAdjustRowId);
-      if (f && row) {
-        const d = await resizeImageFileToDataUrl(f, 960);
-        if (d) { row.photoDataUrl = d; row.photoZoom = 1; row.photoPosX = 50; row.photoPosY = 32; renderBulkUI(); }
-      }
+      if (f && row) { const d = await resizeImageFileToDataUrl(f, 960); if (d) { row.photoDataUrl = d; row.photoZoom = 1; row.photoPosX = 50; row.photoPosY = 32; renderBulkUI(); } }
       e.target.value = '';
     });
-    document.getElementById('bulkRowCenterFaceBtn').addEventListener('click', () => {
-      const row = bulkRows.find((r) => r.id === bulkAdjustRowId); if (!row) return;
-      row.photoPosX = 50; row.photoPosY = 30; row.photoZoom = 1.1; updateRowThumbInPlace(row);
-    });
-    document.getElementById('bulkRowApplyFramingAllBtn').addEventListener('click', () => {
-      const src = bulkRows.find((r) => r.id === bulkAdjustRowId); if (!src) return;
-      bulkRows.forEach((r) => { r.photoZoom = src.photoZoom; r.photoPosX = src.photoPosX; r.photoPosY = src.photoPosY; });
-      renderBulkUI(); showToast('Applied this Zoom & Pan framing to all rows.');
-    });
-    document.getElementById('bulkRowResetPhotoBtn').addEventListener('click', () => {
-      const row = bulkRows.find((r) => r.id === bulkAdjustRowId); if (!row) return;
-      row.photoDataUrl = ''; row.photoSourceUrl = ''; row.photoZoom = 1; row.photoPosX = 50; row.photoPosY = 50; renderBulkUI();
-    });
-    document.getElementById('bulkAdjustPrevBtn').addEventListener('click', () => {
-      const idx = bulkRows.findIndex((r) => r.id === bulkAdjustRowId);
-      if (idx > 0) openBulkAdjustDrawer(bulkRows[idx - 1].id);
-    });
-    document.getElementById('bulkAdjustNextBtn').addEventListener('click', () => {
-      const idx = bulkRows.findIndex((r) => r.id === bulkAdjustRowId);
-      if (idx !== -1 && idx < bulkRows.length - 1) openBulkAdjustDrawer(bulkRows[idx + 1].id);
-    });
+    document.getElementById('bulkRowCenterFaceBtn').addEventListener('click', () => { const row = bulkRows.find((r) => r.id === bulkAdjustRowId); if (row) { row.photoPosX = 50; row.photoPosY = 30; row.photoZoom = 1.1; updateRowThumbInPlace(row); } });
+    document.getElementById('bulkRowApplyFramingAllBtn').addEventListener('click', () => { const src = bulkRows.find((r) => r.id === bulkAdjustRowId); if (!src) return; bulkRows.forEach((r) => { r.photoZoom = src.photoZoom; r.photoPosX = src.photoPosX; r.photoPosY = src.photoPosY; }); renderBulkUI(); showToast('Applied this Zoom & Pan framing to all rows.'); });
+    document.getElementById('bulkRowResetPhotoBtn').addEventListener('click', () => { const row = bulkRows.find((r) => r.id === bulkAdjustRowId); if (row) { row.photoDataUrl = ''; row.photoSourceUrl = ''; row.photoZoom = 1; row.photoPosX = 50; row.photoPosY = 50; renderBulkUI(); } });
+    document.getElementById('bulkAdjustPrevBtn').addEventListener('click', () => { const idx = bulkRows.findIndex((r) => r.id === bulkAdjustRowId); if (idx > 0) openBulkAdjustDrawer(bulkRows[idx - 1].id); });
+    document.getElementById('bulkAdjustNextBtn').addEventListener('click', () => { const idx = bulkRows.findIndex((r) => r.id === bulkAdjustRowId); if (idx !== -1 && idx < bulkRows.length - 1) openBulkAdjustDrawer(bulkRows[idx + 1].id); });
     document.getElementById('bulkAdjustCloseBtn').addEventListener('click', () => { closeBulkAdjustDrawer(); renderBulkUI(); });
-
     document.getElementById('bulkCancelExportBtn').addEventListener('click', () => { bulkCancelRequested = true; });
     document.getElementById('bulkExportZipBtn').addEventListener('click', () => runBulkSequentialExport('zip'));
     document.getElementById('bulkExportPrintSheetsBtn').addEventListener('click', () => runBulkSequentialExport('print-sheets'));
     document.getElementById('bulkExportCsvLinksBtn').addEventListener('click', async () => {
       if (!bulkRows.length) { showToast('No rows to export.'); return; }
-      const escCsv = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
-      const lines = ['Full Name,Headline,Company,Location,Phone,Email,Website,LinkedIn,Digital Card Link'];
-      for (const row of bulkRows) {
-        const st = buildRowCardState(row, cardState), built = await buildCompactShareUrlForState(st, true);
-        lines.push([st.fullName, st.headline, st.company, st.location, st.phone, st.email, st.websiteUrl, st.linkedinUrl, built.shareUrl].map(escCsv).join(','));
-      }
-      const blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a');
-      a.download = `${slugify(cardState.company || 'team')}-share-links.csv`; a.href = url; a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast(`Exported ${bulkRows.length} View-Only digital card links!`);
+      const escCsv = (v) => `"${String(v || '').replace(/"/g, '""')}"`, lines = ['Full Name,Headline,Company,Location,Phone,Email,Website,LinkedIn,Digital Card Link'];
+      for (const row of bulkRows) { const st = buildRowCardState(row, cardState), built = await buildCompactShareUrlForState(st, true); lines.push([st.fullName, st.headline, st.company, st.location, st.phone, st.email, st.websiteUrl, st.linkedinUrl, built.shareUrl].map(escCsv).join(',')); }
+      const url = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8' })), a = document.createElement('a');
+      a.download = `${slugify(cardState.company || 'team')}-share-links.csv`; a.href = url; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); showToast(`Exported ${bulkRows.length} View-Only digital card links!`);
     });
   }
 
   function showToast(msg) {
     const c = document.getElementById('toastContainer'), el = document.createElement('div');
-    el.className = 'toast-msg';
-    el.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>${escapeHtml(msg)}</span>`;
+    el.className = 'toast-msg'; el.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>${escapeHtml(msg)}</span>`;
     c.appendChild(el); setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .2s'; setTimeout(() => el.remove(), 220); }, 2900);
   }
-
   function drawRoundedRectPath(ctx, x, y, w, h, r) {
     ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
   }
-
   function drawCornerCropMarks(ctx, x, y, w, h) {
-    const gap = 14, len = 36;
-    ctx.save(); ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 2.5; ctx.beginPath();
+    const gap = 14, len = 36; ctx.save(); ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 2.5; ctx.beginPath();
     ctx.moveTo(x - gap - len, y); ctx.lineTo(x - gap, y); ctx.moveTo(x, y - gap - len); ctx.lineTo(x, y - gap);
     ctx.moveTo(x + w + gap, y); ctx.lineTo(x + w + gap + len, y); ctx.moveTo(x + w, y - gap - len); ctx.lineTo(x + w, y - gap);
     ctx.moveTo(x - gap - len, y + h); ctx.lineTo(x - gap, y + h); ctx.moveTo(x, y + h + gap); ctx.lineTo(x, y + h + gap + len);
     ctx.moveTo(x + w + gap, y + h); ctx.lineTo(x + w + gap + len, y + h); ctx.moveTo(x + w, y + h + gap); ctx.lineTo(x + w, y + h + gap + len);
     ctx.stroke(); ctx.restore();
   }
-
   async function bakePatternLayerToPng(layer, w, h, sf) {
     const bg = layer.style.backgroundImage; if (!bg || bg === 'none') return '';
     const m = bg.match(/url\("(.+)"\)/); if (!m) return '';
     return new Promise((resolve) => {
       const t = new Image();
-      t.onload = () => {
-        const c = document.createElement('canvas'); c.width = w * sf; c.height = h * sf;
-        const ctx = c.getContext('2d'); ctx.scale(sf, sf);
-        const tw = t.naturalWidth || 24, th = t.naturalHeight || 24;
-        for (let x = 0; x < w; x += tw) for (let y = 0; y < h; y += th) ctx.drawImage(t, x, y, tw, th);
-        resolve(c.toDataURL('image/png'));
-      };
+      t.onload = () => { const c = document.createElement('canvas'); c.width = w * sf; c.height = h * sf; const ctx = c.getContext('2d'); ctx.scale(sf, sf); const tw = t.naturalWidth || 24, th = t.naturalHeight || 24; for (let x = 0; x < w; x += tw) for (let y = 0; y < h; y += th) ctx.drawImage(t, x, y, tw, th); resolve(c.toDataURL('image/png')); };
       t.onerror = () => resolve(''); t.src = m[1];
     });
   }
 
   async function renderFaceToExportCanvas(side, skipShapeClip, scaleOverride) {
     const spec = getShapeSpec(), SCALE = scaleOverride || 4, srcEl = document.getElementById(side === 'front' ? 'cardFront' : 'cardBack');
-    const srcAv = srcEl.querySelector('.card-avatar');
-    const avW = srcAv ? (srcAv.offsetWidth || 100) : 100;
-    const avH = srcAv ? (srcAv.offsetHeight || 100) : 100;
-
+    const srcAv = srcEl.querySelector('.card-avatar'), avW = srcAv ? (srcAv.offsetWidth || 100) : 100, avH = srcAv ? (srcAv.offsetHeight || 100) : 100;
     const wrap = document.createElement('div');
     wrap.style.position = 'fixed'; wrap.style.left = '-9999px'; wrap.style.top = '0'; wrap.style.width = `${spec.width}px`; wrap.style.height = `${spec.height}px`; wrap.style.zIndex = '-1';
     const clone = srcEl.cloneNode(true);
@@ -3400,16 +2974,12 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     clone.style.boxShadow = 'none'; clone.style.margin = '0';
     clone.querySelectorAll('.card-badge-item').forEach((b) => { b.classList.remove('is-selected', 'is-dragging'); b.style.backdropFilter = 'none'; });
     clone.querySelectorAll('.hero-float-badge').forEach((b) => { b.classList.remove('is-dragging'); b.style.backdropFilter = 'none'; });
-
     const patClone = clone.querySelector('.card-pattern-layer'), patSrc = srcEl.querySelector('.card-pattern-layer');
-    if (patClone && patSrc) {
-      const bakedPat = await bakePatternLayerToPng(patSrc, spec.width, spec.height, 2);
-      if (bakedPat) { patClone.style.backgroundImage = `url("${bakedPat}")`; patClone.style.backgroundSize = `${spec.width}px ${spec.height}px`; patClone.style.backgroundRepeat = 'no-repeat'; }
-    }
+    if (patClone && patSrc) { const bakedPat = await bakePatternLayerToPng(patSrc, spec.width, spec.height, 2); if (bakedPat) { patClone.style.backgroundImage = `url("${bakedPat}")`; patClone.style.backgroundSize = `${spec.width}px ${spec.height}px`; patClone.style.backgroundRepeat = 'no-repeat'; } }
     const av = clone.querySelector('.card-avatar');
     if (av) {
-      const isHeroCover = av.classList.contains('hero-cover-img');
-      const clipped = await bakeHighResAvatarPng(isHeroCover ? 'square' : cardState.avatarFrame, !isHeroCover, avW, avH, cardState);
+      const isHeroCover = av.classList.contains('hero-cover-img'), isHeroSquare = av.classList.contains('hero-square-img');
+      const clipped = await bakeHighResAvatarPng((isHeroCover || isHeroSquare) ? 'square' : cardState.avatarFrame, !(isHeroCover || isHeroSquare), avW, avH, cardState);
       av.src = clipped || generateMonogramAvatarPng(cardState.fullName, cardState.frontPrimary, cardState.frontSecondary);
       av.style.transform = 'none'; av.style.objectFit = 'fill';
     }
@@ -3428,130 +2998,83 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
   }
 
   function setupHeaderAndRecipientActions() {
-    const expWrap = document.getElementById('exportDropdownWrap');
-    const expBtn = document.getElementById('exportDropdownBtn');
-    const expMenu = document.getElementById('exportDropdownMenu');
-    const closeExportMenu = () => {
-      expMenu.classList.remove('is-open');
-      expBtn.setAttribute('aria-expanded', 'false');
-    };
-    const setMainExportBusy = (busy) => {
-      expBtn.disabled = busy;
-      const span = expBtn.querySelector('span');
-      if (span) span.textContent = busy ? 'Exporting...' : 'Export';
-    };
+    const expWrap = document.getElementById('exportDropdownWrap'), expBtn = document.getElementById('exportDropdownBtn'), expMenu = document.getElementById('exportDropdownMenu');
+    const closeExportMenu = () => { expMenu.classList.remove('is-open'); expBtn.setAttribute('aria-expanded', 'false'); };
+    const setMainExportBusy = (busy) => { expBtn.disabled = busy; const span = expBtn.querySelector('span'); if (span) span.textContent = busy ? 'Exporting...' : 'Export'; };
     expBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const willOpen = !expMenu.classList.contains('is-open');
-      if (willOpen) {
-        const rect = expWrap.getBoundingClientRect();
-        if (rect.left < 180) { expMenu.style.left = '0'; expMenu.style.right = 'auto'; }
-        else { expMenu.style.right = '0'; expMenu.style.left = 'auto'; }
-      }
-      expMenu.classList.toggle('is-open', willOpen);
-      expBtn.setAttribute('aria-expanded', String(willOpen));
+      e.stopPropagation(); const willOpen = !expMenu.classList.contains('is-open');
+      if (willOpen) { const rect = expWrap.getBoundingClientRect(); if (rect.left < 180) { expMenu.style.left = '0'; expMenu.style.right = 'auto'; } else { expMenu.style.right = '0'; expMenu.style.left = 'auto'; } }
+      expMenu.classList.toggle('is-open', willOpen); expBtn.setAttribute('aria-expanded', String(willOpen));
     });
     expMenu.addEventListener('click', () => setTimeout(closeExportMenu, 80));
     document.addEventListener('click', (e) => { if (!expWrap.contains(e.target)) closeExportMenu(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeExportMenu(); });
-
     document.getElementById('recipientSaveVcardBtn').addEventListener('click', downloadVcardForCurrent);
     document.getElementById('recipientWalletPassBtn').addEventListener('click', downloadWalletPassPng);
-    document.getElementById('recipientOpenStudioBtn').addEventListener('click', () => {
-      window.location.href = `${window.location.origin}${window.location.pathname}`;
-    });
-
+    document.getElementById('recipientOpenStudioBtn').addEventListener('click', () => { window.location.href = `${window.location.origin}${window.location.pathname}`; });
     document.getElementById('copyLinkBtn').addEventListener('click', async () => {
       if (!window.LZString && !SHORTENER_API_URL) { showToast('Compression library unavailable.'); return; }
-      const btn = document.getElementById('copyLinkBtn'), orig = btn.textContent;
-      btn.disabled = true; btn.textContent = 'Preparing...';
+      const btn = document.getElementById('copyLinkBtn'), orig = btn.textContent; btn.disabled = true; btn.textContent = 'Preparing...';
       try {
         const { shareUrl, omittedPhoto, isShort } = await buildCompactShareUrlForState(cardState, true);
         if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(shareUrl);
         else { const t = document.createElement('textarea'); t.value = shareUrl; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
-        showToast(isShort
-          ? `Short Share Link copied (${shareUrl.length} chars)!`
-          : (omittedPhoto ? `Share Link copied (${shareUrl.length} chars — photo omitted).` : `Share Link copied (${shareUrl.length} chars)!`));
+        showToast(isShort ? `Short Share Link copied (${shareUrl.length} chars)!` : (omittedPhoto ? `Share Link copied (${shareUrl.length} chars — photo omitted).` : `Share Link copied (${shareUrl.length} chars)!`));
       } catch (err) { showToast('Unable to generate shareable link.'); } finally { btn.disabled = false; btn.textContent = orig; }
     });
-
     async function exportSide(side) {
       if (typeof window.html2canvas !== 'function') { showToast('Export library failed to load.'); return; }
-      const btn = document.getElementById(side === 'front' ? 'exportFrontBtn' : 'exportBackBtn'), orig = btn.innerHTML;
-      btn.disabled = true; setMainExportBusy(true);
-      try {
-        const out = await renderFaceToExportCanvas(side, false, 4);
-        const a = document.createElement('a'); a.download = `${slugify(cardState.fullName)}-${side}.png`; a.href = out.toDataURL('image/png'); a.click();
-        showToast(`Exported ${side} PNG (${out.width}x${out.height}px).`);
-      } catch (err) { showToast('PNG export encountered an error.'); } finally { btn.disabled = false; btn.innerHTML = orig; setMainExportBusy(false); }
+      const btn = document.getElementById(side === 'front' ? 'exportFrontBtn' : 'exportBackBtn'), orig = btn.innerHTML; btn.disabled = true; setMainExportBusy(true);
+      try { const out = await renderFaceToExportCanvas(side, false, 4); const a = document.createElement('a'); a.download = `${slugify(cardState.fullName)}-${side}.png`; a.href = out.toDataURL('image/png'); a.click(); showToast(`Exported ${side} PNG (${out.width}x${out.height}px).`); }
+      catch (err) { showToast('PNG export encountered an error.'); } finally { btn.disabled = false; btn.innerHTML = orig; setMainExportBusy(false); }
     }
     document.getElementById('exportFrontBtn').addEventListener('click', () => exportSide('front'));
     document.getElementById('exportBackBtn').addEventListener('click', () => exportSide('back'));
-
     document.getElementById('exportSheetBtn').addEventListener('click', async () => {
       if (typeof window.html2canvas !== 'function') { showToast('Export library failed to load.'); return; }
-      const btn = document.getElementById('exportSheetBtn'), orig = btn.innerHTML;
-      btn.disabled = true; setMainExportBusy(true);
+      const btn = document.getElementById('exportSheetBtn'), orig = btn.innerHTML; btn.disabled = true; setMainExportBusy(true);
       try {
-        const [fc, bc] = await Promise.all([renderFaceToExportCanvas('front', false, 4), renderFaceToExportCanvas('back', false, 4)]);
-        const pad = 120, gap = 100, sheet = document.createElement('canvas');
+        const [fc, bc] = await Promise.all([renderFaceToExportCanvas('front', false, 4), renderFaceToExportCanvas('back', false, 4)]), pad = 120, gap = 100, sheet = document.createElement('canvas');
         sheet.width = fc.width + bc.width + pad * 2 + gap; sheet.height = Math.max(fc.height, bc.height) + pad * 2;
         const ctx = sheet.getContext('2d'); ctx.fillStyle = '#EEF2F6'; ctx.fillRect(0, 0, sheet.width, sheet.height);
-        ctx.shadowColor = 'rgba(15,23,42,.22)'; ctx.shadowBlur = 44; ctx.shadowOffsetY = 20;
-        ctx.drawImage(fc, pad, pad); ctx.drawImage(bc, pad + fc.width + gap, pad);
-        const a = document.createElement('a'); a.download = `${slugify(cardState.fullName)}-presentation-sheet.png`; a.href = sheet.toDataURL('image/png'); a.click();
-        showToast('Exported Front + Back presentation sheet.');
+        ctx.shadowColor = 'rgba(15,23,42,.22)'; ctx.shadowBlur = 44; ctx.shadowOffsetY = 20; ctx.drawImage(fc, pad, pad); ctx.drawImage(bc, pad + fc.width + gap, pad);
+        const a = document.createElement('a'); a.download = `${slugify(cardState.fullName)}-presentation-sheet.png`; a.href = sheet.toDataURL('image/png'); a.click(); showToast('Exported Front + Back presentation sheet.');
       } catch (err) { showToast('Sheet export encountered an error.'); } finally { btn.disabled = false; btn.innerHTML = orig; setMainExportBusy(false); }
     });
-
     document.getElementById('exportPrintBtn').addEventListener('click', async () => {
       if (typeof window.html2canvas !== 'function') { showToast('Export library failed to load.'); return; }
-      const btn = document.getElementById('exportPrintBtn'), orig = btn.innerHTML;
-      btn.disabled = true; setMainExportBusy(true);
+      const btn = document.getElementById('exportPrintBtn'), orig = btn.innerHTML; btn.disabled = true; setMainExportBusy(true);
       try {
-        const [fc, bc] = await Promise.all([renderFaceToExportCanvas('front', true, 4), renderFaceToExportCanvas('back', true, 4)]);
-        const padX = 160, padY = 170, gap = 140, sheet = document.createElement('canvas');
+        const [fc, bc] = await Promise.all([renderFaceToExportCanvas('front', true, 4), renderFaceToExportCanvas('back', true, 4)]), padX = 160, padY = 170, gap = 140, sheet = document.createElement('canvas');
         sheet.width = fc.width + bc.width + padX * 2 + gap; sheet.height = Math.max(fc.height, bc.height) + padY * 2;
-        const ctx = sheet.getContext('2d');
-        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, sheet.width, sheet.height);
-        const x1 = padX, x2 = padX + fc.width + gap, y = padY;
-        ctx.drawImage(fc, x1, y); ctx.drawImage(bc, x2, y);
-        drawCornerCropMarks(ctx, x1, y, fc.width, fc.height);
-        drawCornerCropMarks(ctx, x2, y, bc.width, bc.height);
+        const ctx = sheet.getContext('2d'); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, sheet.width, sheet.height);
+        const x1 = padX, x2 = padX + fc.width + gap, y = padY; ctx.drawImage(fc, x1, y); ctx.drawImage(bc, x2, y);
+        drawCornerCropMarks(ctx, x1, y, fc.width, fc.height); drawCornerCropMarks(ctx, x2, y, bc.width, bc.height);
         ctx.fillStyle = '#475569'; ctx.font = '600 24px Inter, sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('FRONT SIDE (300 DPI PRINT)', x1 + fc.width / 2, y + fc.height + 92);
-        ctx.fillText('BACK SIDE (300 DPI PRINT)', x2 + bc.width / 2, y + bc.height + 92);
-        ctx.font = '500 20px IBM Plex Mono, monospace';
-        ctx.fillText(`${cardState.fullName || 'Executive'} — Trim along outer crop marks`, sheet.width / 2, 74);
-        const a = document.createElement('a'); a.download = `${slugify(cardState.fullName)}-print-sheet-crop-marks.png`; a.href = sheet.toDataURL('image/png'); a.click();
-        showToast('Exported Print-Ready Sheet with crop marks!');
+        ctx.fillText('FRONT SIDE (300 DPI PRINT)', x1 + fc.width / 2, y + fc.height + 92); ctx.fillText('BACK SIDE (300 DPI PRINT)', x2 + bc.width / 2, y + bc.height + 92);
+        ctx.font = '500 20px IBM Plex Mono, monospace'; ctx.fillText(`${cardState.fullName || 'Executive'} — Trim along outer crop marks`, sheet.width / 2, 74);
+        const a = document.createElement('a'); a.download = `${slugify(cardState.fullName)}-print-sheet-crop-marks.png`; a.href = sheet.toDataURL('image/png'); a.click(); showToast('Exported Print-Ready Sheet with crop marks!');
       } catch (err) { showToast('Print sheet export failed.'); } finally { btn.disabled = false; btn.innerHTML = orig; setMainExportBusy(false); }
     });
-
     document.getElementById('resetDefaultBtn').addEventListener('click', () => {
-      cardState = createDefaultState(); activeColorSide = 'front'; selectedBadgeId = 'leadership';
-      loadedFromSharedHash = false; rotX = 0; rotY = 0; applyCardRotation(true);
-      localStorage.removeItem(STORAGE_KEY);
-      if (window.location.hash || window.location.search) window.history.replaceState(null, '', window.location.pathname);
-      document.getElementById('fetchStatusBanner').className = 'status-banner';
-      syncControlsFromState(); renderAll(true); showToast('Card settings restored to defaults.');
+      cardState = createDefaultState(); activeColorSide = 'front'; selectedBadgeId = 'leadership'; loadedFromSharedHash = false; rotX = 0; rotY = 0; applyCardRotation(true);
+      localStorage.removeItem(STORAGE_KEY); if (window.location.hash || window.location.search) window.history.replaceState(null, '', window.location.pathname);
+      document.getElementById('fetchStatusBanner').className = 'status-banner'; syncControlsFromState(); renderAll(true); showToast('Card settings restored to defaults.');
     });
   }
 
   function init() {
     setupStudioTheme(); loadInitialState(); applyRecipientModeUI(); buildStaticOptionGrids();
-    setupSignaturePad(); bindControlEvents(); setup3DInteractions();
-    setupWalletModal(); setupBulkStudio(); setupHeaderAndRecipientActions();
-    if (pendingShortCardId) {
-      hydrateShortCardFromApi(pendingShortCardId);
-    } else {
-      syncControlsFromState(); renderAll(false);
+    setupSignaturePad(); bindControlEvents(); setup3DInteractions(); setupWalletModal(); setupBulkStudio(); setupHeaderAndRecipientActions();
+    if (pendingShortCardId) hydrateShortCardFromApi(pendingShortCardId); else { syncControlsFromState(); renderAll(false); }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => { if (!pendingShortCardId || !document.body.classList.contains('is-loading-card')) { renderFrontCard(); renderBackCard(); } });
     }
   }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
 </body>
 </html>
+
+    
