@@ -284,11 +284,19 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
 .hero-split-wrap.is-left .hero-photo-col{border-right:3px solid var(--card-secondary)}
 .hero-split-wrap.is-right .hero-photo-col{border-left:3px solid var(--card-secondary)}
 .hero-cover-img{width:100%;height:100%;object-fit:cover;display:block}
-.hero-float-badge{position:absolute;top:12px;left:12px;z-index:3;display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;background:rgba(15,23,42,.62);color:#fff;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;backdrop-filter:blur(4px)}
-.hero-info-col{padding:16px 14px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;min-height:0;overflow:hidden}
+.hero-float-badge{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;background:rgba(15,23,42,.68);color:#fff;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;backdrop-filter:blur(4px);white-space:nowrap;touch-action:none;user-select:none}
+.hero-float-badge.is-draggable{cursor:grab}
+.hero-float-badge.is-dragging{cursor:grabbing;box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 0 2px #388bfd}
+.hero-info-col{padding:15px 13px 13px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;min-height:0;overflow:hidden}
 .hero-info-top{display:flex;flex-direction:column;gap:5px;min-width:0}
-.hero-info-bottom{display:flex;flex-direction:column;gap:8px;min-width:0;padding-top:8px;border-top:1px solid var(--card-divider)}
+.hero-info-bottom{display:flex;flex-direction:column;gap:7px;min-width:0;padding-top:7px;border-top:1px solid var(--card-divider)}
 .hero-qr-row{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;min-width:0}
+.hero-info-col .card-name{font-size:var(--hero-name-size,19.5px);line-height:1.14}
+.hero-info-col .card-headline{font-size:var(--hero-head-size,11.4px);line-height:1.28;display:block;-webkit-line-clamp:unset;overflow:visible}
+.hero-info-col .card-meta-item{font-size:var(--hero-meta-size,10px);line-height:1.22;align-items:flex-start}
+.hero-info-col .card-meta-item svg{margin-top:1.5px}
+.hero-info-col .card-meta-text{text-overflow:clip}
+.hero-info-col .hero-info-top .card-brand-pill{font-size:var(--hero-meta-size,9.5px)}
 
 .hero-banner-wrap{display:flex;flex-direction:column;width:100%;height:100%;min-height:0;overflow:hidden}
 .hero-banner-media{position:relative;flex:0 0 47%;width:100%;overflow:hidden;background:var(--card-secondary);border-bottom:3px solid var(--card-secondary)}
@@ -307,9 +315,11 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
 .format-square:not(.shape-circle).layout-architectural .front-inner{padding:9px}
 .format-square:not(.shape-circle).layout-architectural .arch-frame{padding:10px 12px;gap:5px}
 .format-square:not(.shape-circle) .card-headline{font-size:10.2px;line-height:1.22;-webkit-line-clamp:2}
+.format-square:not(.shape-circle) .hero-info-col .card-headline{font-size:var(--hero-head-size,9.8px);-webkit-line-clamp:unset}
 .format-square:not(.shape-circle) .card-meta-list{gap:2px}
 .format-square:not(.shape-circle) .card-meta-list.meta-wide{column-gap:6px;row-gap:2px}
 .format-square:not(.shape-circle) .card-meta-item{font-size:9.1px;line-height:1.16}
+.format-square:not(.shape-circle) .hero-info-col .card-meta-item{font-size:var(--hero-meta-size,9px)}
 .format-square:not(.shape-circle) .front-footer{padding-top:6px;gap:7px}
 .format-square:not(.shape-circle) .split-header-band{height:46px;padding:8px 14px}
 .format-square:not(.shape-circle) .lm-banner{height:42px;padding:8px 14px}
@@ -364,7 +374,9 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
 .wide-left-col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:5px}
 .wide-right-col{display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;flex-shrink:0}
 .format-landscape .card-headline{font-size:10px;line-height:1.2;-webkit-line-clamp:2}
+.format-landscape .hero-info-col .card-headline{font-size:var(--hero-head-size,9.6px);-webkit-line-clamp:unset}
 .format-landscape .card-meta-item{font-size:9.2px;line-height:1.18}
+.format-landscape .hero-info-col .card-meta-item{font-size:var(--hero-meta-size,8.8px)}
 .format-landscape .card-qr-box{padding:4px;border-radius:8px}
 .format-landscape .card-qr-img{width:46px;height:46px}
 .format-landscape .hero-split-wrap{grid-template-columns:42% 58%}
@@ -589,7 +601,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
           <a class="btn btn-secondary" id="recipientWebsiteLink" target="_blank" rel="noopener noreferrer">Visit Website</a>
           <button type="button" class="btn btn-wallet" id="recipientWalletPassBtn">Save Wallet Pass PNG</button>
         </div>
-        <div class="preview-hint" id="previewHint">Drag card for 360&deg; X/Y rotation &bull; Tap card to flip &bull; Drag badges on back</div>
+        <div class="preview-hint" id="previewHint">Drag card for 360&deg; X/Y rotation &bull; Tap card to flip &bull; Drag badges on card</div>
       </div>
     </div>
   </section>
@@ -706,7 +718,36 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
             <div class="field-group"><span class="field-label">Name Size</span><div class="segmented-group" id="nameScaleGroup"><button type="button" class="seg-btn" data-name-scale="compact">Compact</button><button type="button" class="seg-btn" data-name-scale="bold">Bold</button><button type="button" class="seg-btn" data-name-scale="statement">Statement</button></div></div>
           </div>
         </div>
-        <div class="control-section" id="layoutsSection"><div class="section-header"><h2 class="section-title">Executive &amp; Big-Photo Layouts (12)</h2></div><p class="section-desc">Choose standard corporate layouts or full-bleed Big Photo showcase layouts (Portrait, Square &amp; Wide).</p><div class="layout-grid" id="layoutGrid"></div></div>
+        <div class="control-section" id="layoutsSection">
+          <div class="section-header"><h2 class="section-title">Executive &amp; Big-Photo Layouts (12)</h2></div>
+          <p class="section-desc">Choose standard corporate layouts or full-bleed Big Photo showcase layouts (Portrait, Square &amp; Wide).</p>
+          <div class="layout-grid" id="layoutGrid"></div>
+          <div class="badge-arrange-panel" id="heroBadgeControlsBox" style="display:none;margin-top:6px;">
+            <div class="section-header">
+              <span class="field-label">Photo LinkedIn Badge Position</span>
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--ui-text-secondary);cursor:pointer;">
+                <input type="checkbox" id="showHeroBadgeToggle" /> Show Badge
+              </label>
+            </div>
+            <p class="section-desc" style="font-size:11px;">Move the LinkedIn badge away from the face (drag directly on the photo or adjust below).</p>
+            <div class="arrange-presets-row" id="heroBadgeCornerPresets">
+              <button type="button" class="btn btn-secondary btn-xs" data-hero-corner="tl">Top Left</button>
+              <button type="button" class="btn btn-secondary btn-xs" data-hero-corner="tr">Top Right</button>
+              <button type="button" class="btn btn-secondary btn-xs" data-hero-corner="bl">Bottom Left</button>
+              <button type="button" class="btn btn-secondary btn-xs" data-hero-corner="br">Bottom Right</button>
+            </div>
+            <div class="badge-position-grid" id="heroBadgeSlidersWrap">
+              <div class="mini-slider-box">
+                <div class="mini-slider-head"><span>Left &harr; Right (X)</span><span id="heroBadgeXVal">0%</span></div>
+                <input type="range" id="heroBadgeXSlider" class="range-slider" min="0" max="100" step="1" />
+              </div>
+              <div class="mini-slider-box">
+                <div class="mini-slider-head"><span>Up &updownarrow; Down (Y)</span><span id="heroBadgeYVal">0%</span></div>
+                <input type="range" id="heroBadgeYSlider" class="range-slider" min="0" max="100" step="1" />
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="control-section"><div class="section-header"><h2 class="section-title">Typography</h2></div><p class="section-desc">Paired Google Fonts engineered for crisp legibility across print and mobile displays.</p><div class="font-grid" id="fontGrid"></div></div>
       </div>
 
@@ -1037,6 +1078,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       company: 'Meridian Cloud Systems', location: 'Bengaluru, India', phone: '+91 98765 43210', email: 'arjun.mehta@meridiancloud.io', websiteUrl: 'https://meridiancloud.io',
       showCompany: true, showLocation: true, showPhone: true, showEmail: true, showWebsite: true,
       companyLogoDataUrl: '', showCompanyLogo: true,
+      showHeroBadge: true, heroBadgeX: 0, heroBadgeY: 0,
       photoDataUrl: '', photoSourceUrl: '', photoZoom: 1, photoPosX: 50, photoPosY: 50, photoSize: 84, photoPlacement: 'auto', avatarFrame: 'circle',
       shapePreset: 'portrait-rounded', frontMode: 'full', nameAngle: 0, nameScale: 'bold', layout: 'linkedin-mobile', font: 'inter', paletteId: 'linkedin',
       independentColors: false, frontPrimary: '#0A66C2', frontSecondary: '#004182', backPrimary: '#0A66C2', backSecondary: '#004182',
@@ -1089,6 +1131,9 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     if (typeof m.showEmail !== 'boolean') m.showEmail = true;
     if (typeof m.showWebsite !== 'boolean') m.showWebsite = true;
     if (typeof m.showCompanyLogo !== 'boolean') m.showCompanyLogo = true;
+    if (typeof m.showHeroBadge !== 'boolean') m.showHeroBadge = true;
+    m.heroBadgeX = clamp(Number(m.heroBadgeX !== undefined ? m.heroBadgeX : 0) || 0, 0, 100);
+    m.heroBadgeY = clamp(Number(m.heroBadgeY !== undefined ? m.heroBadgeY : 0) || 0, 0, 100);
     if (typeof m.phone !== 'string') m.phone = '';
     if (typeof m.email !== 'string') m.email = '';
     if (typeof m.websiteUrl !== 'string') m.websiteUrl = '';
@@ -1110,15 +1155,15 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     ['linkedinUrl', 'li'], ['qrMode', 'qm'], ['fullName', 'fn'], ['headline', 'hl'],
     ['company', 'co'], ['location', 'lo'], ['phone', 'ph'], ['email', 'em'], ['websiteUrl', 'wb'],
     ['showCompany', 'sc'], ['showLocation', 'sl'], ['showPhone', 'sp'], ['showEmail', 'se'],
-    ['showWebsite', 'sw'], ['showCompanyLogo', 'scl'], ['photoSourceUrl', 'ps'],
-    ['photoZoom', 'pz'], ['photoPosX', 'px'], ['photoPosY', 'py'], ['photoSize', 'psz'],
+    ['showWebsite', 'sw'], ['showCompanyLogo', 'scl'], ['showHeroBadge', 'shb'], ['heroBadgeX', 'hbx'], ['heroBadgeY', 'hby'],
+    ['photoSourceUrl', 'ps'], ['photoZoom', 'pz'], ['photoPosX', 'px'], ['photoPosY', 'py'], ['photoSize', 'psz'],
     ['photoPlacement', 'pp'], ['avatarFrame', 'af'], ['shapePreset', 'shp'], ['frontMode', 'fm'],
     ['nameAngle', 'na'], ['nameScale', 'ns'], ['layout', 'ly'], ['font', 'ft'], ['paletteId', 'pl'],
     ['independentColors', 'ic'], ['frontPrimary', 'fp'], ['frontSecondary', 'fs'],
     ['backPrimary', 'bp'], ['backSecondary', 'bs'], ['pattern', 'pt'], ['patternOpacity', 'po'],
     ['badgeStyle', 'bgs']
   ];
-  const BOOL_SHARE_KEYS = new Set(['showCompany', 'showLocation', 'showPhone', 'showEmail', 'showWebsite', 'showCompanyLogo', 'independentColors']);
+  const BOOL_SHARE_KEYS = new Set(['showCompany', 'showLocation', 'showPhone', 'showEmail', 'showWebsite', 'showCompanyLogo', 'showHeroBadge', 'independentColors']);
 
   function dataUrlToCompactToken(dataUrl) {
     if (!dataUrl || !dataUrl.startsWith('data:image/')) return '';
@@ -1312,7 +1357,6 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       const telClean = rawPhone.replace(/[^\d+]/g, '');
       callBtn.href = `tel:${telClean}`;
       callBtn.style.display = 'inline-flex';
-
       let waDigits = rawPhone.replace(/\D/g, '');
       if (!rawPhone.startsWith('+')) {
         if (waDigits.length === 10) waDigits = '91' + waDigits;
@@ -1603,6 +1647,127 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     if (!cardState.showCompanyLogo || !cardState.companyLogoDataUrl) return '';
     return `<span class="card-company-logo-chip"><img class="card-company-logo-img" src="${escapeHtml(cardState.companyLogoDataUrl)}" alt="Company Logo" /></span>`;
   }
+  function getHeroBadgePosStyle() {
+    const bx = clamp(Number(cardState.heroBadgeX !== undefined ? cardState.heroBadgeX : 0) || 0, 0, 100);
+    const by = clamp(Number(cardState.heroBadgeY !== undefined ? cardState.heroBadgeY : 0) || 0, 0, 100);
+    return `left:${(4 + bx * 0.92).toFixed(2)}%;top:${(4 + by * 0.92).toFixed(2)}%;transform:translate(-${bx}%, -${by}%);`;
+  }
+  function getHeroBadgeHtml(labelText) {
+    if (!cardState.showHeroBadge) return '';
+    return `<div class="hero-float-badge" style="${getHeroBadgePosStyle()}">${LINKEDIN_MONO_SVG}<span>${escapeHtml(labelText)}</span></div>`;
+  }
+
+  function fitHeroInfoColumn(contentLayer, spec) {
+    const infoCol = contentLayer.querySelector('.hero-info-col');
+    if (!infoCol) return;
+    const nameEl = infoCol.querySelector('.card-name');
+    const brandEl = infoCol.querySelector('.hero-info-top .card-brand-pill');
+    const metaTexts = Array.from(infoCol.querySelectorAll('.card-meta-text'));
+
+    let nameSz = spec.format === 'portrait' ? 19.5 : (spec.format === 'square' ? 15.5 : 15);
+    let headSz = spec.format === 'portrait' ? 11.4 : (spec.format === 'square' ? 9.8 : 9.6);
+    let metaSz = spec.format === 'portrait' ? 10 : (spec.format === 'square' ? 9.0 : 8.8);
+
+    const applySizes = () => {
+      infoCol.style.setProperty('--hero-name-size', `${nameSz.toFixed(1)}px`);
+      infoCol.style.setProperty('--hero-head-size', `${headSz.toFixed(1)}px`);
+      infoCol.style.setProperty('--hero-meta-size', `${metaSz.toFixed(1)}px`);
+    };
+    applySizes();
+    if (infoCol.clientHeight <= 0 || infoCol.clientWidth <= 0) return;
+
+    while (metaSz > 7.2 && metaTexts.some((el) => el.scrollWidth > el.clientWidth + 1)) {
+      metaSz = Math.max(7.2, Math.round((metaSz - 0.3) * 10) / 10);
+      applySizes();
+    }
+    metaTexts.forEach((el) => {
+      if (el.scrollWidth > el.clientWidth + 1) {
+        el.style.whiteSpace = 'normal';
+        el.style.wordBreak = 'break-word';
+        el.style.overflowWrap = 'anywhere';
+        el.style.textOverflow = 'clip';
+      }
+    });
+    if (brandEl && brandEl.scrollWidth > brandEl.clientWidth + 1) {
+      brandEl.style.whiteSpace = 'normal';
+      brandEl.style.lineHeight = '1.2';
+      brandEl.style.textOverflow = 'clip';
+    }
+    if (nameEl) {
+      while (nameSz > 11 && nameEl.scrollWidth > nameEl.clientWidth + 1) {
+        nameSz = Math.max(11, Math.round((nameSz - 0.5) * 10) / 10);
+        applySizes();
+      }
+    }
+    let guard = 0;
+    while (infoCol.scrollHeight > infoCol.clientHeight + 1 && guard < 28) {
+      guard++;
+      let changed = false;
+      if (nameSz > 11.5) { nameSz = Math.max(11.5, Math.round((nameSz - 0.6) * 10) / 10); changed = true; }
+      if (headSz > 8.0) { headSz = Math.max(8.0, Math.round((headSz - 0.35) * 10) / 10); changed = true; }
+      if (metaSz > 7.0) { metaSz = Math.max(7.0, Math.round((metaSz - 0.25) * 10) / 10); changed = true; }
+      if (!changed) break;
+      applySizes();
+    }
+  }
+
+  function syncHeroBadgeControlsUI() {
+    const spec = getShapeSpec(), isNO = cardState.frontMode === 'name-only';
+    const isHero = ['hero-left', 'hero-right', 'hero-banner'].includes(cardState.layout);
+    const box = document.getElementById('heroBadgeControlsBox');
+    if (!box) return;
+    box.style.display = (!isNO && !spec.isCircle && isHero) ? 'flex' : 'none';
+    const chk = document.getElementById('showHeroBadgeToggle');
+    const slidersWrap = document.getElementById('heroBadgeSlidersWrap');
+    const cornersWrap = document.getElementById('heroBadgeCornerPresets');
+    const xs = document.getElementById('heroBadgeXSlider'), ys = document.getElementById('heroBadgeYSlider');
+    const xv = document.getElementById('heroBadgeXVal'), yv = document.getElementById('heroBadgeYVal');
+    if (chk) chk.checked = Boolean(cardState.showHeroBadge);
+    if (slidersWrap) { slidersWrap.style.opacity = cardState.showHeroBadge ? '1' : '.45'; slidersWrap.style.pointerEvents = cardState.showHeroBadge ? 'auto' : 'none'; }
+    if (cornersWrap) { cornersWrap.style.opacity = cardState.showHeroBadge ? '1' : '.45'; cornersWrap.style.pointerEvents = cardState.showHeroBadge ? 'auto' : 'none'; }
+    const bx = clamp(Number(cardState.heroBadgeX !== undefined ? cardState.heroBadgeX : 0) || 0, 0, 100);
+    const by = clamp(Number(cardState.heroBadgeY !== undefined ? cardState.heroBadgeY : 0) || 0, 0, 100);
+    if (xs) xs.value = bx;
+    if (ys) ys.value = by;
+    if (xv) xv.textContent = `${Math.round(bx)}%`;
+    if (yv) yv.textContent = `${Math.round(by)}%`;
+  }
+
+  function attachHeroBadgeDrag(badgeEl, containerEl) {
+    if (!badgeEl || !containerEl || isRecipientMode) return;
+    badgeEl.classList.add('is-draggable');
+    badgeEl.title = 'Drag to adjust LinkedIn badge position';
+    let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0, rect = null;
+    badgeEl.addEventListener('click', (e) => e.stopPropagation());
+    badgeEl.addEventListener('pointerdown', (e) => {
+      e.stopPropagation(); e.preventDefault();
+      dragging = true; isDraggingBadge = true;
+      badgeEl.classList.add('is-dragging');
+      badgeEl.setPointerCapture(e.pointerId);
+      rect = containerEl.getBoundingClientRect();
+      sx = e.clientX; sy = e.clientY;
+      ox = clamp(Number(cardState.heroBadgeX !== undefined ? cardState.heroBadgeX : 0) || 0, 0, 100);
+      oy = clamp(Number(cardState.heroBadgeY !== undefined ? cardState.heroBadgeY : 0) || 0, 0, 100);
+    });
+    badgeEl.addEventListener('pointermove', (e) => {
+      if (!dragging || !rect || !badgeEl.hasPointerCapture(e.pointerId)) return;
+      const dxPct = ((e.clientX - sx) / Math.max(40, rect.width * 0.92)) * 100;
+      const dyPct = ((e.clientY - sy) / Math.max(40, rect.height * 0.92)) * 100;
+      cardState.heroBadgeX = clamp(Math.round(ox + dxPct), 0, 100);
+      cardState.heroBadgeY = clamp(Math.round(oy + dyPct), 0, 100);
+      badgeEl.style.cssText = getHeroBadgePosStyle();
+      syncHeroBadgeControlsUI();
+    });
+    const end = (e) => {
+      if (!dragging) return;
+      dragging = false; isDraggingBadge = false;
+      badgeEl.classList.remove('is-dragging');
+      if (badgeEl.hasPointerCapture(e.pointerId)) badgeEl.releasePointerCapture(e.pointerId);
+      persistState(true);
+    };
+    badgeEl.addEventListener('pointerup', end);
+    badgeEl.addEventListener('pointercancel', end);
+  }
 
   function getDynamicMetrics(spec) {
     const raw = clamp(Number(cardState.photoSize) || 84, 48, 164);
@@ -1676,14 +1841,14 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       html = `<div class="circle-front-inner">${logoHtml || `<span class="card-brand-pill">${LINKEDIN_MONO_SVG}<span>LinkedIn</span></span>`}${bodyBlock}<div style="display:flex;flex-direction:column;align-items:center;gap:4px;">${rows.length ? `<div class="circle-meta-stack">${rows.join('')}</div>` : ''}${qrHtml}</div></div>`;
     } else if (cardState.layout === 'hero-left' || cardState.layout === 'hero-right') {
       const isRight = cardState.layout === 'hero-right';
-      const photoCol = `<div class="hero-photo-col">${heroCoverHtml}<div class="hero-float-badge">${LINKEDIN_MONO_SVG}<span>Profile</span></div></div>`;
+      const photoCol = `<div class="hero-photo-col">${heroCoverHtml}${getHeroBadgeHtml('Profile')}</div>`;
       const infoBottom = spec.format === 'landscape'
         ? `<div class="hero-info-bottom"><div class="hero-qr-row">${compactMetaHtml}${qrHtml}</div></div>`
         : `<div class="hero-info-bottom">${compactMetaHtml}<div class="hero-qr-row">${logoHtml || '<span class="card-brand-pill" style="opacity:.75;">Scan QR</span>'}${qrHtml}</div></div>`;
       const infoCol = `<div class="hero-info-col"><div class="hero-info-top"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">${logoHtml || `<span class="card-brand-pill">${cardState.showCompany && company ? company : 'Executive'}</span>`}</div>${nameRowHtml}${headlineHtml}</div>${infoBottom}</div>`;
       html = `<div class="front-inner"><div class="hero-split-wrap ${isRight ? 'is-right' : 'is-left'}">${isRight ? infoCol + photoCol : photoCol + infoCol}</div></div>`;
     } else if (cardState.layout === 'hero-banner') {
-      html = `<div class="front-inner"><div class="hero-banner-wrap"><div class="hero-banner-media">${heroCoverHtml}<div class="hero-banner-fade"></div><div class="hero-float-badge">${LINKEDIN_MONO_SVG}<span>${cardState.showCompany && company ? company : 'LinkedIn'}</span></div>${logoHtml ? `<div style="position:absolute;top:12px;right:12px;z-index:3;">${logoHtml}</div>` : ''}</div><div class="hero-banner-body"><div class="dyn-text-col">${nameRowHtml}${headlineHtml}</div><div class="front-footer">${metaHtml}${qrHtml}</div></div></div></div>`;
+      html = `<div class="front-inner"><div class="hero-banner-wrap"><div class="hero-banner-media">${heroCoverHtml}<div class="hero-banner-fade"></div>${getHeroBadgeHtml(cardState.showCompany && company ? company : 'LinkedIn')}${logoHtml ? `<div style="position:absolute;top:12px;right:12px;z-index:3;">${logoHtml}</div>` : ''}</div><div class="hero-banner-body"><div class="dyn-text-col">${nameRowHtml}${headlineHtml}</div><div class="front-footer">${metaHtml}${qrHtml}</div></div></div></div>`;
     } else if (cardState.layout === 'spotlight-poster') {
       const spotAvPx = spec.format === 'portrait' ? clamp(Math.round(cardState.photoSize * 1.25), 108, 168) : (spec.format === 'square' ? clamp(Math.round(cardState.photoSize * 0.85), 76, 102) : clamp(Math.round(cardState.photoSize * 0.72), 64, 82));
       const spotAvHtml = `<div class="card-avatar-frame avatar-${cardState.avatarFrame} spotlight-avatar-wrap" style="width:${spotAvPx}px;height:${spotAvPx}px;"><img class="card-avatar" src="${avatarSrc}" style="${avatarImgStyle}" alt="${name}" referrerpolicy="no-referrer" /></div>`;
@@ -1728,6 +1893,9 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
       }
     }
     contentLayer.innerHTML = html;
+    fitHeroInfoColumn(contentLayer, spec);
+    const heroBadgeEl = contentLayer.querySelector('.hero-float-badge');
+    if (heroBadgeEl) attachHeroBadgeDrag(heroBadgeEl, heroBadgeEl.parentElement);
     const avatarEl = contentLayer.querySelector('.card-avatar');
     if (avatarEl && cardState.photoDataUrl) avatarEl.onerror = () => { avatarEl.style.transform = 'none'; avatarEl.src = generateMonogramAvatarPng(cardState.fullName, primary, secondary); };
   }
@@ -1886,7 +2054,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     document.getElementById('spin360Btn').addEventListener('click', () => { rotX = Math.round(rotX / 360) * 360; rotY += 360; applyCardRotation(true); });
     document.getElementById('resetAngleBtn').addEventListener('click', () => { rotX = 0; rotY = 0; applyCardRotation(true); });
     pane.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('.flip-pill-bar') || e.target.closest('.recipient-action-bar') || e.target.closest('.card-badge-item') || isDraggingBadge) return;
+      if (e.target.closest('.flip-pill-bar') || e.target.closest('.recipient-action-bar') || e.target.closest('.card-badge-item') || e.target.closest('.hero-float-badge') || isDraggingBadge) return;
       if (window.innerWidth <= 1024 && !e.target.closest('#cardPerspective')) return;
       orbiting = true; moved = 0; lx = e.clientX; ly = e.clientY;
       flipper.classList.add('is-orbiting'); flipper.classList.remove('is-animating');
@@ -2112,6 +2280,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     document.querySelectorAll('#nameScaleGroup [data-name-scale]').forEach((b) => b.classList.toggle('is-active', b.dataset.nameScale === cardState.nameScale));
     document.querySelectorAll('#layoutGrid [data-layout]').forEach((b) => b.classList.toggle('is-active', b.dataset.layout === cardState.layout));
     document.querySelectorAll('#fontGrid [data-font]').forEach((b) => b.classList.toggle('is-active', b.dataset.font === cardState.font));
+    syncHeroBadgeControlsUI();
 
     syncColorControlsUI(false);
     document.querySelectorAll('#patternGrid [data-pattern]').forEach((b) => b.classList.toggle('is-active', b.dataset.pattern === cardState.pattern));
@@ -2227,6 +2396,34 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     document.querySelectorAll('#frontModeGroup [data-front-mode]').forEach((b) => b.addEventListener('click', () => { cardState.frontMode = b.dataset.frontMode; syncControlsFromState(); renderFrontCard(); persistState(true); }));
     document.querySelectorAll('#nameAngleGroup [data-name-angle]').forEach((b) => b.addEventListener('click', () => { cardState.nameAngle = parseInt(b.dataset.nameAngle, 10); syncControlsFromState(); renderFrontCard(); persistState(true); }));
     document.querySelectorAll('#nameScaleGroup [data-name-scale]').forEach((b) => b.addEventListener('click', () => { cardState.nameScale = b.dataset.nameScale; syncControlsFromState(); renderFrontCard(); persistState(true); }));
+
+    document.getElementById('showHeroBadgeToggle').addEventListener('change', (e) => {
+      cardState.showHeroBadge = e.target.checked;
+      syncHeroBadgeControlsUI(); focusFlatFrontSide(); renderFrontCard(); persistState(true);
+    });
+    document.querySelectorAll('#heroBadgeCornerPresets [data-hero-corner]').forEach((b) => b.addEventListener('click', () => {
+      const c = b.dataset.heroCorner;
+      if (c === 'tl') { cardState.heroBadgeX = 0; cardState.heroBadgeY = 0; }
+      else if (c === 'tr') { cardState.heroBadgeX = 100; cardState.heroBadgeY = 0; }
+      else if (c === 'bl') { cardState.heroBadgeX = 0; cardState.heroBadgeY = 100; }
+      else if (c === 'br') { cardState.heroBadgeX = 100; cardState.heroBadgeY = 100; }
+      cardState.showHeroBadge = true;
+      syncHeroBadgeControlsUI(); focusFlatFrontSide(); renderFrontCard(); persistState(true);
+    }));
+    document.getElementById('heroBadgeXSlider').addEventListener('input', (e) => {
+      cardState.heroBadgeX = clamp(parseInt(e.target.value, 10), 0, 100);
+      document.getElementById('heroBadgeXVal').textContent = `${cardState.heroBadgeX}%`;
+      const el = document.querySelector('#frontContentLayer .hero-float-badge');
+      if (el) el.style.cssText = getHeroBadgePosStyle(); else renderFrontCard();
+      persistState(true);
+    });
+    document.getElementById('heroBadgeYSlider').addEventListener('input', (e) => {
+      cardState.heroBadgeY = clamp(parseInt(e.target.value, 10), 0, 100);
+      document.getElementById('heroBadgeYVal').textContent = `${cardState.heroBadgeY}%`;
+      const el = document.querySelector('#frontContentLayer .hero-float-badge');
+      if (el) el.style.cssText = getHeroBadgePosStyle(); else renderFrontCard();
+      persistState(true);
+    });
 
     document.getElementById('fullNameInput').addEventListener('input', (e) => {
       cardState.fullName = e.target.value; renderFrontCard(); renderBackCard(); updatePhotoThumbnail();
@@ -3202,6 +3399,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     clone.style.borderRadius = '0px'; clone.style.transform = 'none'; clone.style.backfaceVisibility = 'visible'; clone.style.webkitBackfaceVisibility = 'visible';
     clone.style.boxShadow = 'none'; clone.style.margin = '0';
     clone.querySelectorAll('.card-badge-item').forEach((b) => { b.classList.remove('is-selected', 'is-dragging'); b.style.backdropFilter = 'none'; });
+    clone.querySelectorAll('.hero-float-badge').forEach((b) => { b.classList.remove('is-dragging'); b.style.backdropFilter = 'none'; });
 
     const patClone = clone.querySelector('.card-pattern-layer'), patSrc = srcEl.querySelector('.card-pattern-layer');
     if (patClone && patSrc) {
@@ -3357,4 +3555,3 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
 </script>
 </body>
 </html>
-
