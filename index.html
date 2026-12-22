@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -949,6 +948,8 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
   'use strict';
   const STORAGE_KEY = 'executive_linkedin_card_v11';
   const THEME_STORAGE_KEY = 'executive_studio_theme_v1';
+  const SHORTENER_API_URL = 'https://card-short.ashutoshj2302.workers.dev';
+  let pendingShortCardId = '';
   if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
     window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   }
@@ -1091,13 +1092,155 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     return m;
   }
 
+  const SHARE_KEY_ENTRIES = [
+    ['linkedinUrl', 'li'], ['qrMode', 'qm'], ['fullName', 'fn'], ['headline', 'hl'],
+    ['company', 'co'], ['location', 'lo'], ['phone', 'ph'], ['email', 'em'], ['websiteUrl', 'wb'],
+    ['showCompany', 'sc'], ['showLocation', 'sl'], ['showPhone', 'sp'], ['showEmail', 'se'],
+    ['showWebsite', 'sw'], ['showCompanyLogo', 'scl'], ['photoSourceUrl', 'ps'],
+    ['photoZoom', 'pz'], ['photoPosX', 'px'], ['photoPosY', 'py'], ['photoSize', 'psz'],
+    ['photoPlacement', 'pp'], ['avatarFrame', 'af'], ['shapePreset', 'shp'], ['frontMode', 'fm'],
+    ['nameAngle', 'na'], ['nameScale', 'ns'], ['layout', 'ly'], ['font', 'ft'], ['paletteId', 'pl'],
+    ['independentColors', 'ic'], ['frontPrimary', 'fp'], ['frontSecondary', 'fs'],
+    ['backPrimary', 'bp'], ['backSecondary', 'bs'], ['pattern', 'pt'], ['patternOpacity', 'po'],
+    ['badgeStyle', 'bgs']
+  ];
+  const BOOL_SHARE_KEYS = new Set(['showCompany', 'showLocation', 'showPhone', 'showEmail', 'showWebsite', 'showCompanyLogo', 'independentColors']);
+
+  function dataUrlToCompactToken(dataUrl) {
+    if (!dataUrl || !dataUrl.startsWith('data:image/')) return '';
+    const m = dataUrl.match(/^data:image\/([a-z0-9+.-]+);base64,(.+)$/i);
+    if (!m) return '';
+    const mime = m[1].toLowerCase();
+    const flag = mime === 'webp' ? 'w' : (mime === 'png' ? 'p' : 'j');
+    return flag + m[2].replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+  }
+
+  function compactTokenToDataUrl(token) {
+    if (!token || token.length < 2) return '';
+    const flag = token[0];
+    const mime = flag === 'w' ? 'image/webp' : (flag === 'p' ? 'image/png' : (flag === 'j' ? 'image/jpeg' : ''));
+    if (!mime) return '';
+    let b64 = token.slice(1).replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    return `data:${mime};base64,${b64}`;
+  }
+
+  function encodeShareState(stObj, sigPointStep, sigPrecision) {
+    const defs = createDefaultState(), st = stObj || cardState, out = { _: 2 };
+    for (const [fullKey, shortKey] of SHARE_KEY_ENTRIES) {
+      if (!st.independentColors && (fullKey === 'backPrimary' || fullKey === 'backSecondary')) continue;
+      let val = st[fullKey], defVal = defs[fullKey];
+      if (BOOL_SHARE_KEYS.has(fullKey)) {
+        if (Boolean(val) !== Boolean(defVal)) out[shortKey] = val ? 1 : 0;
+      } else if (typeof defVal === 'number') {
+        if (Number(val) !== Number(defVal)) out[shortKey] = Number(val);
+      } else if (val !== defVal) {
+        out[shortKey] = val;
+      }
+    }
+    const sig = st.signature || {}, defSig = defs.signature;
+    const strokes = Array.isArray(sig.strokes) ? sig.strokes : [];
+    if (strokes.length || sig.inkColor !== defSig.inkColor || Number(sig.strokeWidth) !== Number(defSig.strokeWidth) || Boolean(sig.autoContrast) !== Boolean(defSig.autoContrast)) {
+      const sg = {};
+      if (sig.inkColor !== defSig.inkColor) sg.c = sig.inkColor;
+      if (Number(sig.strokeWidth) !== Number(defSig.strokeWidth)) sg.w = Number(sig.strokeWidth);
+      if (Boolean(sig.autoContrast) !== Boolean(defSig.autoContrast)) sg.a = sig.autoContrast ? 1 : 0;
+      if (strokes.length) {
+        const step = Math.max(1, Number(sigPointStep) || 1), prec = sigPrecision || 100;
+        sg.s = strokes.map((item) => {
+          const pts = Array.isArray(item.points) ? item.points : [];
+          const sampled = step === 1 ? pts : pts.filter((_, i) => i === 0 || i === pts.length - 1 || i % step === 0);
+          const flat = [];
+          for (const p of sampled) flat.push(Math.round((Number(p[0]) || 0) * prec) / prec, Math.round((Number(p[1]) || 0) * prec) / prec);
+          return [item.color || sig.inkColor, Number(item.width) || Number(sig.strokeWidth) || 2.5, flat];
+        });
+      }
+      out.sg = sg;
+    }
+    const activeBadges = Array.isArray(st.badges) ? st.badges.filter((b) => b.enabled) : [];
+    const defBadges = defs.badges.filter((b) => b.enabled);
+    const sameBadges = activeBadges.length === defBadges.length && activeBadges.every((b, i) => b.id === defBadges[i].id && Math.round(b.x) === Math.round(defBadges[i].x) && Math.round(b.y) === Math.round(defBadges[i].y));
+    if (!sameBadges) out.bg = activeBadges.map((b) => [b.id, Math.round(b.x), Math.round(b.y)]);
+    return out;
+  }
+
+  function decodeShareState(raw) {
+    if (!raw || raw._ !== 2) return raw;
+    const defs = createDefaultState(), exp = {};
+    for (const [fullKey, shortKey] of SHARE_KEY_ENTRIES) {
+      if (raw[shortKey] !== undefined) exp[fullKey] = BOOL_SHARE_KEYS.has(fullKey) ? Boolean(raw[shortKey]) : raw[shortKey];
+    }
+    if (!exp.independentColors) {
+      if (exp.frontPrimary) exp.backPrimary = exp.frontPrimary;
+      if (exp.frontSecondary) exp.backSecondary = exp.frontSecondary;
+    }
+    if (raw.sg && typeof raw.sg === 'object') {
+      const sg = raw.sg;
+      exp.signature = {
+        inkColor: sg.c !== undefined ? sg.c : defs.signature.inkColor,
+        strokeWidth: sg.w !== undefined ? Number(sg.w) : defs.signature.strokeWidth,
+        autoContrast: sg.a !== undefined ? Boolean(sg.a) : defs.signature.autoContrast,
+        strokes: Array.isArray(sg.s) ? sg.s.map((item) => {
+          if (!Array.isArray(item)) return item;
+          const flat = Array.isArray(item[2]) ? item[2] : [], pts = [];
+          for (let i = 0; i + 1 < flat.length; i += 2) pts.push([flat[i], flat[i + 1]]);
+          return { color: item[0], width: item[1], points: pts };
+        }) : []
+      };
+    }
+    exp.badges = Array.isArray(raw.bg)
+      ? raw.bg.map((b) => (Array.isArray(b) ? { id: b[0], enabled: true, x: b[1], y: b[2] } : b))
+      : defs.badges;
+    exp.lastSyncedSlug = extractSlugRaw(exp.linkedinUrl || defs.linkedinUrl) || slugify(exp.fullName || defs.fullName);
+    return exp;
+  }
+
+  async function hydrateShortCardFromApi(shortId) {
+    if (!SHORTENER_API_URL || !shortId) return;
+    try {
+      const res = await fetch(`${SHORTENER_API_URL.replace(/\/+$/, '')}/s/${encodeURIComponent(shortId)}`);
+      if (!res.ok) { showToast('Shared card link not found.'); return; }
+      const raw = await res.json();
+      const expanded = decodeShareState(raw.s || raw);
+      if (raw.p) expanded.photoDataUrl = sanitizeImageSrc(raw.p);
+      if (raw.l) expanded.companyLogoDataUrl = sanitizeImageSrc(raw.l);
+      if (!expanded.photoDataUrl && expanded.photoSourceUrl) expanded.photoDataUrl = expanded.photoSourceUrl;
+      cardState = deepMergeState(createDefaultState(), expanded);
+      loadedFromSharedHash = true;
+      isRecipientMode = true;
+      applyRecipientModeUI();
+      syncControlsFromState();
+      renderAll(false);
+    } catch (e) {
+      showToast('Unable to load shared card. Check internet.');
+    }
+  }
+
   function loadInitialState() {
     const params = new URLSearchParams(window.location.search), hash = window.location.hash || '';
+    const shortId = params.get('v');
+    if (shortId && /^[a-z0-9_-]{4,16}$/i.test(shortId)) {
+      pendingShortCardId = shortId;
+      loadedFromSharedHash = true;
+      isRecipientMode = true;
+      return;
+    }
     if (hash.startsWith('#card=') && window.LZString) {
       try {
-        const j = LZString.decompressFromEncodedURIComponent(hash.slice(6));
+        const parts = hash.slice(6).split('~');
+        const j = LZString.decompressFromEncodedURIComponent(parts[0]);
         if (j) {
-          cardState = deepMergeState(createDefaultState(), JSON.parse(j));
+          const expanded = decodeShareState(JSON.parse(j));
+          if (parts[1]) {
+            const pUrl = compactTokenToDataUrl(parts[1]);
+            if (pUrl) expanded.photoDataUrl = pUrl;
+          }
+          if (parts[2]) {
+            const lUrl = compactTokenToDataUrl(parts[2]);
+            if (lUrl) expanded.companyLogoDataUrl = lUrl;
+          }
+          if (!expanded.photoDataUrl && expanded.photoSourceUrl) expanded.photoDataUrl = expanded.photoSourceUrl;
+          cardState = deepMergeState(createDefaultState(), expanded);
           loadedFromSharedHash = true; isRecipientMode = params.get('view') === '1';
           return;
         }
@@ -2166,53 +2309,106 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
   }
 
   async function buildCompactShareUrlForState(stObj, readOnlyView) {
+    if (SHORTENER_API_URL) {
+      try {
+        const apiBase = SHORTENER_API_URL.replace(/\/+$/, '');
+        const hdClone = JSON.parse(JSON.stringify(stObj || cardState));
+        const apiPayload = { s: encodeShareState(hdClone, 1, 100) };
+        if (hdClone.photoDataUrl && hdClone.photoDataUrl.startsWith('data:image/')) {
+          apiPayload.p = await compressDataUrlForShare(hdClone.photoDataUrl, 360, 'image/webp', 0.78, 'image/jpeg');
+        }
+        if (hdClone.companyLogoDataUrl && hdClone.companyLogoDataUrl.startsWith('data:image/') && hdClone.showCompanyLogo !== false) {
+          apiPayload.l = await compressDataUrlForShare(hdClone.companyLogoDataUrl, 240, 'image/webp', 0.82, 'image/png');
+        }
+        const ctrl = new AbortController(), tid = setTimeout(() => ctrl.abort(), 5000);
+        const resp = await fetch(`${apiBase}/s`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(apiPayload),
+          signal: ctrl.signal
+        });
+        clearTimeout(tid);
+        if (resp.ok) {
+          const data = await resp.json();
+          if (data && data.id) {
+            const cleanPath = window.location.pathname.replace(/\/index\.html$/i, '/');
+            const isHostedHttp = window.location.protocol.startsWith('http') && !/localhost|127\.0\.0\.1/i.test(window.location.hostname);
+            const finalShortUrl = isHostedHttp
+              ? `${window.location.origin}${cleanPath}?v=${data.id}`
+              : (data.shortUrl || `${apiBase}/${data.id}`);
+            return { shareUrl: finalShortUrl, compressed: data.id, omittedPhoto: false, isShort: true };
+          }
+        }
+      } catch (e) {}
+    }
+
     const clone = JSON.parse(JSON.stringify(stObj || cardState));
     const rawPhoto = clone.photoDataUrl || '';
+    const rawPhotoSource = clone.photoSourceUrl || '';
     const rawLogo = clone.companyLogoDataUrl || '';
     const query = readOnlyView ? '?view=1' : '';
-    const MAX_URL_LEN = 32000;
+    const baseOriginPath = (window.location.origin && window.location.origin !== 'null')
+      ? `${window.location.origin}${window.location.pathname}`
+      : window.location.href.split('#')[0].split('?')[0];
+    const basePrefix = `${baseOriginPath}${query}#card=`;
+    const MAX_URL_LEN = 1950;
 
-    if (Array.isArray(clone.badges)) clone.badges = clone.badges.filter((b) => b.enabled);
     if (rawPhoto.startsWith('data:image/')) clone.photoSourceUrl = '';
-
-    if (rawLogo.startsWith('data:image/')) {
-      clone.companyLogoDataUrl = await compressDataUrlForShare(rawLogo, 128, 'image/webp', 0.72, 'image/png');
-    }
-
-    const buildUrl = () => {
-      const comp = LZString.compressToEncodedURIComponent(JSON.stringify(clone));
-      return { compressed: comp, shareUrl: `${window.location.origin}${window.location.pathname}${query}#card=${comp}` };
+    const makeUrl = (mComp, pTok, lTok) => {
+      let tail = mComp;
+      if (pTok || lTok) tail += `~${pTok || ''}`;
+      if (lTok) tail += `~${lTok}`;
+      return `${basePrefix}${tail}`;
     };
 
-    let res = { compressed: '', shareUrl: '' };
-    if (rawPhoto.startsWith('data:image/')) {
-      const steps = [
-        [200, 0.68],
-        [160, 0.58],
-        [128, 0.50],
-        [96, 0.44],
-        [72, 0.38]
-      ];
-      for (const [dim, q] of steps) {
-        clone.photoDataUrl = await compressDataUrlForShare(rawPhoto, dim, 'image/webp', q, 'image/jpeg');
-        res = buildUrl();
-        if (res.shareUrl.length <= 16000) break;
+    let metaComp = LZString.compressToEncodedURIComponent(JSON.stringify(encodeShareState(clone, 1, 100)));
+    if (makeUrl(metaComp, '', '').length > MAX_URL_LEN) {
+      for (const [step, prec] of [[2, 100], [4, 50], [7, 50]]) {
+        metaComp = LZString.compressToEncodedURIComponent(JSON.stringify(encodeShareState(clone, step, prec)));
+        if (makeUrl(metaComp, '', '').length <= MAX_URL_LEN) break;
       }
-      if (res.shareUrl.length > MAX_URL_LEN && rawLogo.startsWith('data:image/')) {
-        clone.companyLogoDataUrl = await compressDataUrlForShare(rawLogo, 80, 'image/webp', 0.55, 'image/jpeg');
-        res = buildUrl();
+      if (makeUrl(metaComp, '', '').length > MAX_URL_LEN && clone.signature) {
+        clone.signature.strokes = [];
+        metaComp = LZString.compressToEncodedURIComponent(JSON.stringify(encodeShareState(clone, 1, 100)));
       }
-    } else {
-      res = buildUrl();
     }
 
-    let omittedPhoto = false;
-    if (res.shareUrl.length > MAX_URL_LEN && clone.photoDataUrl) {
-      clone.photoDataUrl = '';
-      res = buildUrl();
-      omittedPhoto = true;
+    let bestLogoTok = '';
+    if (rawLogo.startsWith('data:image/') && clone.showCompanyLogo !== false) {
+      const reserveForPhoto = rawPhoto.startsWith('data:image/') ? 750 : 0;
+      for (const [dim, q] of [[96, 0.65], [64, 0.50], [48, 0.40]]) {
+        const lData = await compressDataUrlForShare(rawLogo, dim, 'image/webp', q, 'image/jpeg');
+        const lTok = dataUrlToCompactToken(lData);
+        if (lTok && makeUrl(metaComp, '', lTok).length <= MAX_URL_LEN - reserveForPhoto) { bestLogoTok = lTok; break; }
+      }
     }
-    return { shareUrl: res.shareUrl, compressed: res.compressed, omittedPhoto };
+
+    let bestPhotoTok = '', omittedPhoto = false;
+    if (rawPhoto.startsWith('data:image/')) {
+      for (const [dim, q] of [[144, 0.54], [120, 0.48], [96, 0.42], [80, 0.36], [64, 0.32], [52, 0.28], [44, 0.26]]) {
+        const pData = await compressDataUrlForShare(rawPhoto, dim, 'image/webp', q, 'image/jpeg');
+        const pTok = dataUrlToCompactToken(pData);
+        if (pTok && makeUrl(metaComp, pTok, bestLogoTok).length <= MAX_URL_LEN) { bestPhotoTok = pTok; break; }
+      }
+      if (!bestPhotoTok && bestLogoTok) {
+        bestLogoTok = '';
+        for (const [dim, q] of [[80, 0.36], [64, 0.32], [52, 0.28], [44, 0.26]]) {
+          const pData = await compressDataUrlForShare(rawPhoto, dim, 'image/webp', q, 'image/jpeg');
+          const pTok = dataUrlToCompactToken(pData);
+          if (pTok && makeUrl(metaComp, pTok, '').length <= MAX_URL_LEN) { bestPhotoTok = pTok; break; }
+        }
+      }
+      if (!bestPhotoTok && /^https?:\/\//i.test(rawPhotoSource)) {
+        clone.photoSourceUrl = rawPhotoSource;
+        const altComp = LZString.compressToEncodedURIComponent(JSON.stringify(encodeShareState(clone, 1, 100)));
+        if (makeUrl(altComp, '', bestLogoTok).length <= MAX_URL_LEN) metaComp = altComp;
+        else omittedPhoto = true;
+      } else if (!bestPhotoTok) {
+        omittedPhoto = true;
+      }
+    }
+
+    return { shareUrl: makeUrl(metaComp, bestPhotoTok, bestLogoTok), compressed: metaComp, omittedPhoto, isShort: false };
   }
 
   async function buildVcardStringForState(stObj) {
@@ -3036,14 +3232,16 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     });
 
     document.getElementById('copyLinkBtn').addEventListener('click', async () => {
-      if (!window.LZString) { showToast('Compression library unavailable.'); return; }
+      if (!window.LZString && !SHORTENER_API_URL) { showToast('Compression library unavailable.'); return; }
       const btn = document.getElementById('copyLinkBtn'), orig = btn.textContent;
       btn.disabled = true; btn.textContent = 'Preparing...';
       try {
-        const { shareUrl, omittedPhoto } = await buildCompactShareUrlForState(cardState, true);
+        const { shareUrl, omittedPhoto, isShort } = await buildCompactShareUrlForState(cardState, true);
         if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(shareUrl);
         else { const t = document.createElement('textarea'); t.value = shareUrl; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
-        showToast(omittedPhoto ? 'Read-Only Share Link copied (photo omitted to keep URL compact).' : 'Read-Only Digital Card Link copied!');
+        showToast(isShort
+          ? `Short Share Link copied (${shareUrl.length} chars)!`
+          : (omittedPhoto ? `Share Link copied (${shareUrl.length} chars — photo omitted).` : `Share Link copied (${shareUrl.length} chars)!`));
       } catch (err) { showToast('Unable to generate shareable link.'); } finally { btn.disabled = false; btn.textContent = orig; }
     });
 
@@ -3115,6 +3313,7 @@ input[type="color"]::-webkit-color-swatch{border:none;border-radius:5px}
     setupSignaturePad(); bindControlEvents(); setup3DInteractions();
     setupWalletModal(); setupBulkStudio(); setupHeaderAndRecipientActions();
     syncControlsFromState(); renderAll(false);
+    if (pendingShortCardId) hydrateShortCardFromApi(pendingShortCardId);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
